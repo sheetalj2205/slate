@@ -26,11 +26,16 @@ export function openOptions(campaign: CampaignView, save: SaveOptionsResponse): 
   });
 }
 
+/** Plans still waiting for someone's answer. */
+export function waitingPlans(campaign: CampaignView): SavePlanView[] {
+  const live = (p: SavePlanView) => p.option.needsYesFrom !== "creator" || campaign.offers.some((o) => o.id === p.offerId && ["sent", "interested", "negotiating"].includes(o.status));
+  return campaign.savePlans.filter((p) => p.status === "waiting" && live(p));
+}
+
 export function SaveDeal({ campaign, save, chosen, onChoose, onBook, busy, change }: Props) {
   const brand = campaign.brief.brand.value ?? "The brand";
   const [texts, setTexts] = useState<Record<string, string>>({});
-  const live = (p: SavePlanView) => p.option.needsYesFrom !== "creator" || campaign.offers.some((o) => o.id === p.offerId && ["sent", "interested", "negotiating"].includes(o.status));
-  const waiting = campaign.savePlans.filter((p) => p.status === "waiting" && live(p));
+  const waiting = waitingPlans(campaign);
   const options = openOptions(campaign, save).filter((o) => !waiting.some((p) => p.option.id === o.id));
   const refused = campaign.savePlans.filter((p) => p.status === "declined").at(-1);
   const text = chosen ? (texts[chosen.id] ?? chosen.draftMessage ?? "") : "";
@@ -55,7 +60,7 @@ export function SaveDeal({ campaign, save, chosen, onChoose, onBook, busy, chang
   return (
     <section className="save" aria-labelledby="save">
       <h2 id="save">Save the deal</h2>
-      <p className="lead num">{save.situation}</p>
+      <p className="soft num">{save.situation}</p>
 
       {waiting.map((p) => (
         <div className="waiting" key={p.id}>
@@ -72,13 +77,13 @@ export function SaveDeal({ campaign, save, chosen, onChoose, onBook, busy, chang
 
       {options.length > 0 ? (
         <fieldset className="ways">
-          <legend className="label">{waiting.length ? "Or try another way" : options.length > 1 ? "Pick a way forward" : "Next step"}</legend>
+          <legend>{waiting.length ? "Or try another way" : options.length > 1 ? "Pick a way forward" : "Next step"}</legend>
           {options.map((o) => (
             <label className="way" key={o.id}>
               <input type="radio" name="way" checked={chosen?.id === o.id} onChange={() => onChoose(o.id)} />
               <b>{o.summary}</b>
               <span className="num">New total {formatCents(o.newTotalCents)}</span>
-              <span>{o.needsYesFrom === "brand" ? `${brand} must say yes` : o.needsYesFrom === "creator" ? `${o.creatorName} must say yes` : "Nobody else has to agree"}</span>
+              <span className="soft">{o.needsYesFrom === "brand" ? `${brand} must say yes` : o.needsYesFrom === "creator" ? `${o.creatorName} must say yes` : "Nobody else has to agree"}</span>
             </label>
           ))}
         </fieldset>

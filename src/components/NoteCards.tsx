@@ -13,10 +13,8 @@ export function NoteCards({ notes, busy, change }: { notes: NoteView[]; busy: bo
     });
   return (
     <section className="notes" aria-labelledby="notes">
-      <div className="heading">
-        <h2 id="notes">Remember this for next time?</h2>
-        <p className="soft">Nothing is kept unless you save it.</p>
-      </div>
+      <h2 id="notes">Remember this for next time?</h2>
+      <p className="soft">Nothing is kept unless you save it.</p>
       <ul>
         {notes.map((n) => (
           <li key={n.id}>

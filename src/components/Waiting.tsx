@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 
-/** The grey outline of a board, in the place the real one will take. */
+/** Grey lines in the place the real text will take. */
 export function BoardOutline() {
   return (
     <div className="outline" aria-hidden="true">
       <i className="line" />
       <i className="line big" />
-      <div className="spots"><i /><i /><i /></div>
+      <i className="line wide" />
     </div>
   );
 }
@@ -24,7 +24,7 @@ export function Waiting({ problem, what }: { problem: string | null; what: strin
             <p className="alert" role="alert">{problem}</p>
             <div className="acts retry">
               <button onClick={() => window.location.reload()}>Try again</button>
-              <Link className="label" href="/">Back to all deals</Link>
+              <Link href="/">Back to all deals</Link>
             </div>
           </>
         ) : (

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CampaignView, Lineup, WhatIfResponse } from "@/contracts";
 import { formatCents } from "@/lib/money";
 import { api, messageOf } from "./api";
@@ -9,15 +9,22 @@ import { priceRange, whatIfSummary } from "./whatIfPlan";
 
 export type Trial = { creatorId: string; feeCents: number; result: WhatIfResponse | null };
 
-/** Tries one creator at another price. The board above redraws with the answer. Saves and sends nothing. */
-export function WhatIf({ campaign, real, people, person, trial, onTry }: {
+/** Tries one creator at another price. The lists and budget redraw with the answer. Saves and sends nothing. */
+export function WhatIf({ campaign, real, people, person, trial, onTry, onClose }: {
   campaign: CampaignView;
   real: Lineup | null;
   people: Person[];
   person: Person;
   trial: Trial | null;
   onTry: (update: Trial | null | ((now: Trial | null) => Trial | null)) => void;
+  onClose: () => void;
 }) {
+  const box = useRef<HTMLElement>(null);
+  // It opens at the top of the list, away from the button that was pressed.
+  useEffect(() => {
+    box.current?.querySelector("select")?.focus({ preventScroll: true });
+    box.current?.scrollIntoView({ block: "center" });
+  }, []);
   const [problem, setProblem] = useState<string | null>(null);
   const { min, max, step } = priceRange(person);
   const feeCents = trial?.feeCents ?? person.feeCents!;
@@ -41,13 +48,13 @@ export function WhatIf({ campaign, real, people, person, trial, onTry }: {
   }, [campaign, person.id, feeCents, trying, onTry]);
 
   return (
-    <section className="whatif" aria-labelledby="whatif">
-      <div>
+    <section className="whatif" aria-labelledby="whatif" ref={box}>
+      <div className="between">
         <h2 id="whatif">What if?</h2>
-        <p className="soft">Try a price. Nothing is saved or sent.</p>
+        <button onClick={onClose}>Back to the real plan</button>
       </div>
       <div className="try">
-        <p>
+        <p className="select">
           <label htmlFor="try-who">Creator</label>
           <select id="try-who" value={person.id} onChange={(e) => {
             const next = people.find((p) => p.id === e.target.value)!;
@@ -67,12 +74,9 @@ export function WhatIf({ campaign, real, people, person, trial, onTry }: {
           <p className="between soft num" aria-hidden="true"><span>{formatCents(min)}</span><span>{formatCents(max)}</span></p>
         </div>
       </div>
-      <div className="answer-line">
-        <p role="status" className="num">
-          {trial?.result ? whatIfSummary({ id: person.id, name: person.card.name }, real, trial.result, campaign.money.capCents) : "Move the slider and the board above shows the new lineup."}
-        </p>
-        {trying && <button onClick={() => { setProblem(null); onTry(null); }}>Back to the real plan</button>}
-      </div>
+      <p role="status" className="num">
+        {trial?.result ? whatIfSummary({ id: person.id, name: person.card.name }, real, trial.result, campaign.money.capCents) : "Move the slider to see who Slate would pick."}
+      </p>
       {problem && <p className="alert" role="alert">{problem}</p>}
     </section>
   );

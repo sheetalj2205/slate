@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { BrandScreen } from "@/components/BrandScreen";
 import { Waiting } from "@/components/Waiting";
 
-export const metadata: Metadata = { title: "Brand page, Slate" };
+export const metadata: Metadata = { title: "Brand’s page, Slate" };
 
 async function View({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

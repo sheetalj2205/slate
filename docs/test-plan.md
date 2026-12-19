@@ -14,6 +14,35 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-19: new CRM, deal page and Slate screens
+Owner: Sheetal
+
+Run in two separate Chrome windows: Slate in one, the creator's phone in the other.
+
+**CRM to Slate**
+1. Open `/` -> "OVO Talent CRM", one list of deals, no demo wording, no mention of Slate
+2. Open Northline Ridge launch -> `/deals/[dealId]` shows the brief, key terms and 3 open spots, and no creators. Main button: "Optimize with Slate"
+3. Press it -> Ari, Maya and Jo picked for $11,900 with $100 left, each with a reason. Sam, Nia and Lee are backups. Rex is not shown
+4. Go back to the deal -> the button now says "Open in Slate"
+
+**Invite, reply, book**
+1. Send 6 invites, then Maya asks for $4,800 on the phone -> her message shows in Slate without a reload, and Messages says how many need a reply
+2. Jo says no -> Sam takes the spot. "What if?" with Maya at $5,000 -> $11,000, and the page says it is only a test
+3. Accept $4,800, Maya says yes, book -> 3 booked, and the CRM shows "All filled"
+4. Sam drops out -> $9,200 used, $2,800 left. Ask for $400 more, record Northline's yes, book Lee -> $12,400
+
+**Other checks**
+1. Pin Sam -> $11,300. Leave a creator out, then undo -> back to the first lineup
+2. Type half a reply, wait for a refresh -> the words are still there
+3. Save a note, and correct a reading to "said no" -> both work
+4. Brand team and Brand's page -> each calls only its own route, with no creator fees or handles in the page
+5. Keyboard only: open a deal, open a score, press Escape -> focus returns to the button that opened it
+6. Missing deal, and server not reachable -> a plain message and a way back
+7. 1280, 390 and 320 px -> no sideways scrolling. Slate page text is at least 4.5:1 contrast
+
+Result: Pass in Chrome with the rules reader. Lint, tsc, 173 tests and the build pass.
+Not run: the second deal from start to finish (its data is not merged; the list of 6 and the "not ready" and "finished" pages were checked with made-up responses), Safari, Firefox, a real phone, the live AI reader and reduced motion.
+
 ### 2026-12-19: scores on the 78 held-out replies
 Owner: Arnab
 1. Readers frozen at 703281d before the replies were seen. Replies and labels stay in `data/private/exam/` (git ignores it).

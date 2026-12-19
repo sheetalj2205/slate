@@ -59,7 +59,7 @@ $12,000 cap, $1,000 fixed costs, 2 Instagram videos and 1 TikTok video, deadline
 5. The manager fills in missing deal details once, for everyone.
 6. Invite about 5 or 6 creators for 3 spots, with at least one backup for each platform. Pick the best three. The rest go on standby.
 7. Every invite says: "The manager makes the final choice. You are booked only when you get a booking message."
-8. One app, not two. The pretend CRM is its first screen, and a switcher moves between creator team, brand team and creator phone on the same live campaign.
+8. One app, one path: OVO Talent CRM (all deals) -> one deal -> "Optimize with Slate" -> Slate for that deal. Slate has three pages: Creator team, Brand team and Brand's page. The creator's phone is a separate window at `/phone`, outside this path. (Changed Dec 19.)
 9. Claude and the solver come first. Training our own model must never delay them.
 
 ## Who sees what
@@ -69,7 +69,7 @@ $12,000 cap, $1,000 fixed costs, 2 Instagram videos and 1 TikTok video, deadline
 | Budget, risks, what changed, what's waiting on the brand | Yes | Yes | No |
 | Creator fees, messages, notes, cost reserves | Yes | Never | Never |
 
-The server removes private fields. Hiding them on the screen is not enough. The switcher is for the demo; a real agency would use logins and roles.
+The server removes private fields. Hiding them on the screen is not enough. The three pages are open to everyone here; a real agency would use logins and roles.
 
 ## Rules we never break
 1. AI reads messages. It never records a yes. Only the creator's confirm button on the current offer does, and only the manager's approval after that makes it a booking.
@@ -80,7 +80,7 @@ The server removes private fields. Hiding them on the screen is not enough. The 
 6. The brand team and the brand never see creator fees, notes, messages or cost reserves.
 7. Nothing over the cap can be booked. The cap goes up only after the brand agrees and the manager records it.
 8. Notes are saved only if the manager agrees.
-9. All data is synthetic. The pretend CRM is clearly marked and has no OVO branding.
+9. All data is synthetic, and this is not OVO's real CRM. The README, Devpost page and video say so; the screens carry no demo wording. The CRM is called "OVO Talent CRM" in plain text and never uses OVO's logo, photos or font files. (Changed Dec 19.)
 
 ## Stack
 - One Next.js app in TypeScript: screens and API together, hosted on Vercel
@@ -368,12 +368,13 @@ Both
 - [ ] Open every link in a private browser window and check the submission receipt
 
 ## Demo script (150 seconds)
-0-20s    The problem: the deal is agreed, then creators start replying. Open the pretend CRM and press "Optimize with Slate".
+Before you start: Slate in one window, the creator's phone in another, side by side. Say that all data is made up.
+0-20s    The problem: the deal is agreed, then creators start replying. In OVO Talent CRM, open Northline Ridge launch and press "Optimize with Slate".
 20-35s   Send six invites for three spots, with a backup for each platform.
-35-65s   Maya counters on a phone. Show Maya's words, the new budget and one "What if?" move.
+35-65s   Maya asks for $4,800 in the phone window. Show Maya's words in Messages, the new budget and one "What if?" move. Accept $4,800.
 65-80s   Maya confirms the new offer. Book the three.
 80-120s  Sam drops out. Show the three ways to save the deal, pick one and book.
-120-135s Switch to the brand team view: same campaign, no creator fees.
+120-135s Open Brand team: same deal, no creator fees.
 135-150s Show the SDK example, real test scores and the next step.
 
 ## How we work together

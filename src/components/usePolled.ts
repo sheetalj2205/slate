@@ -15,8 +15,14 @@ export function usePolled<T>(path: string): { data: T | undefined; problem: stri
         (e) => { if (live) setProblem(messageOf(e)); },
       );
     load();
-    const timer = setInterval(() => { if (!document.hidden) load(); }, REFRESH_MS);
-    return () => { live = false; clearInterval(timer); };
+    const refresh = () => { if (!document.hidden) load(); };
+    const timer = setInterval(refresh, REFRESH_MS);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      live = false;
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
   }, [path]);
   return { data, problem };
 }
