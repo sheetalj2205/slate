@@ -14,6 +14,12 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-19: README lists what comes after the hackathon
+Owner: Arnab (Sheetal's item, taken while she was away)
+1. Open README.md -> a "Next after the hackathon" section sits above "Check your work before you push".
+2. It lists 6 gaps in order: logins and roles, email and text delivery, a notification centre, richer creator profiles, keyboard and bulk actions, and an accessibility audit.
+Result: Pass. Docs only, no code changed.
+
 ### 2026-12-19: UI gaps from the live review (loading, deal search, activity, tab dots, brand preview)
 Owner: Arnab
 1. Open any Slate tab -> while it loads, a pulsing outline of the band and 4 placeholder rows shows instead of a blank band. With reduced motion on, the outline doesn't pulse.

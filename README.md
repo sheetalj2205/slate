@@ -48,6 +48,17 @@ const reply = await slate.processReply({ campaignId: campaign.id, creatorId: bes
 
 Methods: `importCampaign`, `optimize`, `processReply`, `whatIf`, `saveOptions`, `status`, `brandTeam`, `createOffer` and `approveOffer`. Each one calls one API route. None of them can confirm or book.
 
+**Next after the hackathon**
+
+Slate is a working demo, not yet a product an agency can run on. These are the gaps we know about, most important first:
+
+1. **Logins and roles.** Today the three Slate tabs (creator team, brand team, brand's page) are open to anyone with the link. A real agency needs accounts, with each person seeing only their own team's view.
+2. **Real email and text delivery.** Offers and booking messages are written to an outbox table and shown on the demo phone. They need to go out by email or SMS, with delivery and bounce tracking.
+3. **A notification centre.** Slack alerts and the tab dots show what changed. Managers also need one inbox of everything waiting on them, across all deals.
+4. **Richer creator profiles.** Photos, past work and audience charts (age, country, platform), so the manager and the brand can judge fit without leaving Slate.
+5. **Keyboard and bulk actions.** Approve or send several offers at once, plus shortcuts for the actions a manager does all day.
+6. **A full accessibility audit.** We test with keyboard and reduced motion. A screen-reader pass and contrast check on every screen is still to do.
+
 **Check your work before you push:** `npm run lint`, `npm run build` and `npm test`
 
 **Where things are**
