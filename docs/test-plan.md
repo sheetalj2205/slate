@@ -17,8 +17,8 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 ### 2026-12-18: frontend skills in the repo rules
 Owner: Sheetal
 1. Read section 4 of agent.md -> four skills, each with its install command
-2. Run the four install commands -> each skill installs
-Result: Step 1 Pass. Step 2 Not run (the skills are not installed yet)
+2. Install each skill and run its tool once -> it answers
+Result: Step 1 Pass. Step 2 Pass for Frontend Design (text only, no tool), Taste and UI UX Pro Max on Sheetal's Mac. Superdesign Not run (it needs an account and uploads code)
 
 ### 2026-12-18: pretend CRM and campaign screens
 Owner: Sheetal
