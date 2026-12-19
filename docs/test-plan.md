@@ -14,6 +14,14 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-19: training script for our own reply model
+Owner: Arnab
+1. Run `npm run train -- prepare --in data/practice.jsonl,data/practice-more.jsonl --out data/private/train.jsonl` -> 997 training rows and a 200-row holdout, counts per intent printed
+2. Check a row -> the prompt is the live reader's exact text, the answer is JSON in the reader's format
+3. Run `npm run train -- start --dataset <id> --model Qwen/Qwen3.5-9B` without `--yes` -> it only prints what it would send
+4. Run it with an unknown model id -> refused
+Result: Steps 1, 2 and 4 pass (`tests/train.test.ts`: 4, and a live check of the models list). Upload, start and download not run yet
+
 ### 2026-12-19: Slack alerts for creator replies
 Owner: Arnab
 1. Set `SLACK_WEBHOOK_URL`, send a counter on an offer link -> one Slack message: creator, campaign, "Counter: $X (was $Y)", the quote, review line and campaign link; a `slack.sent` event is saved
