@@ -11,7 +11,7 @@
   --fill: var(--ink);
   --on-fill: #fff;
 }
-.top, .slate, .send {
+.top, .views, .slate, .send {
   color-scheme: dark;
   --ink: #fff;
   --soft: #bdb8ae;
@@ -85,7 +85,7 @@ button:disabled { opacity: 0.55; cursor: default; }
 .brand::after { content: "."; color: var(--red); }
 .slate { background: radial-gradient(ellipse 48% 50% at 74% 50%, #36050f, transparent) var(--black); }
 .slate .wrap { padding-top: 36px; padding-bottom: 48px; }
-.slate a { color: inherit; }
+.slate a, .send a { color: inherit; }
 .title { font-size: clamp(46px, 6.4vw, 84px); line-height: 0.98; letter-spacing: -0.03em; margin-top: 10px; padding-bottom: 0.06em; }
 .slate .lead { font-size: 20px; color: var(--soft); margin-top: 8px; }
 .pretend { display: inline-block; border: 1px dashed var(--warn); color: var(--warn); padding: 6px 12px; margin-bottom: 28px; }
@@ -205,6 +205,61 @@ details p { max-width: 70ch; }
 .next .go { width: 100%; max-width: 300px; }
 .next .soft { margin-top: 10px; }
 
+/* Demo switcher: the same campaign, as each person sees it. */
+.views { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); min-height: 50px; }
+.views .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; }
+.views ul { display: flex; flex-wrap: wrap; gap: 0 4px; margin: 0; padding: 0; list-style: none; }
+.views a { display: flex; align-items: center; min-height: 48px; padding: 0 14px; color: var(--ink); text-decoration: none; }
+.views a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.views a[aria-current] { background: var(--bone); color: #141210; }
+
+/* What if? sits under the board, because the board is its answer. */
+.whatif { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 32px; display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 18px 64px; }
+.whatif h2 + .soft { margin-top: 6px; }
+.whatif > .answer-line, .whatif > .alert { grid-column: 2; }
+.try { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 16px 32px; }
+.try label { font-weight: 600; }
+.try select { display: block; width: 100%; min-height: 48px; margin-top: 6px; padding: 8px 12px; border: 1px solid var(--ink); border-radius: 0; background: var(--black) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center; appearance: none; color: var(--ink); font: inherit; }
+.try output { font: italic 700 30px/1 var(--serif); font-variant-numeric: lining-nums; }
+.try input { display: block; width: 100%; height: 44px; margin: 0; accent-color: var(--red); cursor: pointer; }
+.try input:focus-visible { outline-offset: -6px; }
+.answer-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; min-height: 60px; }
+.answer-line p { flex: 1 1 340px; font-size: 20px; line-height: 1.4; }
+
+.notes { margin-bottom: 64px; }
+.notes ul { list-style: none; margin: 0; padding: 0; }
+.notes li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) auto; gap: 12px 32px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.notes .quote { margin: 0; }
+
+/* Brand team */
+.spots.even li { flex: 1; }
+.asks { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 28px; display: grid; gap: 8px; }
+.asks ul, .pair ul { list-style: none; margin: 0; padding: 0; }
+.asks li { font-size: 24px; line-height: 1.35; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 64px; }
+.pair h2 { margin-bottom: 10px; }
+.pair li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.private { margin-top: 48px; }
+
+/* The brand's page */
+.outdated { background: var(--red); color: #000; padding: 14px 18px; margin-bottom: 32px; }
+.outdated b { margin-right: 10px; }
+.cast { list-style: none; margin: 14px 0 0; padding: 0; }
+.cast > li { display: grid; grid-template-columns: 240px minmax(0, 1fr) 360px; gap: 14px 48px; padding: 28px 0; border-top: 1px solid var(--line); }
+.cast h3 { font-size: 40px; line-height: 1.1; }
+.cast dl { margin: 0; display: grid; gap: 6px; }
+.cast dl > div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; }
+.cast dd { margin: 0; }
+
+/* A creator's phone, inside the demo */
+.phones { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 32px 64px; align-items: start; justify-content: space-between; }
+.phones ul { list-style: none; margin: 24px 0 0; padding: 0; max-width: 480px; display: grid; gap: 4px; }
+.phones li button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; border-color: var(--line); }
+.phones li b { font: italic 700 24px/1.2 var(--serif); letter-spacing: -0.015em; text-transform: none; }
+.phones iframe { width: 100%; height: min(800px, 86vh); border: 8px solid var(--black); border-radius: 36px; background: var(--bone); }
+.newer { margin-top: 28px; max-width: 480px; }
+.newer .go { margin-top: 14px; }
+
 /* The creator's phone. One column at every width. */
 .creator .wrap { max-width: 520px; padding-left: 20px; padding-right: 20px; }
 .creator .slate { background: var(--black); }
@@ -278,9 +333,23 @@ details p { max-width: 70ch; }
 @media (max-width: 1040px) {
   .desk { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
   .send { grid-column: 1; grid-row: auto; position: static; }
-  .file, .reply, .next.ask { grid-template-columns: minmax(0, 1fr); }
+  .file, .reply, .next.ask, .whatif, .notes li, .cast > li { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 1040px) {
+  .whatif > .answer-line, .whatif > .alert { grid-column: 1; }
+}
+@media (max-width: 800px) {
+  .phones, .pair { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
+  .views .wrap { padding: 0; }
+  .views .wrap > .label { padding: 8px 16px 0; }
+  .views ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0; width: 100%; }
+  .views a { padding: 0 16px; }
+  .try { grid-template-columns: minmax(0, 1fr); }
+  .spots.even { flex-direction: column; }
+  .spots.even li { flex: none; height: auto; min-height: 76px; }
+  .phones iframe { border-width: 4px; border-radius: 24px; }
   .wrap { padding: 0 16px; }
   .slate .wrap { padding-top: 20px; padding-bottom: 32px; }
   .below { padding-top: 36px; padding-bottom: 56px; }
