@@ -2,7 +2,7 @@
 
 Build window: Fri Dec 18, 7 PM ET to Sun Dec 20, 7 AM ET.
 Arnab: AI and backend. Sheetal: product, client and test data.
-Where this plan and Slate_Product_Specification_v2.pdf differ, this plan wins. The approved prototype (13 steps) shows how it should look and feel.
+Where this plan and Slate_Product_Specification_v2.pdf differ, this plan wins. The approved prototype (13 steps) shows the steps and wording. Colours, fonts and shapes follow ovotalent.com (decided Dec 18) and live in `src/app/globals.css`.
 
 ## What we are building
 The agency's software gets the deal in. **Slate keeps the deal alive once creators start replying.** It takes the manager from "the brand wants 3 creators" to "all 3 are booked".
@@ -213,7 +213,7 @@ A panel that sits inside another CRM is a next step. We mention it and don't bui
 # Slate build plan, version 3 (2 of 3: who does what)
 
 ## Together, Fri 7 PM to 8:30 PM
-- [ ] Find out the Arena input and the answers.json format. We have no starter kit README, so ask the organizer. This is worth up to 10 points.
+- [x] Arena: the organizers are not giving an input, so we write our own. The input is arena/input.example.json and the format is the one in arena/run.ts.
 - [ ] Both use Node 22.12 or newer. Sheetal's Mac has Node 22, but it must come first in PATH.
 - [ ] Arnab creates the Next.js app on branch arnab/foundation. Check that .gitignore covers .env*.local before the first push. Sheetal reviews the pull request and builds screens on top of it. Nobody creates a second app.
 - [ ] Arnab creates the hosted database and Vercel project. Keys go in .env.local and Vercel only, never in git.
@@ -229,8 +229,8 @@ Done when: reset gives the same clean demo every time.
 
 A2. Claude baseline and Arena (Fri 10 PM to midnight)
 - [ ] First version of the reply reader
-- [ ] "npm run arena" writes arena/answers.json using the same functions as the app. If the format isn't known yet, use a temporary format behind one small adapter and swap it when the real one is known.
-Done when: answers.json is made by our code. If the real format is still unknown, mark it as temporary.
+- [ ] "npm run arena" writes arena/answers.json using the same functions as the app. The input and the format are our own.
+Done when: answers.json is made by our code from our own input.
 
 A3. Reply reader and checks (Sat morning)
 - [ ] Validate output with Zod. Quotes must appear word for word in the message.
@@ -270,9 +270,9 @@ Done when: results are saved in evals/results.json, pass or fail.
 ## SHEETAL: product, client and test data
 
 S1. Pretend CRM and campaign screen (Fri 8:30 PM to midnight)
-- [ ] Layout, colours and plain wording from the approved prototype
-- [ ] CRM screen marked "pretend", with the Northline deal and the "Optimize with Slate" button
-- [ ] Campaign screen: who to invite, score reasons, warnings, pin and exclude, budget bar
+- [x] Plain wording from the approved prototype, colours and fonts from ovotalent.com
+- [x] CRM screen marked "pretend", with the Northline deal and the "Optimize with Slate" button
+- [x] Campaign screen: who to invite, score reasons, warnings, pin and exclude, budget bar
 Done when: it works on the example responses.
 
 S2. Adaption test replies (start Fri night, finish Sat morning)
@@ -382,5 +382,5 @@ Both
 - Post there when a task is done, or when you're stuck for 30 minutes.
 
 ## Still open
-1. Arena input and answers.json format (ask the organizer)
+Nothing right now. The Arena input is settled: we use our own.
 2. How an Adaption-trained model is hosted and called (Arnab, by Sat noon)

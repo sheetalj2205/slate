@@ -80,3 +80,25 @@ describe("Test 01: exclusivity", () => {
     expect(checkEligibility(open, brief).status).toBe("review");
   });
 });
+
+describe("pinned creators", () => {
+  const id = (name: string) => creators.find((c) => c.name === name)!.id;
+  const names = (r: Awaited<ReturnType<typeof buildLineup>>) => r.best?.picks.map((p) => p.creatorName).sort();
+
+  it("keeps a pinned creator in the lineup", async () => {
+    expect(names(await buildLineup(base))).not.toContain("Lee");
+    expect(names(await buildLineup({ ...base, pinned: [id("Lee")] }))).toContain("Lee");
+  });
+
+  it("finds no lineup when two pinned creators need the same spot", async () => {
+    const r = await buildLineup({ ...base, pinned: [id("Lee"), id("Sam")] });
+    expect(r.best).toBeNull();
+    expect(r.gap).not.toBeNull();
+  });
+
+  it("ignores a pin once every spot that creator could take is booked", async () => {
+    const locked = { [id("Sam")]: slots.find((s) => s.platform === "tiktok")!.id };
+    const r = await buildLineup({ ...base, pinned: [id("Lee")], locked });
+    expect(names(r)).toContain("Sam");
+  });
+});
