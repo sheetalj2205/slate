@@ -14,6 +14,24 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-19: brand team view, brand page, What if? and notes
+Owner: Sheetal
+
+**Creator team**
+1. Test 13: move Maya's price to $4,900 -> Maya stays, total $12,000. At $5,000 -> Nia takes Maya's place, total $11,000. Nothing is saved or sent
+2. Test 14: Maya writes "I never do paid ads" -> "Remember this for next time?" shows. Nothing is saved until you press "Save note"
+3. Book all three, then press "Approve the brand's page" -> the brand's page shows three creators and $11,900
+
+**Brand team and the brand**
+1. Ask Northline for $400 more -> the brand team view says "Agree to $12,400, $400 more, to keep all 3 videos."
+2. Sam drops out after approval -> the brand's page says "Out of date". Book Lee and approve again -> $12,000, up to date
+3. Watch the network on each brand screen -> only `/brand-team` or only `/export` is called, and no creator fee shows
+
+**Creator phone**
+1. Send Lee a new offer while Lee's phone is open -> the old page stays, with a button to open the new offer
+2. Open all four views at 320 px -> nothing scrolls sideways
+Result: Pass in Chrome with the rules reader, and in tests (`tests/what-if.test.ts`: 3; `npm test`: 140). Not run: a real phone, and the live reader
+
 ### 2026-12-19: replies, booking and Save the deal
 Owner: Sheetal
 

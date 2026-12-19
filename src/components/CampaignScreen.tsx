@@ -2,29 +2,32 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { CampaignView, LineupResponse, OfferView, SaveOptionsResponse } from "@/contracts";
+import type { BrandView, CampaignView, LineupResponse, OfferView, SaveOptionsResponse } from "@/contracts";
 import { formatCents } from "@/lib/money";
 import { api, messageOf } from "./api";
 import { planCampaign, type Person } from "./campaignPlan";
 import { PLATFORM, shortDate } from "./format";
 import { bookingCheck, listNames, numberWord, previewOption, reviewGroups, type Board } from "./replyPlan";
+import { NoteCards } from "./NoteCards";
 import { ReviewCard } from "./ReviewCard";
 import { openOptions, SaveDeal } from "./SaveDeal";
+import { REFRESH_MS } from "./usePolled";
+import { WhatIf, type Trial } from "./WhatIf";
+import { canTry, firstToTry, keepPlaces, phonePath } from "./whatIfPlan";
 
-type Data = { campaign: CampaignView; lineup: LineupResponse; save: SaveOptionsResponse };
-
-const REFRESH_MS = 8000;
+type Data = { campaign: CampaignView; lineup: LineupResponse; save: SaveOptionsResponse; /** The brand page the manager last approved. */ shared: BrandView | null };
 
 const FACTOR = { audience: "Audience", relevant_work: "Past work", format: "Video style", preferences: "What they like" };
 const count = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 async function fetchData(id: string): Promise<Data> {
-  const [campaign, lineup, save] = await Promise.all([
+  const [campaign, lineup, save, shared] = await Promise.all([
     api<CampaignView>(`/api/campaigns/${id}`),
     api<LineupResponse>(`/api/campaigns/${id}/lineup`, "POST"),
     api<SaveOptionsResponse>(`/api/campaigns/${id}/save-options`),
+    api<BrandView | null>(`/api/campaigns/${id}/export`),
   ]);
-  return { campaign, lineup, save };
+  return { campaign, lineup, save, shared };
 }
 
 export function CampaignScreen({ id }: { id: string }) {
@@ -35,6 +38,8 @@ export function CampaignScreen({ id }: { id: string }) {
   /** Who the manager wants to book. Null follows Slate's picks. */
   const [chosenIds, setChosenIds] = useState<string[] | null>(null);
   const [wayId, setWayId] = useState<string | null>(null);
+  /** A price being tried in "What if?". Only ever on this screen. */
+  const [trial, setTrial] = useState<Trial | null>(null);
   const working = useRef(false);
   const changes = useRef(0);
 
@@ -68,6 +73,7 @@ export function CampaignScreen({ id }: { id: string }) {
     working.current = true;
     changes.current++;
     setBusy(true);
+    setTrial(null);
     setProblem(null);
     setDone("");
     let failed: string | null = null;
@@ -103,7 +109,7 @@ export function CampaignScreen({ id }: { id: string }) {
     );
   }
 
-  const { campaign, lineup, save } = data;
+  const { campaign, lineup, save, shared } = data;
   const { picks, backups, others, asked, toInvite } = planCampaign(campaign, lineup);
   const { capCents, capConfirmed, fixedCostsCents } = campaign.money;
   const shown = lineup.best ?? lineup.gap?.lineup ?? null;
@@ -118,9 +124,16 @@ export function CampaignScreen({ id }: { id: string }) {
   const bookWay = ways.find((o) => o.needsYesFrom === null) ?? null;
   const way = ways.find((o) => o.id === wayId) ?? bookWay;
 
-  const plan: Board | null = shown && {
-    picks: shown.picks.map((p) => ({ key: p.slotId, name: p.creatorName, feeCents: p.feeCents, booked: p.locked })),
-    totalCents: shown.totalCents,
+  // What if? is for a plan that is still open. Saving a deal has its own choices.
+  const triable = saving || allBooked ? [] : [...new Set([...picks, ...backups, ...asked])].filter(canTry);
+  const tried = triable.find((p) => p.id === trial?.creatorId) ?? firstToTry(triable, picks);
+  const trialNow = trial && tried?.id === trial.creatorId ? trial : null;
+  const answer = trialNow?.result?.best ?? trialNow?.result?.gap?.lineup;
+  const onBoard = answer ? keepPlaces(shown, answer) : shown;
+
+  const plan: Board | null = onBoard && {
+    picks: onBoard.picks.map((p, i) => ({ key: String(i), name: p.creatorName, feeCents: p.feeCents, booked: p.locked })),
+    totalCents: onBoard.totalCents,
     capCents,
   };
   const board = plan && previewOption(plan, way);
@@ -186,14 +199,18 @@ export function CampaignScreen({ id }: { id: string }) {
     setChosenIds(now.includes(p.offer!.id) ? now.filter((x) => x !== p.offer!.id) : [...now, p.offer!.id]);
   };
 
-  const phoneLink = (p: Person) =>
-    campaign.outbox.filter((m) => m.kind === "invite" && m.offerId === p.offer?.id).at(-1)?.body.match(/\/o\/[\w-]+/)?.[0];
+  const approveBrandPage = () =>
+    change(async () => {
+      await api(`/api/campaigns/${id}/export`, "POST");
+      return "The brand's page is ready.";
+    });
 
   const row = (p: Person) => {
     const sent = p.offer && p.offer.status !== "draft" ? p.offer : null;
     const isChosen = chosen.includes(p);
     const gone = sent && ["declined", "withdrawn", "expired"].includes(sent.status);
     const fit = Math.round(p.score.fit * 100);
+    const phone = phonePath(campaign, p.offer?.id);
     return (
       <li key={p.id} className={gone ? "gone" : undefined}>
         <div className="person">
@@ -237,7 +254,8 @@ export function CampaignScreen({ id }: { id: string }) {
         <details>
           <summary>Why this score for {p.card.name}?</summary>
           <p>{p.card.bio}</p>
-          {phoneLink(p) && <p><a href={phoneLink(p)} target="_blank" rel="noreferrer">Demo: open {p.card.name}&rsquo;s phone in a new tab</a></p>}
+          {p.card.savedNotes.map((n) => <p key={n}><b>You saved:</b> {n}</p>)}
+          {phone && <p><a href={phone} target="_blank" rel="noreferrer">Demo: open {p.card.name}&rsquo;s phone in a new tab</a></p>}
           <dl className="why">
             {p.score.reasons.map((r) => (
               <div key={r.factor}>
@@ -274,7 +292,7 @@ export function CampaignScreen({ id }: { id: string }) {
             </div>
             {budget !== null && (
               <dl className="facts num">
-                <div><dt className="label">{total === null ? "Budget" : allBooked ? "Booked" : way ? "New total" : "This lineup"}</dt><dd>{formatCents(total ?? budget)}</dd></div>
+                <div><dt className="label">{total === null ? "Budget" : trialNow?.result ? "What if" : allBooked ? "Booked" : way ? "New total" : "This lineup"}</dt><dd>{formatCents(total ?? budget)}</dd></div>
                 {total !== null && (
                   <div><dt className="label">{over ? "Over budget" : "Left"}</dt><dd className={over ? "alert" : undefined}>{formatCents(Math.abs(budget - total))}</dd></div>
                 )}
@@ -313,6 +331,7 @@ export function CampaignScreen({ id }: { id: string }) {
           {lineup.gap && !saving && <p className="alert">{lineup.gap.explanation}</p>}
           {lineup.solverStatus === "no_result" && <p className="alert">No result found in time. Reload to try again.</p>}
           {missing.length > 0 && <p className="alert">Still missing from the deal: {missing.join(", ")}.</p>}
+          {tried && <WhatIf campaign={campaign} real={lineup.best} people={triable} person={tried} trial={trialNow} onTry={setTrial} />}
           {saving && <SaveDeal campaign={campaign} save={save} chosen={way} onChoose={setWayId} onBook={bookFromWay} busy={busy} change={change} />}
         </div>
       </div>
@@ -327,6 +346,7 @@ export function CampaignScreen({ id }: { id: string }) {
             <ul>{groups.map((g) => <ReviewCard key={g.offer.creatorId} campaign={campaign} group={g} busy={busy} change={change} />)}</ul>
           </section>
         )}
+        <NoteCards notes={campaign.suggestedNotes} busy={busy} change={change} />
         <div className="desk">
           {invited ? (
             <div className="lists">
@@ -376,6 +396,22 @@ export function CampaignScreen({ id }: { id: string }) {
                 )}
                 {bookWay && <p className="say">{bookWay.summary}. The button is under Save the deal.</p>}
                 {allBooked && <p className="say">Every spot is filled.</p>}
+              </section>
+            )}
+            {(allBooked || shared) && (
+              <section aria-labelledby="share">
+                <h2 id="share">The brand&rsquo;s page</h2>
+                <p className="say">
+                  {!shared
+                    ? "Show the brand the final creators, dates and one total price. It never shows fees or messages."
+                    : shared.stale
+                      ? `Out of date. ${allBooked ? "Approve it again to show the new plan." : "You can approve a new one when every spot is booked."}`
+                      : "Approved. The brand sees one total price."}
+                </p>
+                {allBooked && (!shared || shared.stale) && (
+                  <button className="go" disabled={busy} onClick={approveBrandPage}>{busy ? "Working..." : shared ? "Approve it again" : "Approve the brand's page"}</button>
+                )}
+                {shared && <p className="say"><Link href={`/campaigns/${id}/brand`}>Open the brand&rsquo;s page</Link></p>}
               </section>
             )}
             {(!invited || (toInvite.length > 0 && !allBooked)) && (

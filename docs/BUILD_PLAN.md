@@ -300,10 +300,10 @@ S4. Replies, booking and Save the deal (Sat 10 AM to 4 PM)
 Done when: the story goes from Maya's counter to a saved deal on screen.
 
 S5. Brand team view, What if? and notes (Sat 4 PM to 7 PM)
-- [ ] One-click switcher: creator team, brand team, creator phone
-- [ ] Brand team view: one total, what changed, risks, what's waiting on the brand
-- [ ] Brand view: final creators, dates, total price and "out of date" when stale
-- [ ] What if? slider and "Remember this for next time?" card
+- [x] One-click switcher: creator team, brand team, creator phone
+- [x] Brand team view: one total, what changed, risks, what's waiting on the brand
+- [x] Brand view: final creators, dates, total price and "out of date" when stale
+- [x] What if? slider and "Remember this for next time?" card
 Done when: both brand screens use only their own routes.
 
 S6. Labels, timing and polish (Sat 4 PM to midnight)
