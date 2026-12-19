@@ -34,12 +34,12 @@ async function expectFailure(p: Promise<unknown>, status: number, code?: string)
 }
 
 /** Plays the Northline story up to Sam leaving after the booking. */
-async function samLeaves() {
+async function samLeaves(leeSaysYes = true) {
   campaignId = (await resetSession(getDb(), SESSION)).campaignId!;
   const view = await getCampaign(SESSION, campaignId);
   const id = (name: string) => view.creators.find((c) => c.name === name)!.id;
   const slot = (platform: string, i = 0) => view.slots.filter((s) => s.platform === platform)[i].id;
-  const invite = async (name: string, slotId: string, fee?: number) => {
+  const invite = async (name: string, slotId: string, fee?: number, saysYes = true) => {
     const draft = await createOffer(SESSION, {
       campaignId,
       creatorId: id(name),
@@ -49,13 +49,13 @@ async function samLeaves() {
     });
     const sent = await approveOffer(SESSION, draft.id, { eventKey: ek(), expectedVersion: 1 });
     links.set(sent.offer.id, tokenOf(sent.link)); // tokens are returned only once
-    await creatorConfirm(tokenOf(sent.link), { offerVersion: 1, eventKey: ek() });
+    if (saysYes) await creatorConfirm(tokenOf(sent.link), { offerVersion: 1, eventKey: ek() });
     return sent.offer;
   };
   const ari = await invite("Ari", slot("instagram", 0));
   const maya = await invite("Maya", slot("instagram", 1), 480_000);
   const sam = await invite("Sam", slot("tiktok"));
-  const lee = await invite("Lee", slot("tiktok"));
+  const lee = await invite("Lee", slot("tiktok"), undefined, leeSaysYes);
   await bookCreators(SESSION, campaignId, { offerIds: [ari.id, maya.id, sam.id], eventKey: ek() });
   await approveBrandExport(SESSION, campaignId);
   await creatorReply(links.get(sam.id)!, { text: "I need to pull out.", channel: "text", eventKey: ek() });
@@ -130,6 +130,23 @@ describe("Test 11: three ways to save Northline after Sam leaves", () => {
     expect(view.slots).toHaveLength(2);
     expect((await getLineup(SESSION, campaignId)).best!.totalCents).toBe(920_000);
     expect((await getSaveOptions(SESSION, campaignId)).options).toEqual([]);
+  });
+
+  it("a backup who never answered gets a real offer they can accept, then can be booked", async () => {
+    story = await samLeaves(false);
+    const raise = (await getSaveOptions(SESSION, campaignId)).options.find((o) => o.kind === "raise_budget")!;
+    const ask = await createSavePlan(SESSION, campaignId, { option: raise.id, eventKey: ek() });
+    await recordBrandAnswer(SESSION, ask.plan.id, { agreed: true, eventKey: ek() });
+
+    const backup = (await getSaveOptions(SESSION, campaignId)).options.find((o) => o.kind === "use_backup")!;
+    expect(backup).toMatchObject({ creatorName: "Lee", needsYesFrom: "creator", offerFeeCents: 320_000 });
+    const sent = await createSavePlan(SESSION, campaignId, { option: backup.id, eventKey: ek() });
+    expect(sent.plan.status).toBe("waiting");
+    const said = await creatorConfirm(tokenOf(sent.link!), { offerVersion: 2, eventKey: ek() });
+    expect(said.receipt.feeCents).toBe(320_000);
+
+    const done = await bookCreators(SESSION, campaignId, { offerIds: [sent.plan.offerId!], eventKey: ek() });
+    expect(done.totalCents).toBe(1_240_000);
   });
 
   it("a brand no changes nothing; a repeated event returns the first result; an old option is refused", async () => {

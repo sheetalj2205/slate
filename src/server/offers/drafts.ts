@@ -20,11 +20,12 @@ export function draftReply(creatorName: string, o: OfferLike, i: Interpretation)
       `we can offer ${formatCents(Number(fee.value))} for the ${o.terms.deliverable ?? "post"}${reuse && reuse.days ? ` and ${reuse.days} days of ${reuse.territory ?? ""} ${reuse.channels.join(", ")} reuse` : ""}.`,
     );
   }
+  if (!fee && i.intents.includes("question")) parts.push("thanks for your question.");
   if (i.questions.some((q) => /\bads?\b|paid|whitelist/i.test(q.text))) {
-    parts.push(o.terms.adsAllowed ? "Paid ads are included." : "That excludes paid ads and access to your account.");
+    parts.push(o.terms.adsAllowed ? "Paid ads are included." : !fee ? "Paid ads and access to your account are not included." : "That excludes paid ads and access to your account.");
   }
-  if (o.terms.postDate && !i.edits.some((e) => e.field === "postDate")) parts.push(`The ${o.terms.postDate} post date stays the same.`);
-  if (i.intents.includes("ambiguous")) parts.push("Just to check: would you like to go ahead with this offer, or pass?");
+  if (fee && o.terms.postDate && !i.edits.some((e) => e.field === "postDate")) parts.push(`The ${o.terms.postDate} post date stays the same.`);
+  if (i.intents.includes("ambiguous")) parts.push("just to check: would you like to go ahead with this offer, or pass?");
   if (i.intents.includes("interested") && !fee) parts.push("Great to hear. Please review the full terms and confirm if they work for you.");
   if (fee || i.intents.includes("rights_limit")) parts.push("Would you review the updated breakdown and confirm if it works?");
   parts.push(FINAL_CHOICE_NOTICE);

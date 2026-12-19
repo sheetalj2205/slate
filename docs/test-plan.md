@@ -14,6 +14,26 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-19: replies, booking and Save the deal
+Owner: Sheetal
+
+**Replies and booking**
+1. Maya writes "Yes if it's $4,800. Does that include ads?" -> her words show beside offers 01 and 02 without a reload, marked "This is not a yes"
+2. Pick "Accept $4,800", type $4,500 in the reply -> a warning. Fix it and double-click Send -> one offer goes out, and her old link stops working
+3. Correct a reading without a note -> refused. With a note -> new options, and never a yes
+4. Choose Sam and Lee for the one TikTok spot, then Lee without Sam -> both refused (too many people, then $400 over budget)
+5. Press "Book these three" -> $10,900 is set aside and everyone else goes on standby
+
+**Save the deal (tests 09 and 11)**
+1. Sam drops out -> Save the deal opens by itself: $9,200 used, $2,800 left, $400 over with Lee. Ari and Maya stay booked
+2. Ask Northline for $400 more -> a no changes nothing, a yes lets you book Lee, total $12,400
+3. Offer Lee $2,800 -> Lee's old link stops working and Lee must say yes again, total $12,000
+4. Go ahead with 2 videos -> all booked after Northline's yes, total $9,200. Reset and do it again in a new campaign -> works again
+5. Lee never answered -> Lee gets a working offer link, says yes, and can be booked
+
+**Small screens:** open it at 390 and 320 px -> nothing scrolls sideways
+Result: Pass in Chrome with the rules reader, all four endings, and in tests (`tests/reply-plan.test.ts`: 10, `tests/save.test.ts`, `tests/counter-suggest.test.ts`; `npm test`: 137). With the live Adaption key, Maya's message was read correctly and one of two drafts came from Adaption; the other fell back to Slate's wording. Not run: the whole story with the live reader
+
 ### 2026-12-19: creator phone screen
 Owner: Sheetal
 1. Open Ari's link, press "Review and accept", then double-tap "Say yes to $3,400" -> one yes, a receipt, and "Not booked yet"

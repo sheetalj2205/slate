@@ -194,6 +194,10 @@ describe("POST /api/interpretations/:id/suggest (database)", async () => {
     expect(s.recommended).toBe("meet_halfway");
     expect(s.draftReply).toContain("$4,500");
     expect(s.draftReply).toContain("Maya");
+    // Each option has its own reply, with its own price and an answer about ads.
+    expect(accept.draftReply).toContain("$4,800");
+    expect(accept.draftReply).not.toContain("$4,500");
+    for (const o of s.options) expect(o.draftReply, o.kind).toContain("Paid ads are not included.");
 
     await expect(suggestResponse("00000000-0000-4000-8000-00000000dead", counter.interpretationId)).rejects.toMatchObject({ status: 404 });
     const plain = await creatorReply(ari, { text: "Sounds great!", channel: "text", eventKey: ek() });

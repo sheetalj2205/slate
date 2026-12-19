@@ -1,4 +1,5 @@
-import type { CampaignView, CreatorCard, LineupResponse, OfferView, Platform, ScoredCreator } from "@/contracts";
+import type { CampaignView, CreatorCard, LineupResponse, OfferStatus, OfferView, Platform, ScoredCreator } from "@/contracts";
+import { currentOffer } from "./replyPlan";
 
 export type Person = {
   id: string;
@@ -19,9 +20,13 @@ export type Plan = {
   backups: Person[];
   /** Blocked, left out, or needing a check first. */
   others: Person[];
+  /** Everyone who was sent an offer: people still in first, then the best fit. */
+  asked: Person[];
   /** Picks and backups who have not been sent anything yet. */
   toInvite: Person[];
 };
+
+const ORDER: OfferStatus[] = ["booked", "said_yes", "negotiating", "interested", "sent", "standby", "expired", "declined", "withdrawn"];
 
 /** Puts each creator in one group for the campaign screen. Does no scoring of its own. */
 export function planCampaign(campaign: CampaignView, lineup: LineupResponse): Plan {
@@ -31,8 +36,7 @@ export function planCampaign(campaign: CampaignView, lineup: LineupResponse): Pl
     const pick = lineup.best?.picks.find((p) => p.creatorId === card.id);
     const invite = lineup.invite.find((i) => i.creatorId === card.id);
     const platform = pick?.platform ?? invite?.platform ?? card.platforms.find((p) => campaign.slots.some((s) => s.platform === p)) ?? null;
-    const offer =
-      campaign.offers.filter((o) => o.creatorId === card.id).reduce<OfferView | null>((a, o) => (!a || o.version >= a.version ? o : a), null);
+    const offer = currentOffer(campaign, card.id);
     return {
       id: card.id,
       card,
@@ -50,9 +54,13 @@ export function planCampaign(campaign: CampaignView, lineup: LineupResponse): Pl
   const isBackup = (p: Person) => !isPick(p) && lineup.invite.some((x) => x.creatorId === p.id);
   const picks = people.filter(isPick);
   const backups = people.filter(isBackup);
+  const asked = people
+    .filter((p) => p.offer && p.offer.status !== "draft")
+    .sort((a, b) => ORDER.indexOf(a.offer!.status) - ORDER.indexOf(b.offer!.status) || b.score.fit - a.score.fit);
   return {
     picks,
     backups,
+    asked,
     others: people.filter((p) => !isPick(p) && !isBackup(p)),
     toInvite: [...picks, ...backups].filter((p) => p.slotId && (!p.offer || p.offer.status === "draft")),
   };

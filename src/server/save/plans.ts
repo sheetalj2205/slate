@@ -34,19 +34,23 @@ export async function createSavePlan(sessionId: string, campaignId: string, inpu
   const text = (input.message ?? opt.draftMessage ?? "").trim() || null;
   if (opt.draftMessage && !text) throw invalid("This option sends a message. Write or keep the draft.");
 
-  // A lower offer is a new version for the creator, sent with the approved message.
+  // Asking one creator always sends a real offer with a working link: standby and
+  // replaced offers can't be accepted. A lower offer also makes the old yes stop counting.
   let offerId: string | null = null;
   let link: string | null = null;
-  if (opt.kind === "lower_offer") {
+  if (opt.creatorId && opt.needsYesFrom === "creator") {
     const cur = s.current.find((o) => o.creatorId === opt.creatorId);
-    if (!cur || opt.offerFeeCents == null) throw stale("That creator's offer changed. Reload the options.");
+    const who = s.creators.find((c) => c.id === opt.creatorId);
+    const open = s.slots.find((x) => who?.platforms.includes(x.platform) && !s.allocations.some((a) => a.slotId === x.id));
+    const slotId = cur?.slotId ?? open?.id;
+    if (!slotId || opt.offerFeeCents == null) throw stale("That creator's offer changed. Reload the options.");
     const draft = await createOffer(sessionId, {
       campaignId,
-      creatorId: cur.creatorId,
-      slotId: cur.slotId,
+      creatorId: opt.creatorId,
+      slotId,
       kind: "firm",
-      previousOfferId: cur.id,
-      lineItems: feeLineItems(opt.offerFeeCents, cur.terms),
+      previousOfferId: cur?.id,
+      lineItems: feeLineItems(opt.offerFeeCents, cur?.terms ?? s.camp.baseTerms),
     });
     const sent = await approveOffer(sessionId, draft.id, { eventKey: `${input.eventKey}:offer`, expectedVersion: draft.version, message: text ?? undefined });
     offerId = sent.offer.id;
@@ -62,10 +66,6 @@ export async function createSavePlan(sessionId: string, campaignId: string, inpu
         .returning();
       if (opt.needsYesFrom === "brand" && text) {
         await tx.insert(outbox).values({ campaignId, creatorId: null, kind: "brand", body: text, deliveryKey: `brand:${row.id}` });
-      }
-      if (opt.kind === "use_backup" && opt.needsYesFrom === "creator" && opt.creatorId && text) {
-        const cur = s.current.find((o) => o.creatorId === opt.creatorId);
-        await tx.insert(outbox).values({ campaignId, offerId: cur?.id ?? null, creatorId: opt.creatorId, kind: "reply", body: text, deliveryKey: `save:${row.id}` });
       }
       return { plan: toSavePlanView(row), link };
     });
