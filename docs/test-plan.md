@@ -71,7 +71,7 @@ Owner: Arnab
 2. Push to master -> the "Deploy to Vercel" action runs and goes green
 3. The action's last step gets HTTP 200 from https://slate-silk-ten.vercel.app
 4. Without the secret -> the action stops with "Add the VERCEL_TOKEN secret"
-Result: Pending until the secret is added
+Result: Pass. First run 50517340227 green in 59s after Sheetal's merge; live demo flow works
 
 ### 2026-12-19: similar past replies (Adaption search)
 Owner: Arnab
