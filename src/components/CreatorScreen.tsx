@@ -1,0 +1,396 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { CreatorOfferView, OfferStatus, ProcessReplyResponse } from "@/contracts";
+import { formatCents } from "@/lib/money";
+import { api, ApiProblem, messageOf } from "./api";
+import { ChangeForm } from "./ChangeForm";
+import { changeRows, TAP, termRows } from "./creatorMessages";
+import { shortDate } from "./format";
+
+const VIEWS = ["offer", "review", "changes", "decline", "dropout"] as const;
+type View = (typeof VIEWS)[number];
+type Channel = "text" | "voice" | "tap";
+type Reply = Pick<ProcessReplyResponse, "interpretation" | "status">;
+
+const REFRESH_MS = 8000;
+
+/** Works on plain http too, where crypto.randomUUID does not exist. */
+const newKey = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
+
+/** What the creator's spot looks like. Only a booking fills it. */
+const SPOT: Partial<Record<OfferStatus, string>> = {
+  sent: "Waiting for your answer",
+  interested: "You're interested. Not booked",
+  negotiating: "You sent a message. Not booked",
+  said_yes: "You said yes. Not booked yet",
+  booked: "Booked",
+  standby: "Standby. Not booked",
+};
+
+export function CreatorScreen({ token }: { token: string }) {
+  const path = `/api/creator/${encodeURIComponent(token)}`;
+  const [data, setData] = useState<CreatorOfferView | null>(null);
+  const [gone, setGone] = useState<{ status: number; message: string } | null>(null);
+  const [view, setView] = useState<View>("offer");
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
+  const [sent, setSent] = useState<string | null>(null);
+  const [stopped, setStopped] = useState(false);
+  const [confirmedAt, setConfirmedAt] = useState<string | null>(null);
+  const working = useRef(false);
+  const latest = useRef(0);
+  const unsent = useRef<{ text: string; key: string } | null>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const shownView = useRef<View>("offer");
+
+  const load = useCallback(async () => {
+    // An older answer must never replace a newer one.
+    const mine = ++latest.current;
+    try {
+      const next = await api<CreatorOfferView>(path);
+      if (mine === latest.current) {
+        setData(next);
+        setGone(null);
+      }
+    } catch (e) {
+      if (mine !== latest.current) return;
+      const status = e instanceof ApiProblem ? e.status : 0;
+      // A dropped connection keeps what is on screen. A dead link does not.
+      setGone((old) => old ?? { status, message: messageOf(e) });
+      if (status === 404 || status === 410) setData(null);
+    }
+  }, [path]);
+
+  // The manager's answer shows up without a reload.
+  useEffect(() => {
+    const refresh = () => {
+      if (!document.hidden && !working.current) void load();
+    };
+    const first = setTimeout(refresh, 0);
+    const timer = setInterval(refresh, REFRESH_MS);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      clearTimeout(first);
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, [load]);
+
+  // The phone's back button returns to the offer instead of leaving it.
+  useEffect(() => {
+    const back = () => {
+      const name = window.location.hash.slice(1);
+      setView(VIEWS.find((v) => v === name) ?? "offer");
+    };
+    window.addEventListener("popstate", back);
+    return () => window.removeEventListener("popstate", back);
+  }, []);
+
+  useEffect(() => {
+    if (shownView.current === view) return;
+    shownView.current = view;
+    window.scrollTo(0, 0);
+    heading.current?.focus({ preventScroll: true });
+  }, [view]);
+
+  function open(next: View) {
+    setProblem(null);
+    setSent(null);
+    window.history.pushState(null, "", `#${next}`);
+    setView(next);
+  }
+  function showOffer() {
+    setProblem(null);
+    window.history.replaceState(null, "", window.location.pathname);
+    setView("offer");
+  }
+
+  /** One action at a time, then the server's latest state. */
+  async function act(work: () => Promise<void>) {
+    // A ref, because a fast double-tap lands before the buttons are drawn as disabled.
+    if (working.current) return;
+    working.current = true;
+    setBusy(true);
+    setProblem(null);
+    try {
+      await work();
+      await load();
+      showOffer();
+      window.scrollTo(0, 0);
+    } catch (e) {
+      setProblem(messageOf(e));
+      await load();
+    }
+    setBusy(false);
+    working.current = false;
+  }
+
+  const reply = (text: string, channel: Channel) =>
+    act(async () => {
+      // Trying the same message again reuses its key, so the manager never gets it twice.
+      if (unsent.current?.text !== text) unsent.current = { text, key: newKey() };
+      const r = await api<Reply>(`${path}/reply`, "POST", { text, channel, eventKey: unsent.current.key });
+      unsent.current = null;
+      setSent(text);
+      setStopped(r.interpretation.intents.includes("opt_out"));
+    });
+
+  if (!data) {
+    return (
+      <main className="creator">
+        <div className="slate">
+          <div className="wrap">
+            <p className="brand">Slate</p>
+            {gone ? (
+              <>
+                <h1 className="title">{gone.status === 410 ? "This offer has expired" : gone.status === 404 ? "This link doesn't work" : "The offer didn't load"}</h1>
+                <p className="lead">
+                  {gone.status === 410
+                    ? "Reply to the message that brought you here and ask for a new link."
+                    : gone.status === 404
+                      ? "Open it again from the message we sent you. Part of the link may be missing."
+                      : gone.message}
+                </p>
+                {gone.status !== 410 && gone.status !== 404 && <button className="go" onClick={() => void load()}>Try again</button>}
+              </>
+            ) : (
+              <p role="status">Loading your offer...</p>
+            )}
+          </div>
+        </div>
+      </main>
+    );
+  }
+
+  const { offer, brandName, matchReason, notice, canConfirm, stale } = data;
+  const { terms, status } = offer;
+  const fee = formatCents(offer.feeCents);
+  const number = String(offer.version).padStart(2, "0");
+  const firm = offer.kind === "firm";
+  const answering = status === "sent" || status === "interested" || status === "negotiating";
+  const committed = status === "said_yes" || status === "booked" || status === "standby";
+  const closed = !answering && !committed && !stale;
+  // The offer can change while a form is open. Never leave an old form on screen.
+  const shown: View =
+    (view === "review" && canConfirm) || (view === "changes" && (answering || committed)) || (view === "decline" && answering) || (view === "dropout" && committed)
+      ? view
+      : "offer";
+
+  const confirm = () =>
+    act(async () => {
+      const r = await api<{ receipt: { confirmedAt: string } }>(`${path}/confirm`, "POST", { offerVersion: offer.version, eventKey: `confirm-${offer.id}` });
+      setSent(null);
+      setConfirmedAt(r.receipt.confirmedAt);
+    });
+
+  const alert = problem && <p className="alert" role="alert">{problem}</p>;
+  const back = <button disabled={busy} onClick={showOffer}>Back to the offer</button>;
+  const go = (label: string, onClick: () => void) => <button className="go" disabled={busy} onClick={onClick}>{busy ? "Sending..." : label}</button>;
+
+  const price = (
+    <section aria-labelledby="fee">
+      <h2 id="fee">Your fee</h2>
+      <dl className="terms num">
+        {terms.lineItems.map((l) => <div key={l.label}><dt>{l.label}</dt><dd>{formatCents(l.amountCents)}</dd></div>)}
+        <div className="total"><dt>Total</dt><dd>{fee} {terms.currency}</dd></div>
+      </dl>
+    </section>
+  );
+  const allTerms = (
+    <section aria-labelledby="terms">
+      <h2 id="terms">{committed ? "What you agreed to" : "What you'd agree to"}</h2>
+      <dl className="terms">
+        {termRows(terms).map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+      </dl>
+    </section>
+  );
+
+  if (shown !== "offer") {
+    return (
+      <main className="creator">
+        <div className="slate small">
+          <div className="wrap">
+            <p className="label">{brandName}, offer {number}</p>
+            <h1 className="title" ref={heading} tabIndex={-1}>
+              {{ review: "Check, then say yes", changes: committed ? "Send a message" : "Suggest changes or ask", decline: "Say no to this offer?", dropout: "Drop out?" }[shown]}
+            </h1>
+          </div>
+        </div>
+        <div className="wrap below">
+          {shown === "review" && (
+            <>
+              {price}
+              {allTerms}
+              <p className="say">{notice}</p>
+              <div className="stack">
+                {alert}
+                {go(`Say yes to ${fee}`, confirm)}
+                {back}
+              </div>
+            </>
+          )}
+          {shown === "changes" && (
+            <>
+              <ChangeForm offer={offer} termsToo={answering} busy={busy} onSend={reply} />
+              <div className="stack">
+                {alert}
+                {back}
+              </div>
+            </>
+          )}
+          {shown === "decline" && (
+            <>
+              <p>You don&apos;t need to give a reason. This closes the offer.</p>
+              <div className="stack">
+                {alert}
+                {go("Decline this offer", () => reply(TAP.decline, "tap"))}
+                {back}
+              </div>
+              <section className="apart" aria-labelledby="stop">
+                <h2 id="stop">Don&apos;t want offers from us at all?</h2>
+                <p>This says no and asks us not to contact you again.</p>
+                <button disabled={busy} onClick={() => reply(TAP.stop, "tap")}>Decline and stop contact</button>
+              </section>
+            </>
+          )}
+          {shown === "dropout" && (
+            <>
+              <p>
+                {status === "booked"
+                  ? "You're booked. If you drop out, the manager will look for someone else, and you can't undo it here."
+                  : "The manager will take you off this campaign. You can't undo it here."}
+              </p>
+              <div className="stack">
+                {alert}
+                {go("Drop out", () => reply(TAP.dropOut, "tap"))}
+                {back}
+              </div>
+            </>
+          )}
+        </div>
+      </main>
+    );
+  }
+
+  const title = stale
+    ? "This offer was replaced"
+    : status === "booked"
+      ? "You're booked"
+      : status === "standby"
+        ? "You're on standby"
+        : status === "said_yes"
+          ? "You said yes"
+          : closed
+            ? status === "withdrawn" ? "You dropped out" : status === "declined" ? "You said no" : "This offer is closed"
+            : terms.deliverable ?? "An offer for you";
+
+  const next =
+    status === "booked"
+      ? "The manager has booked you. Nothing else to do here."
+      : status === "standby"
+        ? "The manager has filled this campaign for now. We'll contact you first if a spot opens."
+        : notice;
+
+  return (
+    <main className="creator">
+      <div className="slate">
+        <div className="wrap">
+          <p className="label between"><span>{answering ? `${brandName} would like` : brandName}</span> <span>{firm ? `Offer ${number}` : "Interest check"}</span></p>
+          <h1 className="title" ref={heading} tabIndex={-1}>{title}</h1>
+          {!closed && !stale && (
+            <>
+              <p className="price num">{fee}</p>
+              <p className="lead">
+                {!answering && terms.deliverable && <>{terms.deliverable}<br /></>}
+                Post on {terms.postDate ? shortDate(terms.postDate) : "a date not agreed yet"}
+                {terms.adsAllowed === false && <><br />No paid ads</>}
+              </p>
+              <p className={`spot${status === "booked" ? " filled" : ""}`} role="status"><b>{offer.creatorName}</b> <span className="label">{SPOT[status]}</span></p>
+            </>
+          )}
+        </div>
+      </div>
+
+      <div className="wrap below">
+        {sent && (
+          <section className="sent" role="status">
+            <h2>Sent to the manager</h2>
+            <p className="quote">{sent}</p>
+            {answering && <p>You haven&apos;t accepted anything. You&apos;ll get an answer or a new offer.</p>}
+          </section>
+        )}
+
+        {stale && (
+          <section aria-labelledby="changed">
+            <h2 id="changed">What changed in offer {String(stale.currentVersion).padStart(2, "0")}</h2>
+            {changeRows(stale.changes).map(([label, from, to]) => (
+              <dl className="terms" key={label}>
+                <div><dt>{label}</dt><dd><s>{from}</s> <b>{to}</b></dd></div>
+              </dl>
+            ))}
+            <p className="say">You can&apos;t accept offer {number} any more. Open the link in our newest message to see offer {String(stale.currentVersion).padStart(2, "0")}.</p>
+          </section>
+        )}
+
+        {closed && (
+          <section>
+            <p>
+              {stopped
+                ? "We won't contact you again."
+                : status === "expired" ? "It can't be accepted any more." : "Thanks for telling us. You don't need to do anything else."}
+            </p>
+            {!stopped && status !== "expired" && (
+              <div className="stack apart">
+                {alert}
+                <button disabled={busy} onClick={() => reply(TAP.stop, "tap")}>Don&apos;t contact me again</button>
+              </div>
+            )}
+          </section>
+        )}
+
+        {committed && (
+          <>
+            <p className="say">{next}</p>
+            <section aria-labelledby="receipt">
+              <h2 id="receipt">Your receipt</h2>
+              <p className="soft">
+                Offer {number}, {fee}
+                {confirmedAt && `, confirmed ${new Date(confirmedAt).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}`}
+              </p>
+            </section>
+            {price}
+            {allTerms}
+            <div className="stack">
+              {alert}
+              <button disabled={busy} onClick={() => open("changes")}>Send a message</button>
+              <button disabled={busy} onClick={() => open("dropout")}>Drop out</button>
+            </div>
+          </>
+        )}
+
+        {answering && (
+          <>
+            <section aria-labelledby="why">
+              <h2 id="why">Why you</h2>
+              <p>{matchReason}</p>
+            </section>
+            {price}
+            {allTerms}
+            <p className="say">{notice}</p>
+            {firm && !canConfirm && <p className="alert">Some terms are not agreed yet, so you can&apos;t accept this offer. Ask the manager about them.</p>}
+            {canConfirm && (
+              <div className="stick"><button className="go" disabled={busy} onClick={() => open("review")}>Review and accept</button></div>
+            )}
+            <div className="stack">
+              {alert}
+              <button disabled={busy} onClick={() => open("changes")}>Suggest changes or ask</button>
+              {status === "sent" && <button disabled={busy} onClick={() => reply(TAP.interested, "tap")}>{firm ? "Interested only" : "I'm interested"}</button>}
+              <button disabled={busy} onClick={() => open("decline")}>Decline</button>
+            </div>
+          </>
+        )}
+      </div>
+    </main>
+  );
+}

@@ -286,10 +286,10 @@ S2. Adaption test replies (start Fri night, finish Sat morning)
 Done when: Arnab has the practice set by Saturday 10 AM.
 
 S3. Creator phone screen (Sat morning)
-- [ ] Offer card: match reason, total fee with breakdown, all terms
-- [ ] Buttons: Review and accept, Suggest changes or ask, Interested only, Decline
-- [ ] Change price, dates or rights, plus free text. Voice becomes text the creator checks before sending.
-- [ ] Final summary, confirm, receipt. Show "The manager makes the final choice" before confirm, then Booked or Standby after. Separate "do not contact me" choice, and a way to drop out after booking.
+- [x] Offer card: match reason, total fee with breakdown, all terms
+- [x] Buttons: Review and accept, Suggest changes or ask, Interested only, Decline
+- [x] Change price, dates or rights, plus free text. Voice becomes text the creator checks before sending.
+- [x] Final summary, confirm, receipt. Show "The manager makes the final choice" before confirm, then Booked or Standby after. Separate "do not contact me" choice, and a way to drop out after booking.
 Done when: the full flow works on a real phone.
 
 S4. Replies, booking and Save the deal (Sat 10 AM to 4 PM)
