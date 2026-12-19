@@ -2,12 +2,15 @@
  * Scores a reply reader against labelled replies.
  *
  *   npm run eval                                  rules reader, both practice files
+ *   npm run eval -- --reader gemini --limit 100   Gemini on the first 100 (free tier, needs GEMINI_API_KEY)
  *   npm run eval -- --reader claude --limit 100   Claude on the first 100 (costs money)
+ *   --concurrency N   requests at once (default 2 for Gemini's free tier, 8 for Claude)
  *   npm run eval -- --file data/practice.jsonl --misses /tmp/misses.jsonl
  *
  * Reports macro F1 over intents, recall per intent, exact term match, review
  * rate, false yeses and speed. Uses the same reader code as the app.
  */
+import "./env";
 import { readFileSync, writeFileSync } from "node:fs";
 import type { Intent, Terms, TermEdit } from "@/contracts";
 import { interpretReply, type ReplyContext } from "@/server/ai/replyReader";
@@ -94,15 +97,22 @@ async function pool<T, R>(items: T[], size: number, fn: (t: T) => Promise<R>): P
 }
 
 async function main() {
-  const reader = (arg("reader") ?? "rules") as "rules" | "claude";
+  const reader = (arg("reader") ?? "rules") as "rules" | "claude" | "gemini";
+  if (!["rules", "claude", "gemini"].includes(reader)) throw new Error(`Unknown reader "${reader}". Use rules, claude or gemini.`);
+  if (reader === "gemini" && !process.env.GEMINI_API_KEY) throw new Error("Set GEMINI_API_KEY in .env.local first.");
+  // The free tier limits requests per minute, so a rate-limited call waits and retries.
+  process.env.SLATE_AI_RETRIES ??= reader === "gemini" ? "6" : "2";
+  const concurrency = Number(arg("concurrency") ?? (reader === "gemini" ? 2 : reader === "claude" ? 8 : 1));
   const files = arg("file")?.split(",") ?? ["data/practice.jsonl", "data/practice-more.jsonl"];
   const limit = Number(arg("limit") ?? Infinity);
   let rows: Row[] = files.flatMap((f) => readFileSync(f, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l) as Row));
   rows = rows.slice(0, limit);
 
-  const results = await pool(rows, reader === "claude" ? 8 : 1, async (r) => {
+  let done = 0;
+  const results = await pool(rows, concurrency, async (r) => {
     const t0 = performance.now();
     const got = await interpretReply(contextFor(r), 1, { reader });
+    if (reader !== "rules" && ++done % 25 === 0) console.error(`${done} of ${rows.length} read`);
     return { r, got, ms: performance.now() - t0 };
   });
 
@@ -136,7 +146,7 @@ async function main() {
       notYes++;
       if (have.has("interested") && !review) falseYes++;
     }
-    if (reader === "claude" && got.source !== "claude") fellBack++;
+    if (reader !== "rules" && got.source !== reader) fellBack++;
     if (!intentsOk || !termsOk || review !== r.answer.needsReview) {
       misses.push({
         id: r.id,
@@ -170,7 +180,7 @@ async function main() {
     termExactWhenChanged: pct(withTermsExact, withTerms),
     reviewRate: { reader: pct(reviewPred, n), labels: pct(reviewTrue, n), agree: pct(reviewAgree, n), caught: pct(reviewCaught, reviewTrue) },
     falseYes: `${falseYes} of ${notYes}`,
-    fellBackToRules: reader === "claude" ? fellBack : undefined,
+    fellBackToRules: reader === "rules" ? undefined : fellBack,
     speedMs: { p50: Math.round(q(0.5)), p95: Math.round(q(0.95)) },
   };
   console.log(JSON.stringify(report, null, 2));
@@ -184,7 +194,7 @@ async function main() {
 main().then(
   () => process.exit(0),
   (e) => {
-    console.error(e);
+    console.error(e instanceof Error ? e.message : e);
     process.exit(1);
   },
 );

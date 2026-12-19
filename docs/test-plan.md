@@ -14,6 +14,14 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-19: Gemini as a free reader
+Owner: Arnab
+1. With only `GEMINI_API_KEY` in `.env.local`, start the app and paste a brief -> the brief is read by Gemini
+2. Run `npm run eval -- --reader gemini --limit 100` -> a score, with "fellBackToRules" near 0
+3. Remove the key -> the app uses the rules reader, with no errors
+4. Make Gemini fail (for example a wrong key) -> the reply still saves, uses the rules reader and goes to review
+Result: Steps 3 and 4 pass in tests (`npm test`: 66). Steps 1 and 2 need a real key: not run yet
+
 ### 2026-12-19: reply scoring, label rules and duplicate invites
 Owner: Arnab
 1. Run `npm run eval` -> macro F1 0.999, term changes 100%, "false yes" 0 of 427 on the 1,197 practice replies. The rules were tuned on these replies, so the honest score comes from the 78 exam replies

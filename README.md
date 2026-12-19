@@ -13,14 +13,14 @@
 2. Make a test database: `docker exec slate-db psql -U slate -c "CREATE DATABASE slate_test;"`
 3. Copy settings: `cp .env.example .env.local`
 4. Create the tables: `npm run db:migrate` and `npm run db:test:migrate`
-5. Optional: add `ANTHROPIC_API_KEY` to `.env.local`. Without it, Slate uses its rules reader.
+5. Optional: add a free `GEMINI_API_KEY` (from Google AI Studio, https://aistudio.google.com) or a paid `ANTHROPIC_API_KEY` to `.env.local`. Without one, Slate uses its rules reader.
 
 **Other commands**
 
 1. `npm test`: all tests, including the full Northline story on a real database
 2. `npm run arena`: writes `arena/answers.json` from our own input, [arena/input.example.json](arena/input.example.json)
 3. `npm run examples`: writes one Northline response per route to [docs/examples](docs/examples)
-4. `npm run eval`: scores the reply reader on the practice replies in [data](data). Add `-- --reader claude` to score Claude (needs a Claude API key, and costs money)
+4. `npm run eval`: scores the reply reader on the practice replies in [data](data). Add `-- --reader gemini --limit 100` to score Gemini on its free tier, or `-- --reader claude` to score Claude (paid)
 
 **Use the SDK (about 2 minutes)**
 

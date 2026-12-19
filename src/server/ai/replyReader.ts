@@ -3,7 +3,9 @@ import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import type { Interpretation, Terms, TermEdit } from "@/contracts";
 import { EditField, Intent } from "@/contracts";
 import { findAmounts, formatCents, hasConfusableNumbers } from "@/lib/money";
-import { claudeEnabled, effort, getClaude, SLATE_MODEL } from "./claude";
+import { effort, getClaude, SLATE_MODEL } from "./claude";
+import { geminiJson } from "./gemini";
+import { aiProvider } from "./provider";
 import { readReplyByRules, type RawReading } from "./replyRules";
 
 export type ReplyContext = {
@@ -19,8 +21,8 @@ export type ReplyContext = {
   alreadySaidYes?: boolean;
 };
 
-/** What we ask Claude to return. Values are strings and get normalized by code. */
-const ClaudeReading = z.object({
+/** What we ask the model to return. Values are strings and get normalized by code. */
+const ModelReading = z.object({
   intents: z.array(Intent),
   edits: z.array(z.object({ field: EditField, value: z.string(), quote: z.string() })),
   questions: z.array(z.object({ text: z.string(), quote: z.string() })),
@@ -70,21 +72,26 @@ function describeOffer(ctx: ReplyContext) {
   ].join("\n");
 }
 
+const userPrompt = (ctx: ReplyContext) => `<offer>\n${describeOffer(ctx)}\n</offer>\n<reply channel="${ctx.channel}">\n${ctx.text}\n</reply>`;
+
 async function readWithClaude(ctx: ReplyContext): Promise<RawReading> {
   const res = await getClaude().messages.parse({
     model: SLATE_MODEL,
     max_tokens: 4000,
-    output_config: { format: zodOutputFormat(ClaudeReading), effort: effort() },
+    output_config: { format: zodOutputFormat(ModelReading), effort: effort() },
     system: SYSTEM,
-    messages: [
-      {
-        role: "user",
-        content: `<offer>\n${describeOffer(ctx)}\n</offer>\n<reply channel="${ctx.channel}">\n${ctx.text}\n</reply>`,
-      },
-    ],
+    messages: [{ role: "user", content: userPrompt(ctx) }],
   });
   if (res.stop_reason === "refusal" || !res.parsed_output) throw new Error(`Claude returned no reading (${res.stop_reason})`);
-  const out = res.parsed_output;
+  return fromModel(res.parsed_output);
+}
+
+async function readWithGemini(ctx: ReplyContext): Promise<RawReading> {
+  return fromModel(await geminiJson(ModelReading, SYSTEM, userPrompt(ctx)));
+}
+
+/** Turns a model's string values into typed edits. Values it can't read go to review. */
+function fromModel(out: z.infer<typeof ModelReading>): RawReading {
   const reviewReasons = out.uncertain ? [out.uncertaintyReason || "The model was unsure."] : [];
   const edits: TermEdit[] = [];
   for (const e of out.edits) {
@@ -182,24 +189,24 @@ export function verifyReading(reading: RawReading, ctx: ReplyContext, currentVer
 }
 
 /**
- * Reads a reply. Uses Claude when configured and falls back to the rules
- * reader (marked for review) if the model fails or times out.
+ * Reads a reply with the chosen model (Claude or Gemini) and falls back to the
+ * rules reader (marked for review) if the model fails or times out.
  */
 export async function interpretReply(
   ctx: ReplyContext,
   currentVersion: number,
-  opts: { reader?: "auto" | "rules" | "claude" } = {},
+  opts: { reader?: "auto" | "rules" | "claude" | "gemini" } = {},
 ): Promise<Interpretation> {
   let reading: RawReading;
   let source: Interpretation["source"] = "rules";
   const t = ctx.terms;
   const current = { adsAllowed: t.adsAllowed ?? undefined, exclusivity: t.exclusivity ?? undefined, revisions: t.revisions ?? undefined, reuseDays: t.reuse?.days ?? undefined, postDate: t.postDate ?? undefined };
   const rules = () => readReplyByRules(ctx.text, { channel: ctx.channel, currentFeeCents: ctx.feeCents, current });
-  const reader = opts.reader ?? "auto";
-  if (reader === "claude" || (reader === "auto" && claudeEnabled())) {
+  const reader = !opts.reader || opts.reader === "auto" ? aiProvider() : opts.reader;
+  if (reader !== "rules") {
     try {
-      reading = await readWithClaude(ctx);
-      source = "claude";
+      reading = reader === "claude" ? await readWithClaude(ctx) : await readWithGemini(ctx);
+      source = reader;
     } catch (err) {
       reading = rules();
       reading.reviewReasons.unshift(`AI reading failed (${err instanceof Error ? err.message : "unknown error"}). The rules reader was used; please check.`);

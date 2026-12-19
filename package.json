@@ -18,6 +18,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",
+    "@google/genai": "^3.12.0",
     "drizzle-orm": "^0.45.4",
     "highs": "^1.16.1",
     "next": "16.5.3",
