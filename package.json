@@ -16,7 +16,8 @@
     "sdk:example": "tsx sdk/example.ts",
     "eval": "tsx scripts/eval.ts",
     "relabel": "tsx scripts/relabel.ts",
-    "train": "tsx scripts/train.ts"
+    "train": "tsx scripts/train.ts",
+    "vercel-build": "tsx scripts/migrate.ts && next build"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",

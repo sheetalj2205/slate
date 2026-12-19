@@ -1,0 +1,10 @@
+# Never upload secrets, private data or local work folders to Vercel.
+.env*.local
+.env.local
+.env.vercel.local
+data/private
+.claude
+.next
+node_modules
+evals
+arena
