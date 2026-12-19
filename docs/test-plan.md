@@ -14,6 +14,15 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-19: counter-offer suggestions
+Owner: Arnab
+1. Invite Ari, Maya and Sam on the Northline demo; Ari and Sam say yes; Maya replies "Yes if it's $4.8k" -> POST /api/interpretations/:id/suggest returns accept $4,800, meet halfway $4,500, $4,000 without reuse, keep $4,200, each with budget left; halfway is recommended
+2. Ask for a suggestion on a plain "Sounds great!" reply -> 400; from another session -> 404
+3. Without ADAPTION_API_KEY -> source "rules" and a template draft naming only $4,500
+4. Adaption returns a draft naming another amount -> the template is used instead
+5. A post date after the campaign deadline -> accept says so and is not recommended
+Result: Pass in tests (`tests/counter-suggest.test.ts`: 13). Step 3 with a real key needs the app running: not run yet
+
 ### 2026-12-19: creator background check with Adaption web search
 Owner: Arnab
 1. With `ADAPTION_API_KEY` in `.env.local`, POST /api/creators/:id/check with `{ "campaignId": "...", "handle": "@mkbhd", "name": "Marques Brownlee" }` -> recent brands, competitor conflicts and risks, each with a source link
