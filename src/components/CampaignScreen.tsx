@@ -15,6 +15,7 @@ import { Messages } from "./Messages";
 import { Count, useSettle } from "./motion";
 import { inviteLabel, needsReply, nextStep, type NextStep, statusWords, STEPS } from "./nextStep";
 import { NoteCards } from "./NoteCards";
+import { Activity } from "./Activity";
 import { bookingCheck, listNames, previewOption, reviewGroups, type Board } from "./replyPlan";
 import { openOptions, SaveDeal, waitingPlans } from "./SaveDeal";
 import { REFRESH_MS } from "./usePolled";
@@ -426,6 +427,7 @@ export function CampaignScreen({ id }: { id: string }) {
           <Messages campaign={campaign} asked={asked} groups={groups} now={data.at} busy={busy} change={change}>
             <NoteCards notes={campaign.suggestedNotes} busy={busy} change={change} />
           </Messages>
+          <Activity id={id} stamp={data.at} />
         </div>
       </div>
 

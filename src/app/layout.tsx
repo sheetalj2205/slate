@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
+import "./additions.css";
 
 const sans = Inter({ subsets: ["latin"], variable: "--sans" });
 // Stands in for Boska if Fontshare cannot be reached.

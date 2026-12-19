@@ -14,6 +14,15 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-19: UI gaps from the live review (loading, deal search, activity, tab dots, brand preview)
+Owner: Arnab
+1. Open any Slate tab -> while it loads, a pulsing outline of the band and 4 placeholder rows shows instead of a blank band. With reduced motion on, the outline doesn't pulse.
+2. All deals -> type "foot" -> "2 of 6 deals" (Northline, Pinecrest) and a Clear link. The stage filter and Sort work. The default sort keeps the CRM's order. With no match you see "No deals match" and "Show all deals".
+3. Run `npx vitest run tests/activity.test.ts` -> 1 pass. On the creator team page, Activity lists the deal's history newest first (offers sent, replies in plain words with the quote, said yes, booked). Another session gets a 404.
+4. Open Brand team, go back to Creator team, then have Maya reply -> a red dot appears on "Brand team" within about 8 seconds. Opening Brand team clears it. The dots use only brand-safe data.
+5. Brand's page before sharing -> two next steps ("Book every creator, 0 of 3 booked", then share) and a greyed "Preview so far" with open spots and the current total.
+Result: Pass. Checked in the browser with no console errors. Undo after "Leave out" already existed.
+
 ### 2026-12-19: A5, creator page matches Sheetal's 8 phone mockups
 Owner: Arnab
 1. Run `npx vitest run tests/creator-steps.test.ts` -> 1 pass. The creator view now has `changedFrom`, `managerMessage` and `lastMessage`.

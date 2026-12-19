@@ -13,6 +13,19 @@ export function BoardOutline() {
   );
 }
 
+/** Placeholder rows where the list of creators or deals will be. */
+function RowsOutline() {
+  return (
+    <div className="rows-outline" aria-hidden="true">
+      <div className="wrap">
+        {[0, 1, 2, 3].map((i) => (
+          <div className="row" key={i}><i className="ava" /><i className="line" /><i className="line short" /></div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /** Shown in place of a screen until its first answer arrives. */
 export function Waiting({ problem, what }: { problem: string | null; what: string }) {
   return (
@@ -34,6 +47,7 @@ export function Waiting({ problem, what }: { problem: string | null; what: strin
           </>
         )}
       </div>
+      {!problem && <RowsOutline />}
     </div>
   );
 }

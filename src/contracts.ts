@@ -401,6 +401,20 @@ export const BrandView = z.object({
 });
 export type BrandView = z.infer<typeof BrandView>;
 
+// ---------- Deal activity (creator team only) ----------
+/** One line in a deal's history, newest first. Creator team only: it can name fees and quote creators. */
+export const ActivityItem = z.object({
+  at: z.string(),
+  actor: z.enum(["manager", "creator", "brand", "slate"]),
+  creatorName: z.string().nullable(),
+  text: z.string(),
+  /** The creator's own words, when the line is a reply. */
+  quote: z.string().nullable(),
+});
+export type ActivityItem = z.infer<typeof ActivityItem>;
+export const ActivityView = z.object({ items: z.array(ActivityItem) });
+export type ActivityView = z.infer<typeof ActivityView>;
+
 // ---------- Creator phone ----------
 
 /** GET /api/phone: every invited creator in this session, grouped by deal, for the demo phone window. */
