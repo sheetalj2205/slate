@@ -24,6 +24,12 @@ Owner: Sheetal
 Result: Pass in Chrome with the rules reader. Step 4 used a made-up search response. Lint, tsc, 185 tests and the build pass.
 Not run: step 4 with the real Adaption search (needs the dataset id), Safari, Firefox and a real phone.
 
+### 2026-12-19: Book anyone who said yes into an open spot, even while others haven't answered
+Owner: Arnab
+1. Run `npx vitest run tests/save-partial.test.ts` -> 2 pass.
+2. Northline: book Ari, then have Maya say yes while Sam hasn't answered. Save the deal shows "Book Maya, who already said yes" with a Book Maya button, and booking works.
+Result: Pass.
+
 ### 2026-12-19: Save the deal can book one creator who said yes
 Owner: Arnab
 1. Run `npx vitest run tests/save-partial.test.ts` -> pass.

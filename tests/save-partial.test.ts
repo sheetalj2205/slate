@@ -7,7 +7,7 @@ import { eq } from "drizzle-orm";
 import { closeDb, getDb } from "@/db/client";
 import { resetSession } from "@/db/seed";
 import { session as sessionTable } from "@/db/schema";
-import { OSTERLANE_DEAL_ID } from "@/db/crm";
+import { NORTHLINE_DEAL_ID, OSTERLANE_DEAL_ID } from "@/db/crm";
 import { importCampaign } from "@/server/crm";
 import { approveOffer, createOffer, creatorConfirm, creatorReply } from "@/server/offers/ledger";
 import { bookCreators } from "@/server/offers/booking";
@@ -53,5 +53,28 @@ describe("Save the deal with a partial fill", () => {
     expect(booked.booked.map((b) => b.status)).toEqual(["booked"]);
     // Dez is booked, so the option goes away. One TikTok spot is still open.
     expect((await getSaveOptions(SESSION, os.id)).options.some((o) => o.creatorName === "Dez")).toBe(false);
+  });
+
+  it("Northline: after booking Ari, Maya who said yes can be booked while others haven't answered", async () => {
+    await resetSession(getDb(), SESSION, "crm");
+    const nl = await importCampaign(SESSION, { crmDealId: NORTHLINE_DEAL_ID });
+    const id = (name: string) => nl.creators.find((c) => c.name === name)!.id;
+    const slot = (platform: string, i = 0) => nl.slots.filter((s) => s.platform === platform)[i].id;
+    const invite = async (name: string, slotId: string) => {
+      const d = await createOffer(SESSION, { campaignId: nl.id, creatorId: id(name), slotId, kind: "firm" });
+      const s = await approveOffer(SESSION, d.id, { eventKey: ek(), expectedVersion: 1 });
+      return { offer: s.offer, token: tokenOf(s.link) };
+    };
+    const ari = await invite("Ari", slot("instagram", 0));
+    const maya = await invite("Maya", slot("instagram", 1));
+    await invite("Sam", slot("tiktok"));
+    await creatorConfirm(ari.token, { offerVersion: 1, eventKey: ek() });
+    await bookCreators(SESSION, nl.id, { offerIds: [ari.offer.id], eventKey: ek() });
+    await creatorConfirm(maya.token, { offerVersion: 1, eventKey: ek() });
+
+    const save = await getSaveOptions(SESSION, nl.id);
+    expect(save.options.find((o) => o.creatorName === "Maya" && o.needsYesFrom === null)).toMatchObject({ summary: "Book Maya, who already said yes" });
+    const booked = await bookCreators(SESSION, nl.id, { offerIds: [maya.offer.id], eventKey: ek() });
+    expect(booked.booked.map((b) => b.status)).toEqual(["booked"]);
   });
 });

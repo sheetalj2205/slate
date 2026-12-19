@@ -104,13 +104,15 @@ export async function computeSaveOptions(s: State): Promise<SaveOptionsResponse>
     gapCents = lineup.gap.overCapCents ?? 0;
   }
 
-  // No full set can fill every open spot, but someone who already said yes can still fill one of them.
-  if (!lineup.best) {
+  // Anyone who already said yes can fill an open spot on their platform now, even while the rest
+  // of a full set hasn't answered, or when no full set exists at all.
+  {
+    const covered = new Set(options.filter((o) => o.needsYesFrom === null).flatMap((o) => (lineup.best?.picks ?? []).filter((p) => !p.locked).map((p) => p.creatorId).concat(o.creatorId ?? [])));
     const allocated = new Set(s.allocations.map((a) => a.offerId));
     let room = left;
     const taken = new Set<string>();
     for (const o of s.current) {
-      if (allocated.has(o.id) || !saidYesAt(o, o.feeCents)) continue;
+      if (allocated.has(o.id) || covered.has(o.creatorId) || !saidYesAt(o, o.feeCents)) continue;
       const platform = s.slots.find((x) => x.id === o.slotId)?.platform;
       const spot = openSlots.find((x) => !taken.has(x.id) && (x.id === o.slotId || x.platform === platform));
       if (!spot || (room != null && o.feeCents > room)) continue;
