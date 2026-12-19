@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
+import { unstable_rethrow } from "next/navigation";
 import { ZodError, type z } from "zod";
 import { ApiFailure } from "./errors";
 
@@ -9,6 +10,11 @@ export async function sessionId(): Promise<string> {
   const id = (await cookies()).get(SESSION_COOKIE)?.value;
   if (!id) throw new ApiFailure(401, "forbidden", "No demo session. Call POST /api/session/reset first.");
   return id;
+}
+
+/** The session id if the judge has one, else null. */
+export async function optionalSessionId(): Promise<string | null> {
+  return (await cookies()).get(SESSION_COOKIE)?.value ?? null;
 }
 
 export async function body<T extends z.ZodTypeAny>(req: Request, schema: T): Promise<z.infer<T>> {
@@ -28,6 +34,7 @@ export function route<A extends unknown[]>(fn: (...args: A) => Promise<unknown>)
       const result = await fn(...args);
       return result instanceof Response ? result : NextResponse.json(result);
     } catch (err) {
+      unstable_rethrow(err); // Next's own signals, such as "this route is dynamic", must pass through
       if (err instanceof ApiFailure) {
         return NextResponse.json({ error: { code: err.code, message: err.message }, latest: err.latest }, { status: err.status });
       }

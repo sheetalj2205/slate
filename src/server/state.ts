@@ -1,7 +1,7 @@
 import { and, asc, desc, eq, inArray } from "drizzle-orm";
 import type { DbOrTx } from "@/db/client";
-import { allocation, brandExport, campaign, creator, evidence, interpretation, message, offer, outbox, slot, suppression } from "@/db/schema";
-import type { CampaignView, CreatorCard, Interpretation, OfferStatus, OfferView, ReviewItem, Terms } from "@/contracts";
+import { allocation, brandExport, campaign, creator, evidence, interpretation, message, offer, outbox, savePlan, slot, suppression } from "@/db/schema";
+import type { CampaignView, CreatorCard, Interpretation, OfferStatus, OfferView, ReviewItem, SaveOptionKind, SavePlanView, Terms } from "@/contracts";
 import { STATUS_LABEL } from "@/contracts";
 import { notFound } from "./errors";
 import { categoryKeywords } from "./ai/briefReader";
@@ -55,7 +55,8 @@ export async function getCampaignRow(db: DbOrTx, sessionId: string, campaignId: 
 /** Everything about one campaign, loaded in a handful of queries. */
 export async function loadState(db: DbOrTx, sessionId: string, campaignId: string) {
   const camp = await getCampaignRow(db, sessionId, campaignId);
-  const slots = await db.select().from(slot).where(eq(slot.campaignId, campaignId)).orderBy(asc(slot.position));
+  // Dropped slots (the brand agreed to fewer videos) are never filled again.
+  const slots = await db.select().from(slot).where(and(eq(slot.campaignId, campaignId), eq(slot.dropped, false))).orderBy(asc(slot.position));
   const creators = await db.select().from(creator).where(eq(creator.sessionId, sessionId)).orderBy(asc(creator.key));
   const creatorIds = creators.map((c) => c.id);
   const ev = creatorIds.length ? await db.select().from(evidence).where(inArray(evidence.creatorId, creatorIds)) : [];
@@ -71,6 +72,7 @@ export async function loadState(db: DbOrTx, sessionId: string, campaignId: strin
         .orderBy(asc(interpretation.createdAt))
     : [];
   const out = await db.select().from(outbox).where(eq(outbox.campaignId, campaignId)).orderBy(asc(outbox.createdAt));
+  const plans = await db.select().from(savePlan).where(eq(savePlan.campaignId, campaignId)).orderBy(asc(savePlan.createdAt));
   const [lastExport] = await db.select().from(brandExport).where(eq(brandExport.campaignId, campaignId)).orderBy(desc(brandExport.createdAt)).limit(1);
 
   // Latest version per thread is the offer that counts.
@@ -80,9 +82,22 @@ export async function loadState(db: DbOrTx, sessionId: string, campaignId: strin
     if (!prev || o.version > prev.version) latestByThread.set(o.threadId, o);
   }
   const current = [...latestByThread.values()];
-  return { camp, slots, creators, evidence: ev, suppression: supp, offers, current, allocations: allocs, interps, outbox: out, lastExport };
+  return { camp, slots, creators, evidence: ev, suppression: supp, offers, current, allocations: allocs, interps, outbox: out, lastExport, plans };
 }
 export type State = Awaited<ReturnType<typeof loadState>>;
+
+export function toSavePlanView(p: typeof savePlan.$inferSelect): SavePlanView {
+  return {
+    id: p.id,
+    kind: p.kind as SaveOptionKind,
+    option: p.option,
+    status: p.status,
+    message: p.message,
+    offerId: p.offerId,
+    createdAt: p.createdAt.toISOString(),
+    answeredAt: p.answeredAt?.toISOString() ?? null,
+  };
+}
 
 export function briefInput(s: State): BriefInput {
   const b = s.camp.brief;
@@ -231,7 +246,7 @@ export async function campaignView(s: State): Promise<CampaignView> {
     outbox: s.outbox.map((x) => ({
       id: x.id,
       offerId: x.offerId,
-      creatorName: name(x.creatorId),
+      creatorName: x.creatorId ? name(x.creatorId) : `${s.camp.brief.brand.value ?? "Brand"} (brand)`,
       kind: x.kind,
       body: x.body,
       status: x.status,
@@ -241,5 +256,7 @@ export async function campaignView(s: State): Promise<CampaignView> {
     pinnedCreatorIds: s.camp.pinnedCreatorIds,
     excludedCreatorIds: s.camp.excludedCreatorIds,
     exportStale: s.lastExport ? s.lastExport.stale : false,
+    crmDealId: s.camp.crmDealId,
+    savePlans: s.plans.map(toSavePlanView),
   };
 }

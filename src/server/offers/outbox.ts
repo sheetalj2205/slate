@@ -17,7 +17,7 @@ export async function dispatchOutbox(sessionId: string, campaignId: string, opts
   const queued = await db.select().from(outbox).where(where);
   const result = { sent: 0, cancelled: 0 };
   for (const m of queued) {
-    const supp = await db.select().from(suppression).where(eq(suppression.creatorId, m.creatorId));
+    const supp = m.creatorId ? await db.select().from(suppression).where(eq(suppression.creatorId, m.creatorId)) : [];
     let cancelReason: string | null = null;
     if (supp.length && m.kind !== "booking") cancelReason = "Creator opted out";
     if (m.offerId && !cancelReason) {

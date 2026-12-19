@@ -15,6 +15,9 @@ async function main() {
   const { approveOffer, createOffer, creatorConfirm, creatorReply, creatorView } = await import("@/server/offers/ledger");
   const { bookCreators } = await import("@/server/offers/booking");
   const { approveBrandExport } = await import("@/server/export/brandView");
+  const { crmView, importCampaign } = await import("@/server/crm");
+  const { createSavePlan, getSaveOptions, recordBrandAnswer } = await import("@/server/save/plans");
+  const { NORTHLINE_DEAL_ID } = await import("@/db/crm");
 
   const dir = "docs/examples";
   mkdirSync(dir, { recursive: true });
@@ -23,11 +26,12 @@ async function main() {
   const ek = () => `examples-${n++}`;
 
   const session = "00000000-0000-4000-8000-00000000e0e0";
-  const reset = await resetSession(getDb(), session);
-  const { campaignId } = reset;
-  save("01-session-reset", reset);
-  const view = await getCampaign(session, campaignId);
-  save("02-campaign-get", view);
+  save("00-session-reset", await resetSession(getDb(), session, "crm"));
+  save("00-crm-get", await crmView(session));
+  const view = await importCampaign(session, { crmDealId: NORTHLINE_DEAL_ID });
+  const campaignId = view.id;
+  save("01-campaigns-import", view);
+  save("02-campaign-get", await getCampaign(session, campaignId));
   save("03-lineup-post", await getLineup(session, campaignId));
 
   const id = (name: string) => view.creators.find((c) => c.name === name)!.id;
@@ -64,10 +68,16 @@ async function main() {
   await creatorReply(sam.token, { text: "I need to pull out.", channel: "text", eventKey: ek() });
   save("14-lineup-after-sam-leaves", await getLineup(session, campaignId));
   save("15-campaign-after-sam-leaves", await getCampaign(session, campaignId));
+  const options = await getSaveOptions(session, campaignId);
+  save("17-save-options", options);
+  const raise = options.options.find((o) => o.kind === "raise_budget")!;
+  const plan = await createSavePlan(session, campaignId, { option: raise.id, eventKey: ek() });
+  save("18-save-plans-post", plan);
+  save("19-brand-answer-yes", await recordBrandAnswer(session, plan.plan.id, { agreed: true, eventKey: ek() }));
   save("16-error-stale-version", { error: { code: "stale_version", message: "This offer has been updated. Review the new version before confirming." } });
 
   await closeDb();
-  console.log(`Wrote ${n ? 16 : 0} examples to ${dir}/`);
+  console.log(`Wrote examples to ${dir}/`);
 }
 
 main().catch((e) => {

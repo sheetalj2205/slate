@@ -1,6 +1,6 @@
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq, inArray, sql } from "drizzle-orm";
 import { getDb } from "@/db/client";
-import { allocation, campaign, creator, offer, outbox, slot, suppression } from "@/db/schema";
+import { allocation, campaign, creator, offer, outbox, savePlan, slot, suppression } from "@/db/schema";
 import type { OfferStatus } from "@/contracts";
 import { formatCents } from "@/lib/money";
 import { conflict, notFound, stale } from "../errors";
@@ -21,14 +21,16 @@ export async function bookCreators(sessionId: string, campaignId: string, input:
       return once(tx, input.eventKey, { campaignId, actor: "manager", type: "campaign.book" }, async () => {
         const offers = await tx.select().from(offer).where(and(eq(offer.campaignId, campaignId), inArray(offer.id, input.offerIds)));
         if (offers.length !== input.offerIds.length) throw notFound("Offer");
-        const slots = await tx.select().from(slot).where(eq(slot.campaignId, campaignId));
+        const slots = await tx.select().from(slot).where(and(eq(slot.campaignId, campaignId), eq(slot.dropped, false)));
         const active = await tx.select().from(allocation).where(and(inArray(allocation.slotId, slots.map((s) => s.id)), eq(allocation.active, true)));
         const names = new Map((await tx.select().from(creator).where(inArray(creator.id, offers.map((o) => o.creatorId)))).map((c) => [c.id, c.name]));
 
         for (const o of offers) {
           const versions = await tx.select().from(offer).where(eq(offer.threadId, o.threadId));
           const latest = Math.max(...versions.map((v) => v.version));
-          if (o.version !== latest || o.status !== "said_yes") {
+          // A standby creator who said yes can be booked when a spot opens, at the fee they agreed to.
+          const saidYes = o.status === "said_yes" || (o.status === "standby" && o.saidYesAt != null);
+          if (o.version !== latest || !saidYes) {
             throw stale(`${names.get(o.creatorId)} has not said yes to the current offer (status: ${o.status}).`);
           }
           const supp = await tx.select().from(suppression).where(eq(suppression.creatorId, o.creatorId));
@@ -89,6 +91,11 @@ export async function bookCreators(sessionId: string, campaignId: string, input:
             standbyIds.push(o.id);
           }
         }
+        // A save plan is done once its creator is booked.
+        await tx
+          .update(savePlan)
+          .set({ status: "done" })
+          .where(and(eq(savePlan.campaignId, campaignId), inArray(savePlan.status, ["waiting", "agreed"]), inArray(sql`${savePlan.option}->>'creatorId'`, offers.map((o) => o.creatorId))));
         await markExportsStale(tx, campaignId);
         const booked = await tx.select().from(offer).where(inArray(offer.id, input.offerIds));
         return {

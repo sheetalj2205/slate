@@ -1,8 +1,8 @@
 {
-  "interpretationId": "239fc89f-a604-40bc-a80e-effdbbdfac52",
+  "interpretationId": "3bc8ff73-e0d7-4af3-9db7-4fed13b1ac71",
   "interpretation": {
-    "messageId": "26397fa0-ded2-428f-b1d0-6df420fab6e1",
-    "offerId": "01bc3ddc-1e37-4408-bf90-9bce8ee1dc47",
+    "messageId": "43f761b3-565a-4650-bc82-8fed101d11b1",
+    "offerId": "94096f07-9bbc-4df4-96c0-0411ef56fb41",
     "offerVersion": 1,
     "intents": [
       "counter",

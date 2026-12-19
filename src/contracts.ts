@@ -273,7 +273,7 @@ export const OutboxItem = z.object({
   id: z.string(),
   offerId: z.string().nullable(),
   creatorName: z.string(),
-  kind: z.enum(["invite", "reminder", "reply", "booking", "standby"]),
+  kind: z.enum(["invite", "reminder", "reply", "booking", "standby", "brand"]),
   body: z.string(),
   status: z.enum(["queued", "sent", "cancelled", "failed"]),
   cancelReason: z.string().nullable(),
@@ -296,6 +296,9 @@ export const CampaignView = z.object({
   pinnedCreatorIds: z.array(z.string()),
   excludedCreatorIds: z.array(z.string()),
   exportStale: z.boolean(),
+  /** The pretend CRM deal this campaign came from, if any. */
+  crmDealId: z.string().nullable(),
+  savePlans: z.array(z.lazy(() => SavePlanView)),
 });
 export type CampaignView = z.infer<typeof CampaignView>;
 
@@ -473,3 +476,143 @@ export const ApiError = z.object({
   latest: z.unknown().optional(),
 });
 export type ApiError = z.infer<typeof ApiError>;
+
+// ---------- Pretend CRM ----------
+
+export const CrmEvidence = z.object({
+  kind: z.enum(["work_sample", "preference", "restriction", "contract"]),
+  title: z.string(),
+  url: z.string().nullable().optional(),
+  format: z.string().nullable().optional(),
+  categories: z.array(z.string()),
+  territory: z.string().nullable().optional(),
+  channels: z.array(z.string()).nullable().optional(),
+  startDate: z.string().nullable().optional(),
+  endDate: z.string().nullable().optional(),
+  source: z.string(),
+});
+
+export const CrmCreator = z.object({
+  id: z.string(),
+  name: z.string(),
+  handle: z.string(),
+  bio: z.string(),
+  platforms: z.array(Platform),
+  niches: z.array(z.string()),
+  formats: z.array(z.string()),
+  audienceMarket: z.string(),
+  audienceMarketShare: z.number().int().min(0).max(100).nullable(),
+  /** Rate the creator confirmed to the agency. */
+  rateCents: z.number().int().positive().nullable(),
+  minFeeCents: z.number().int().positive().nullable(),
+  /** Work samples, preferences, restrictions and signed contracts. */
+  evidence: z.array(CrmEvidence),
+});
+export type CrmCreator = z.infer<typeof CrmCreator>;
+
+export const CrmDeal = z.object({
+  id: z.string(),
+  stage: z.string(),
+  name: z.string(),
+  brand: z.string(),
+  /** Comma-separated, e.g. "running, footwear". */
+  category: z.string().nullable(),
+  audienceMarket: z.string().nullable(),
+  capCents: z.number().int().positive().nullable(),
+  capConfirmed: z.boolean(),
+  fixedCostsCents: z.number().int().min(0),
+  deadline: z.string().nullable(),
+  deliverables: z.array(z.object({ platform: Platform, deliverable: z.string(), count: z.number().int().min(1), postDate: z.string().nullable() })),
+  /** Null when the deal is vague about reuse, such as "digital usage". */
+  reuse: Reuse.nullable(),
+  adsAllowed: z.boolean().nullable(),
+  exclusivity: z.string().nullable(),
+  /** The agency's standard terms for this deal. Null fields are asked once. */
+  terms: z.object({
+    revisions: z.number().int().nullable(),
+    approver: z.string().nullable(),
+    editsAllowed: z.string().nullable(),
+    disclosure: z.string().nullable(),
+    cancellation: z.string().nullable(),
+    paymentTrigger: z.string().nullable(),
+  }),
+  notes: z.string(),
+  creatorIds: z.array(z.string()),
+});
+export type CrmDeal = z.infer<typeof CrmDeal>;
+
+/** GET /api/crm */
+export const CrmResponse = z.object({
+  notice: z.string(),
+  deals: z.array(CrmDeal.extend({ importedCampaignId: z.string().nullable() })),
+  creators: z.array(CrmCreator),
+});
+export type CrmResponse = z.infer<typeof CrmResponse>;
+
+/** POST /api/campaigns/import: a deal from the pretend CRM by id, or a full deal and roster (for the SDK). */
+export const ImportRequest = z.union([
+  z.object({ crmDealId: z.string() }),
+  z.object({ deal: CrmDeal, creators: z.array(CrmCreator) }),
+]);
+export type ImportRequest = z.infer<typeof ImportRequest>;
+
+// ---------- Save the deal ----------
+
+export const SaveOptionKind = z.enum(["use_backup", "raise_budget", "lower_offer", "fewer_videos", "change_terms"]);
+export type SaveOptionKind = z.infer<typeof SaveOptionKind>;
+
+export const SaveOption = z.object({
+  /** Stable for the same campaign state. Send it back to create a plan. */
+  id: z.string(),
+  kind: SaveOptionKind,
+  /** Fixed wording from code, e.g. "Ask the brand for $400 more". */
+  summary: z.string(),
+  creatorId: z.string().nullable(),
+  creatorName: z.string().nullable(),
+  /** How far over the cap the deal is now. */
+  gapCents: z.number().int(),
+  /** Brand's total price if this option goes ahead. */
+  newTotalCents: z.number().int(),
+  newCapCents: z.number().int().nullable(),
+  /** Creator fee in this option, when a creator is involved. */
+  offerFeeCents: z.number().int().nullable(),
+  /** Null when nobody else has to agree: the manager can book now. */
+  needsYesFrom: z.enum(["creator", "brand"]).nullable(),
+  /** Editable draft of the one message this option sends. Null when nothing is sent. */
+  draftMessage: z.string().nullable(),
+});
+export type SaveOption = z.infer<typeof SaveOption>;
+
+export const SaveOptionsResponse = z.object({
+  /** Fixed wording: who left and what it does to the budget. */
+  situation: z.string().nullable(),
+  usedCents: z.number().int(),
+  leftCents: z.number().int().nullable(),
+  options: z.array(SaveOption),
+});
+export type SaveOptionsResponse = z.infer<typeof SaveOptionsResponse>;
+
+export const SavePlanRequest = z.object({
+  /** SaveOption.id from GET save-options. */
+  option: z.string(),
+  /** The manager's approved message. Defaults to the draft. */
+  message: z.string().max(4000).optional(),
+  eventKey: z.string().min(8),
+});
+
+export const SavePlanView = z.object({
+  id: z.string(),
+  kind: SaveOptionKind,
+  option: SaveOption,
+  status: z.enum(["waiting", "agreed", "declined", "done"]),
+  message: z.string().nullable(),
+  offerId: z.string().nullable(),
+  createdAt: z.string(),
+  answeredAt: z.string().nullable(),
+});
+export type SavePlanView = z.infer<typeof SavePlanView>;
+
+export const BrandAnswerRequest = z.object({
+  agreed: z.boolean(),
+  eventKey: z.string().min(8),
+});

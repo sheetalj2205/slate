@@ -20,7 +20,7 @@ let key = 0;
 const ek = () => `test-event-${Date.now()}-${key++}`;
 
 async function setup() {
-  ({ campaignId } = await resetSession(getDb(), SESSION));
+  campaignId = (await resetSession(getDb(), SESSION)).campaignId!;
   const view = await getCampaign(SESSION, campaignId);
   const byName = (n: string) => view.creators.find((c) => c.name === n)!;
   const slotFor = (platform: string, i = 0) => view.slots.filter((s) => s.platform === platform)[i].id;

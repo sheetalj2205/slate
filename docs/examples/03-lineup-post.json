@@ -1,37 +1,37 @@
 {
   "invite": [
     {
-      "creatorId": "e362f79b-fa10-4897-bc76-369f330b3b29",
+      "creatorId": "2a2a739b-baba-403d-ac06-d4fc0583e577",
       "creatorName": "Ari",
       "role": "pick",
       "platform": "instagram"
     },
     {
-      "creatorId": "f2cdf5c9-b035-4671-9968-4ab7c46d5bb1",
+      "creatorId": "12b75440-ae21-46b2-bfc0-b3bc63b8c6ea",
       "creatorName": "Maya",
       "role": "pick",
       "platform": "instagram"
     },
     {
-      "creatorId": "0d2b76a5-5b44-4af7-8101-04d7215a5dba",
+      "creatorId": "c8b64f2d-cc88-4528-8e5e-61ed10361c86",
       "creatorName": "Jo",
       "role": "pick",
       "platform": "tiktok"
     },
     {
-      "creatorId": "d6ee4869-43f4-4150-a358-3ff279013852",
+      "creatorId": "a92a37fe-3c8f-43bb-9002-ff099c69abf4",
       "creatorName": "Nia",
       "role": "backup",
       "platform": "instagram"
     },
     {
-      "creatorId": "7ff8b9b6-2f0a-43ea-863d-9a7148377335",
+      "creatorId": "e46b5ec8-30ca-46c6-8778-534a1be6c99a",
       "creatorName": "Sam",
       "role": "backup",
       "platform": "tiktok"
     },
     {
-      "creatorId": "a9d7dd88-5735-46bd-9590-8d181d956961",
+      "creatorId": "b10b3828-916a-4205-8a4d-66d0740d09d2",
       "creatorName": "Lee",
       "role": "backup",
       "platform": "tiktok"
@@ -40,9 +40,9 @@
   "best": {
     "picks": [
       {
-        "slotId": "f0fd6a09-f23b-4652-bfbd-16600ce034f2",
+        "slotId": "864bfc97-cf24-46eb-9622-4fcf8009d6d2",
         "platform": "instagram",
-        "creatorId": "e362f79b-fa10-4897-bc76-369f330b3b29",
+        "creatorId": "2a2a739b-baba-403d-ac06-d4fc0583e577",
         "creatorName": "Ari",
         "feeCents": 340000,
         "fit": 0.923,
@@ -50,9 +50,9 @@
         "changeReason": "New pick"
       },
       {
-        "slotId": "bb9887d5-ff69-4cd6-a85d-e3a908d51b39",
+        "slotId": "cacfc9f3-c6f0-445b-a04b-393232dc4617",
         "platform": "instagram",
-        "creatorId": "f2cdf5c9-b035-4671-9968-4ab7c46d5bb1",
+        "creatorId": "12b75440-ae21-46b2-bfc0-b3bc63b8c6ea",
         "creatorName": "Maya",
         "feeCents": 420000,
         "fit": 0.899,
@@ -60,9 +60,9 @@
         "changeReason": "New pick"
       },
       {
-        "slotId": "ed4f0401-1511-4b74-8fc2-402aa8cffe9d",
+        "slotId": "83a6380b-0b09-42ee-8343-10c1bcc38ebd",
         "platform": "tiktok",
-        "creatorId": "0d2b76a5-5b44-4af7-8101-04d7215a5dba",
+        "creatorId": "c8b64f2d-cc88-4528-8e5e-61ed10361c86",
         "creatorName": "Jo",
         "feeCents": 330000,
         "fit": 0.745,
@@ -75,17 +75,17 @@
   },
   "standby": [
     {
-      "creatorId": "7ff8b9b6-2f0a-43ea-863d-9a7148377335",
+      "creatorId": "e46b5ec8-30ca-46c6-8778-534a1be6c99a",
       "creatorName": "Sam",
       "reason": "Lower fit than the chosen creators."
     },
     {
-      "creatorId": "d6ee4869-43f4-4150-a358-3ff279013852",
+      "creatorId": "a92a37fe-3c8f-43bb-9002-ff099c69abf4",
       "creatorName": "Nia",
       "reason": "Lower fit than the chosen creators."
     },
     {
-      "creatorId": "a9d7dd88-5735-46bd-9590-8d181d956961",
+      "creatorId": "b10b3828-916a-4205-8a4d-66d0740d09d2",
       "creatorName": "Lee",
       "reason": "Lower fit than the chosen creators."
     }
@@ -93,9 +93,9 @@
   "cheapest": {
     "picks": [
       {
-        "slotId": "f0fd6a09-f23b-4652-bfbd-16600ce034f2",
+        "slotId": "864bfc97-cf24-46eb-9622-4fcf8009d6d2",
         "platform": "instagram",
-        "creatorId": "e362f79b-fa10-4897-bc76-369f330b3b29",
+        "creatorId": "2a2a739b-baba-403d-ac06-d4fc0583e577",
         "creatorName": "Ari",
         "feeCents": 340000,
         "fit": 0.923,
@@ -103,9 +103,9 @@
         "changeReason": null
       },
       {
-        "slotId": "bb9887d5-ff69-4cd6-a85d-e3a908d51b39",
+        "slotId": "cacfc9f3-c6f0-445b-a04b-393232dc4617",
         "platform": "instagram",
-        "creatorId": "d6ee4869-43f4-4150-a358-3ff279013852",
+        "creatorId": "a92a37fe-3c8f-43bb-9002-ff099c69abf4",
         "creatorName": "Nia",
         "feeCents": 390000,
         "fit": 0.574,
@@ -113,9 +113,9 @@
         "changeReason": null
       },
       {
-        "slotId": "ed4f0401-1511-4b74-8fc2-402aa8cffe9d",
+        "slotId": "83a6380b-0b09-42ee-8343-10c1bcc38ebd",
         "platform": "tiktok",
-        "creatorId": "7ff8b9b6-2f0a-43ea-863d-9a7148377335",
+        "creatorId": "e46b5ec8-30ca-46c6-8778-534a1be6c99a",
         "creatorName": "Sam",
         "feeCents": 270000,
         "fit": 0.724,
@@ -129,7 +129,7 @@
   "gap": null,
   "candidates": [
     {
-      "creatorId": "e362f79b-fa10-4897-bc76-369f330b3b29",
+      "creatorId": "2a2a739b-baba-403d-ac06-d4fc0583e577",
       "name": "Ari",
       "platforms": [
         "instagram"
@@ -168,7 +168,7 @@
       "warnings": []
     },
     {
-      "creatorId": "f2cdf5c9-b035-4671-9968-4ab7c46d5bb1",
+      "creatorId": "12b75440-ae21-46b2-bfc0-b3bc63b8c6ea",
       "name": "Maya",
       "platforms": [
         "instagram"
@@ -207,7 +207,7 @@
       "warnings": []
     },
     {
-      "creatorId": "0d2b76a5-5b44-4af7-8101-04d7215a5dba",
+      "creatorId": "c8b64f2d-cc88-4528-8e5e-61ed10361c86",
       "name": "Jo",
       "platforms": [
         "tiktok"
@@ -246,7 +246,7 @@
       "warnings": []
     },
     {
-      "creatorId": "7ff8b9b6-2f0a-43ea-863d-9a7148377335",
+      "creatorId": "e46b5ec8-30ca-46c6-8778-534a1be6c99a",
       "name": "Sam",
       "platforms": [
         "tiktok"
@@ -285,7 +285,7 @@
       "warnings": []
     },
     {
-      "creatorId": "b57a5c6a-92ef-4198-a1a6-ecb0e6cc4708",
+      "creatorId": "ce98ca4b-c5bc-4de4-927e-d02ff1403426",
       "name": "Rex",
       "platforms": [
         "instagram"
@@ -326,7 +326,7 @@
       "warnings": []
     },
     {
-      "creatorId": "d6ee4869-43f4-4150-a358-3ff279013852",
+      "creatorId": "a92a37fe-3c8f-43bb-9002-ff099c69abf4",
       "name": "Nia",
       "platforms": [
         "instagram"
@@ -365,7 +365,7 @@
       "warnings": []
     },
     {
-      "creatorId": "a9d7dd88-5735-46bd-9590-8d181d956961",
+      "creatorId": "b10b3828-916a-4205-8a4d-66d0740d09d2",
       "name": "Lee",
       "platforms": [
         "tiktok"

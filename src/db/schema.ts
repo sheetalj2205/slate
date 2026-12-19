@@ -9,7 +9,7 @@ import {
   uniqueIndex,
   index,
 } from "drizzle-orm/pg-core";
-import type { ExtractedBrief, Interpretation, Terms } from "@/contracts";
+import type { ExtractedBrief, Interpretation, SaveOption, Terms } from "@/contracts";
 
 const id = () =>
   text("id")
@@ -70,6 +70,8 @@ export const campaign = pgTable("campaign", {
   id: id(),
   sessionId: text("session_id").notNull().references(() => session.id, { onDelete: "cascade" }),
   name: text("name").notNull(),
+  /** The pretend CRM deal this campaign was imported from, if any. */
+  crmDealId: text("crm_deal_id"),
   briefText: text("brief_text").notNull(),
   brief: jsonb("brief").$type<ExtractedBrief>().notNull(),
   capCents: integer("cap_cents"),
@@ -91,6 +93,8 @@ export const slot = pgTable("slot", {
   platform: text("platform").notNull(),
   deliverable: text("deliverable").notNull(),
   postDate: text("post_date"),
+  /** Set when the brand agrees to go ahead with fewer videos. A dropped slot is never filled. */
+  dropped: boolean("dropped").notNull().default(false),
 });
 
 /**
@@ -187,8 +191,9 @@ export const outbox = pgTable(
     id: id(),
     campaignId: text("campaign_id").notNull().references(() => campaign.id, { onDelete: "cascade" }),
     offerId: text("offer_id").references(() => offer.id, { onDelete: "cascade" }),
-    creatorId: text("creator_id").notNull().references(() => creator.id, { onDelete: "cascade" }),
-    kind: text("kind", { enum: ["invite", "reminder", "reply", "booking", "standby"] }).notNull(),
+    /** Null for messages to the brand. */
+    creatorId: text("creator_id").references(() => creator.id, { onDelete: "cascade" }),
+    kind: text("kind", { enum: ["invite", "reminder", "reply", "booking", "standby", "brand"] }).notNull(),
     body: text("body").notNull(),
     status: text("status", { enum: ["queued", "sent", "cancelled", "failed"] }).notNull().default("queued"),
     deliveryKey: text("delivery_key").notNull(),
@@ -215,5 +220,22 @@ export const brandExport = pgTable("brand_export", {
   data: jsonb("data").notNull(),
   approvedBy: text("approved_by").notNull(),
   stale: boolean("stale").notNull().default(false),
+  createdAt: createdAt(),
+});
+
+/**
+ * "Save the deal": the option the manager picked, the one approved message,
+ * and whose yes is still needed.
+ */
+export const savePlan = pgTable("save_plan", {
+  id: id(),
+  campaignId: text("campaign_id").notNull().references(() => campaign.id, { onDelete: "cascade" }),
+  kind: text("kind").notNull(),
+  option: jsonb("option").$type<SaveOption>().notNull(),
+  status: text("status", { enum: ["waiting", "agreed", "declined", "done"] }).notNull(),
+  message: text("message"),
+  /** The new offer sent by this plan, for a lower offer to a creator. */
+  offerId: text("offer_id").references(() => offer.id, { onDelete: "set null" }),
+  answeredAt: timestamp("answered_at", { withTimezone: true }),
   createdAt: createdAt(),
 });

@@ -14,6 +14,16 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-18: pretend CRM import and Save the deal
+Owner: Arnab
+1. Reset the demo, then `GET /api/crm` -> the Northline deal, marked pretend, with nothing imported
+2. Import it twice -> the same campaign both times, nothing missing, best three cost $11,900
+3. Book Ari, Maya ($4,800) and Sam, then Sam leaves -> "$9,200 is used and $2,800 is left. $400 over with Lee." and three options: $12,400 (brand), $12,000 (Lee), $9,200 (brand)
+4. Try to book Lee before the brand says yes -> refused, over the cap. After the brand's yes -> booked at $12,400
+5. Offer Lee $2,800 -> his $3,200 yes no longer counts. He must confirm the new offer, then booking costs $12,000
+6. Two videos -> the brand's yes drops the open spot, and the total is $9,200
+Result: Pass (`npm test`: 41 tests, including test 11)
+
 ### 2026-12-18: backend first cut (database, solver, readers, offers, booking, API, Arena)
 Owner: Arnab
 1. Run `npm test` -> 33 tests pass, covering tests 01 to 10 and 13

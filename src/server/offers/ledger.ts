@@ -2,7 +2,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { and, eq, inArray, ne, sql } from "drizzle-orm";
 import type { DbOrTx, Tx } from "@/db/client";
 import { getDb } from "@/db/client";
-import { brandExport, campaign, creator, event, interpretation, message, offer, outbox, suppression, evidence } from "@/db/schema";
+import { brandExport, campaign, creator, event, interpretation, message, offer, outbox, savePlan, suppression, evidence } from "@/db/schema";
 import type { CreatorOfferView, Interpretation, LineItem, OfferStatus, Terms, TermEdit } from "@/contracts";
 import { FINAL_CHOICE_NOTICE } from "@/contracts";
 import { formatCents } from "@/lib/money";
@@ -50,7 +50,7 @@ export async function markExportsStale(tx: DbOrTx, campaignId: string) {
   await tx.update(brandExport).set({ stale: true }).where(eq(brandExport.campaignId, campaignId));
 }
 
-function feeLineItems(feeCents: number, terms: Terms): LineItem[] {
+export function feeLineItems(feeCents: number, terms: Terms): LineItem[] {
   const reuse = terms.reuse && terms.reuse.channels.length && (terms.reuse.days ?? 0) > 0 ? Math.min(REUSE_FEE_CENTS, feeCents) : 0;
   return reuse ? [{ label: "Post", amountCents: feeCents - reuse }, { label: "Reuse", amountCents: reuse }] : [{ label: "Post", amountCents: feeCents }];
 }
@@ -324,6 +324,8 @@ export async function creatorConfirm(token: string, input: { offerVersion: numbe
       if (missing.length) throw invalid(`These terms are still open: ${missing.join(", ")}.`);
       const now = new Date();
       await tx.update(offer).set({ status: "said_yes", saidYesAt: now }).where(eq(offer.id, o.id));
+      // A save plan that sent this offer now has the creator's yes.
+      await tx.update(savePlan).set({ status: "agreed", answeredAt: now }).where(and(eq(savePlan.offerId, o.id), eq(savePlan.status, "waiting")));
       await tx.update(outbox).set({ status: "cancelled", cancelReason: "Creator confirmed" }).where(and(eq(outbox.offerId, o.id), eq(outbox.kind, "reminder"), eq(outbox.status, "queued")));
       await markExportsStale(tx, o.campaignId);
       return {
