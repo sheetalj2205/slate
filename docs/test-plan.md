@@ -14,6 +14,15 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-19: Adaption as the live reader, with Gemini as backup
+Owner: Arnab
+1. With `ADAPTION_API_KEY` and `GEMINI_API_KEY` in `.env.local`, send a reply -> it is read by Adaption (source "adaption")
+2. Make Adaption fail (for example a wrong key) -> the same reply is read by Gemini
+3. Make both fail -> the reply still saves, uses the rules reader and goes to review, naming both errors
+4. Run `npm run eval -- --reader adaption --limit 100` -> a score, its cost in US dollars, and "fellBackToRules" near 0
+5. Run `npm test` with real keys in `.env.local` -> no paid call is made (the tests drop the keys)
+Result: Steps 2, 3 and 5 pass in tests (`npm test`: 71). Step 4: see `evals/adaption-practice-200.json`. Step 1 needs the app running: not run yet
+
 ### 2026-12-19: Gemini as a free reader
 Owner: Arnab
 1. With only `GEMINI_API_KEY` in `.env.local`, start the app and paste a brief -> the brief is read by Gemini

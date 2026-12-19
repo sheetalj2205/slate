@@ -74,8 +74,8 @@ export const Interpretation = z.object({
   suggestedNotes: z.array(OpenQuestion),
   /** Non-empty means the manager must look before anything happens. */
   reviewReasons: z.array(z.string()),
-  /** The model that read it ("claude" or "gemini"), or "rules" for the deterministic fallback. */
-  source: z.enum(["claude", "gemini", "rules"]),
+  /** The model that read it ("claude", "adaption" or "gemini"), or "rules" for the deterministic fallback. */
+  source: z.enum(["claude", "adaption", "gemini", "rules"]),
 });
 export type Interpretation = z.infer<typeof Interpretation>;
 

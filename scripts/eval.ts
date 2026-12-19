@@ -2,6 +2,7 @@
  * Scores a reply reader against labelled replies.
  *
  *   npm run eval                                  rules reader, both practice files
+ *   npm run eval -- --reader adaption --limit 100 Adaption's hosted model (needs ADAPTION_API_KEY)
  *   npm run eval -- --reader gemini --limit 100   Gemini on the first 100 (free tier, needs GEMINI_API_KEY)
  *   npm run eval -- --reader claude --limit 100   Claude on the first 100 (costs money)
  *   --skip N --sample M   skip the first N rows, then score M picked at random (same pick every time)
@@ -17,6 +18,7 @@ import type { Intent, Terms, TermEdit } from "@/contracts";
 import { interpretReply, type ReplyContext } from "@/server/ai/replyReader";
 import { REUSE_FEE_CENTS } from "@/db/northline";
 import { GEMINI_PRICES, geminiModel, geminiUsage } from "@/server/ai/gemini";
+import { adaptionModel, adaptionUsage } from "@/server/ai/adaption";
 
 type Row = {
   id: string;
@@ -98,6 +100,12 @@ async function pool<T, R>(items: T[], size: number, fn: (t: T) => Promise<R>): P
   return out;
 }
 
+function adaptionCost() {
+  const { calls, inputTokens, outputTokens, dollars } = adaptionUsage;
+  const usd = (n: number, digits: number) => "USD " + n.toFixed(digits);
+  return { model: adaptionModel(), calls, inputTokens, outputTokens, dollars: usd(dollars, 4), perReply: calls ? usd(dollars / calls, 5) : undefined };
+}
+
 function geminiCost() {
   const price = GEMINI_PRICES[geminiModel()];
   const dollars = price ? (geminiUsage.inputTokens * price[0] + geminiUsage.outputTokens * price[1]) / 1e6 : null;
@@ -128,12 +136,13 @@ function shuffled<T>(items: T[], seed: number): T[] {
 }
 
 async function main() {
-  const reader = (arg("reader") ?? "rules") as "rules" | "claude" | "gemini";
-  if (!["rules", "claude", "gemini"].includes(reader)) throw new Error(`Unknown reader "${reader}". Use rules, claude or gemini.`);
+  const reader = (arg("reader") ?? "rules") as "rules" | "claude" | "adaption" | "gemini";
+  if (!["rules", "claude", "adaption", "gemini"].includes(reader)) throw new Error(`Unknown reader "${reader}". Use rules, adaption, gemini or claude.`);
   if (reader === "gemini" && !process.env.GEMINI_API_KEY) throw new Error("Set GEMINI_API_KEY in .env.local first.");
+  if (reader === "adaption" && !process.env.ADAPTION_API_KEY) throw new Error("Set ADAPTION_API_KEY in .env.local first.");
   // The free tier limits requests per minute, so a rate-limited call waits and retries.
-  process.env.SLATE_AI_RETRIES ??= reader === "gemini" ? "6" : "2";
-  const concurrency = Number(arg("concurrency") ?? (reader === "gemini" ? 2 : reader === "claude" ? 8 : 1));
+  process.env.SLATE_AI_RETRIES ??= reader === "rules" || reader === "claude" ? "2" : "6";
+  const concurrency = Number(arg("concurrency") ?? ({ rules: 1, gemini: 2, adaption: 2, claude: 8 } as const)[reader]);
   const files = arg("file")?.split(",") ?? ["data/practice.jsonl", "data/practice-more.jsonl"];
   const limit = Number(arg("limit") ?? Infinity);
   let rows: Row[] = files.flatMap((f) => readFileSync(f, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l) as Row));
@@ -217,7 +226,7 @@ async function main() {
     falseYes: `${falseYes} of ${notYes}`,
     fellBackToRules: reader === "rules" ? undefined : fellBack,
     speedMs: { p50: Math.round(q(0.5)), p95: Math.round(q(0.95)) },
-    cost: reader === "gemini" ? geminiCost() : undefined,
+    cost: reader === "gemini" ? geminiCost() : reader === "adaption" ? adaptionCost() : undefined,
   };
   console.log(JSON.stringify(report, null, 2));
   const out = arg("out");

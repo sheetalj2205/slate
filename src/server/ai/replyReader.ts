@@ -5,7 +5,8 @@ import { EditField, Intent } from "@/contracts";
 import { findAmounts, formatCents, hasConfusableNumbers } from "@/lib/money";
 import { effort, getClaude, SLATE_MODEL } from "./claude";
 import { geminiJson } from "./gemini";
-import { aiProvider } from "./provider";
+import { adaptionJson } from "./adaption";
+import { modelChain, type ModelReader } from "./provider";
 import { readReplyByRules, type RawReading } from "./replyRules";
 
 export type ReplyContext = {
@@ -91,6 +92,16 @@ async function readWithGemini(ctx: ReplyContext): Promise<RawReading> {
   return fromModel(await geminiJson(ModelReading, SYSTEM, userPrompt(ctx)));
 }
 
+async function readWithAdaption(ctx: ReplyContext): Promise<RawReading> {
+  return fromModel(await adaptionJson(ModelReading, SYSTEM, userPrompt(ctx)));
+}
+
+const READ_WITH: Record<ModelReader, (ctx: ReplyContext) => Promise<RawReading>> = {
+  claude: readWithClaude,
+  adaption: readWithAdaption,
+  gemini: readWithGemini,
+};
+
 /** Turns a model's string values into typed edits. Values it can't read go to review. */
 function fromModel(out: z.infer<typeof ModelReading>): RawReading {
   const reviewReasons = out.uncertain ? [out.uncertaintyReason || "The model was unsure."] : [];
@@ -144,6 +155,9 @@ export function normalizeIntents(raw: readonly Intent[], edits: TermEdit[], alre
   const out = new Set(raw);
   for (const e of edits) out.add(COUNTER_FIELDS.has(e.field) ? "counter" : "rights_limit");
   if (out.has("counter") || out.has("rights_limit")) out.delete("interested");
+  // A rights limit is not also a counter unless a price, date, revisions or
+  // deliverable changed (true for all 1,197 practice labels).
+  if (out.has("rights_limit") && !edits.some((e) => COUNTER_FIELDS.has(e.field))) out.delete("counter");
   if (alreadySaidYes && out.delete("decline")) out.add("withdrawal");
   if (!alreadySaidYes && out.delete("withdrawal")) out.add("decline");
   return [...out];
@@ -197,30 +211,33 @@ export function verifyReading(reading: RawReading, ctx: ReplyContext, currentVer
 }
 
 /**
- * Reads a reply with the chosen model (Claude or Gemini) and falls back to the
- * rules reader (marked for review) if the model fails or times out.
+ * Reads a reply with the first model that works (see provider.ts) and falls
+ * back to the rules reader, marked for review, if every model fails or times out.
  */
 export async function interpretReply(
   ctx: ReplyContext,
   currentVersion: number,
-  opts: { reader?: "auto" | "rules" | "claude" | "gemini" } = {},
+  opts: { reader?: "auto" | "rules" | ModelReader } = {},
 ): Promise<Interpretation> {
-  let reading: RawReading;
   let source: Interpretation["source"] = "rules";
   const t = ctx.terms;
   const current = { adsAllowed: t.adsAllowed ?? undefined, exclusivity: t.exclusivity ?? undefined, revisions: t.revisions ?? undefined, reuseDays: t.reuse?.days ?? undefined, postDate: t.postDate ?? undefined };
   const rules = () => readReplyByRules(ctx.text, { channel: ctx.channel, currentFeeCents: ctx.feeCents, current });
-  const reader = !opts.reader || opts.reader === "auto" ? aiProvider() : opts.reader;
-  if (reader !== "rules") {
+  const chain: ModelReader[] = !opts.reader || opts.reader === "auto" ? modelChain() : opts.reader === "rules" ? [] : [opts.reader];
+  let reading: RawReading | null = null;
+  const failures: string[] = [];
+  for (const model of chain) {
     try {
-      reading = reader === "claude" ? await readWithClaude(ctx) : await readWithGemini(ctx);
-      source = reader;
+      reading = await READ_WITH[model](ctx);
+      source = model;
+      break;
     } catch (err) {
-      reading = rules();
-      reading.reviewReasons.unshift(`AI reading failed (${err instanceof Error ? err.message : "unknown error"}). The rules reader was used; please check.`);
+      failures.push(err instanceof Error ? err.message : "unknown error");
     }
-  } else {
+  }
+  if (!reading) {
     reading = rules();
+    if (failures.length) reading.reviewReasons.unshift(`AI reading failed (${failures.join("; ")}). The rules reader was used; please check.`);
   }
   const checked = verifyReading(reading, ctx, currentVersion);
   return {

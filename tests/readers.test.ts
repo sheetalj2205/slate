@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readReplyByRules } from "@/server/ai/replyRules";
-import { verifyReading } from "@/server/ai/replyReader";
+import { normalizeIntents, verifyReading } from "@/server/ai/replyReader";
 import { readBriefByRules, categoryKeywords } from "@/server/ai/briefReader";
 import { findAmounts } from "@/lib/money";
 import { NORTHLINE_BRIEF, northlineBaseTerms } from "@/db/northline";
@@ -78,6 +78,12 @@ describe("the eight reply examples from the plan", () => {
 });
 
 describe("checks", () => {
+  it("a rights limit is not also a counter unless a price or date changed", () => {
+    expect(normalizeIntents(["counter", "rights_limit"], [], false)).toEqual(["rights_limit"]);
+    const fee = { field: "feeCents" as const, value: 480000, quote: "$4.8k" };
+    expect(normalizeIntents(["counter", "rights_limit"], [fee], false).sort()).toEqual(["counter", "rights_limit"]);
+    expect(normalizeIntents(["counter"], [], false)).toEqual(["counter"]);
+  });
   it("drops an edit whose quote is not in the message", () => {
     const r = verifyReading({ intents: ["counter"], edits: [{ field: "feeCents", value: 500_000, quote: "$5,000" }], questions: [], suggestedNotes: [], reviewReasons: [] }, ctx("Can you do more?"), 1);
     expect(r.edits).toEqual([]);
