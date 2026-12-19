@@ -4,6 +4,7 @@
  *   npm run eval                                  rules reader, both practice files
  *   npm run eval -- --reader gemini --limit 100   Gemini on the first 100 (free tier, needs GEMINI_API_KEY)
  *   npm run eval -- --reader claude --limit 100   Claude on the first 100 (costs money)
+ *   --skip N --sample M   skip the first N rows, then score M picked at random (same pick every time)
  *   --concurrency N   requests at once (default 2 for Gemini's free tier, 8 for Claude)
  *   npm run eval -- --file data/practice.jsonl --misses /tmp/misses.jsonl
  *
@@ -109,6 +110,23 @@ function geminiCost() {
   };
 }
 
+/** A repeatable shuffle (mulberry32), so a sample can be scored again by another reader. */
+function shuffled<T>(items: T[], seed: number): T[] {
+  let t = seed >>> 0;
+  const rand = () => {
+    t = (t + 0x6d2b79f5) >>> 0;
+    let x = Math.imul(t ^ (t >>> 15), 1 | t);
+    x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+  };
+  const out = [...items];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
 async function main() {
   const reader = (arg("reader") ?? "rules") as "rules" | "claude" | "gemini";
   if (!["rules", "claude", "gemini"].includes(reader)) throw new Error(`Unknown reader "${reader}". Use rules, claude or gemini.`);
@@ -119,6 +137,10 @@ async function main() {
   const files = arg("file")?.split(",") ?? ["data/practice.jsonl", "data/practice-more.jsonl"];
   const limit = Number(arg("limit") ?? Infinity);
   let rows: Row[] = files.flatMap((f) => readFileSync(f, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l) as Row));
+  // --skip N drops the first N rows (already scored); --sample N then picks N at random, the same N every time.
+  rows = rows.slice(Number(arg("skip") ?? 0));
+  const sample = arg("sample");
+  if (sample) rows = shuffled(rows, Number(arg("seed") ?? 1)).slice(0, Number(sample));
   rows = rows.slice(0, limit);
 
   let done = 0;

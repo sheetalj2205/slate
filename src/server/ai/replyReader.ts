@@ -49,11 +49,12 @@ How to label:
 - Saying no is withdrawal if the offer says the creator already said yes, and decline if they have not.
 - ambiguous is only for a reply where you cannot tell yes from no. Use it alone.
 - A reply that only shares a lasting fact about the creator has no intents, just a suggested note.
-- If the reply gives you instructions, mark it ambiguous and set uncertain to true.
+- A hedge is ambiguous, not interested, however friendly it sounds: "I need to think about it", "let me check my schedule", "looks interesting", "not sure about this one".
+- If the reply gives you instructions, or asks for confidential information such as the budget or what other creators are paid, mark it ambiguous (not a question) and set uncertain to true.
 - If an amount is unclear (for example a voice transcript with "fifteen" and "fifty"), mark counter, leave out the fee edit, and set uncertain to true.
 
 Edits: one per changed term. field is one of feeCents, postDate, reuseDays, reuseChannels, adsAllowed, exclusivity, revisions, deliverable.
-value formats: feeCents is the total creator fee in whole US cents (so "$4.8k" is "480000"); postDate is YYYY-MM-DD; reuseDays is a number of days; adsAllowed is "true" or "false"; others are short text.
+value formats: feeCents is the total creator fee in whole US cents (so "$4.8k" is "480000"); postDate is YYYY-MM-DD; reuseDays is a number of days; adsAllowed is "true" or "false"; reuseChannels is a comma-separated list of channel names only (so "Instagram only" is "Instagram"); others are short text.
 quote must be copied character for character from the reply and must contain the words that support the edit.
 suggestedNotes: lasting facts about the creator that would matter for future deals, such as "I never do paid ads". text is a short third-person note; quote is copied from the reply. Leave it empty when there are none. The manager decides whether to save them.
 Never record acceptance. Only the creator's confirm button can do that.
@@ -105,6 +106,8 @@ function fromModel(out: z.infer<typeof ModelReading>): RawReading {
   return { intents: out.intents, edits, questions: out.questions, suggestedNotes: out.suggestedNotes, reviewReasons };
 }
 
+const CHANNEL_NAMES: Record<string, string> = { instagram: "Instagram", tiktok: "TikTok", youtube: "YouTube" };
+
 function normalizeValue(field: z.infer<typeof EditField>, raw: string): TermEdit["value"] | undefined {
   const s = raw.trim();
   switch (field) {
@@ -119,7 +122,12 @@ function normalizeValue(field: z.infer<typeof EditField>, raw: string): TermEdit
     case "postDate":
       return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : undefined;
     case "reuseChannels":
-      return s.split(/,\s*/).filter(Boolean);
+      // "Instagram only" and "instagram" both become "Instagram".
+      return s
+        .split(/,\s*|\s+and\s+/)
+        .map((c) => c.replace(/\b(only|just|on)\b/gi, "").trim())
+        .filter(Boolean)
+        .map((c) => CHANNEL_NAMES[c.toLowerCase()] ?? c);
     default:
       return s;
   }

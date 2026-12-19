@@ -53,3 +53,11 @@ describe("Gemini reader", () => {
     expect(r.reviewReasons[0]).toMatch(/AI reading failed \(429 RESOURCE_EXHAUSTED\)/);
   });
 });
+
+describe("Gemini values", () => {
+  it('turns "instagram only" into the channel name', async () => {
+    geminiJson.mockResolvedValue(reading({ intents: ["rights_limit"], edits: [{ field: "reuseChannels", value: "instagram only", quote: "Instagram only" }] }));
+    const r = await interpretReply(ctx("Reuse has to be Instagram only."), 1, { reader: "gemini" });
+    expect(r.edits).toEqual([{ field: "reuseChannels", value: ["Instagram"], quote: "Instagram only" }]);
+  });
+});
