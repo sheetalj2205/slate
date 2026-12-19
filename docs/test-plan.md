@@ -14,6 +14,27 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-18: pretend CRM and campaign screens
+Owner: Sheetal
+1. Open the home page and press "Optimize with Slate" -> the campaign opens with Ari, Maya and Jo, three backups, and $11,900 of $12,000
+2. Leave out Jo -> Sam takes the spot, $11,300. Put Jo back -> $11,900 again
+3. Look at Rex -> blocked, with the Stride Athletics reason, and no Pin button
+4. Double-click "Send 6 invites" -> exactly 6 invites, and no money set aside
+5. Open both screens at 360 px wide -> nothing scrolls sideways
+Result: Pass. Step 4 failed at first (Ari got two invites). Fixed and tested again
+
+### 2026-12-18: pinned creators stay in the lineup
+Owner: Sheetal
+1. Pin Lee -> Lee replaces Jo, $11,800. Before this fix, a pin did nothing
+2. Pin Lee and Sam, who need the same spot -> no lineup, and sending is off
+3. Run `npm test` -> all pass, with 3 new pin tests
+Result: Pass (`npm test`: 57 tests)
+
+### 2026-12-18: we use our own Arena input
+Owner: Sheetal
+1. Search BUILD_PLAN.md and README.md for "organizer" -> nothing says we are waiting for an Arena format
+Result: Pass
+
 ### 2026-12-18: Arnab creates the app (build plan)
 Owner: Sheetal
 1. Read the setup steps in BUILD_PLAN.md -> Arnab creates the app and the shared contract, Sheetal reviews
