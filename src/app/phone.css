@@ -8,6 +8,7 @@
 .phone-deal li button { width: 100%; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-color: var(--line); }
 .phone-deal li b { font: italic 700 24px/1.2 var(--serif); letter-spacing: -0.015em; text-transform: none; }
 .phone-deal li span { color: var(--soft); }
+.phone-deal li button[aria-pressed="true"] { background: var(--bone); border-color: var(--ink); }
 .phone-deal li button[aria-pressed="true"] span { color: inherit; }
 .phone-empty { margin-top: 32px; max-width: 420px; }
 .phone-problem { color: var(--warn); }

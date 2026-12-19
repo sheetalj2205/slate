@@ -14,6 +14,16 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-19: What creators often reply, and similar past replies
+Owner: Sheetal
+1. Run `npx vitest run tests/common-replies.test.ts` -> 2 pass. The 4 quotes are word for word from the practice replies.
+2. Open Northline in Slate before sending invites -> "What creators often reply", labelled "From our practice replies", with 4 kinds of reply and no percentages. Send the invites -> it goes away.
+3. Have Maya ask for $4,800 without `SLATE_ADAPTION_EXAMPLES_DATASET` set -> no "Similar past replies" under Slate's reading.
+4. With it set -> "Similar past replies (3)" under Slate's reading. Open it -> up to 3 replies and how each was read.
+5. 698, 388 and 318 px -> step 2 has no sideways scrolling.
+Result: Pass in Chrome with the rules reader. Step 4 used a made-up search response. Lint, tsc, 185 tests and the build pass.
+Not run: step 4 with the real Adaption search (needs the dataset id), Safari, Firefox and a real phone.
+
 ### 2026-12-19: Save the deal can book one creator who said yes
 Owner: Arnab
 1. Run `npx vitest run tests/save-partial.test.ts` -> pass.
@@ -51,6 +61,18 @@ Owner: Arnab
 4. Open Brand team, go back to Creator team, then have Maya reply -> a red dot appears on "Brand team" within about 8 seconds. Opening Brand team clears it. The dots use only brand-safe data.
 5. Brand's page before sharing -> two next steps ("Book every creator, 0 of 3 booked", then share) and a greyed "Preview so far" with open spots and the current total.
 Result: Pass. Checked in the browser with no console errors. Undo after "Leave out" already existed.
+
+### 2026-12-19: A1 to A5 merged with the new screens
+Owner: Sheetal
+1. Open `/` -> 6 deals. "Optimize with Slate" shows only on Northline and Osterlane. The other four each say why it isn't available
+2. Open Osterlane in Slate -> Nova, Iris and Dez for $7,900 of $9,000, with Theo and Pax as backups
+3. Send the 5 invites with `/phone` open in a second window -> they show up without a reload. Nova asks for $2,800, accept it, all three say yes, book -> $8,100
+4. Open Northline again -> still its 7 creators and $11,900
+5. Run Northline from start to finish -> $11,900 booked, then $12,400 after Sam drops out
+6. Press "Reset demo" on `/phone` -> the CRM has no deal open in Slate
+7. `/phone` at 1280, 390 and 320 px -> the selected creator is highlighted, the button bar is solid, no sideways scrolling
+Result: Pass in Chrome with the rules reader. Lint, tsc, 181 tests and the build pass.
+Not run: Safari, Firefox, a real phone, the live AI reader and reduced motion.
 
 ### 2026-12-19: A5, creator page matches Sheetal's 8 phone mockups
 Owner: Arnab
@@ -130,7 +152,7 @@ Run in two separate Chrome windows: Slate in one, the creator's phone in the oth
 7. 1280, 390 and 320 px -> no sideways scrolling. Slate page text is at least 4.5:1 contrast
 
 Result: Pass in Chrome with the rules reader. Lint, tsc, 173 tests and the build pass.
-Not run: the second deal from start to finish (its data is not merged; the list of 6 and the "not ready" and "finished" pages were checked with made-up responses), Safari, Firefox, a real phone, the live AI reader and reduced motion.
+Not run: the second deal from start to finish (see the merge entry above), Safari, Firefox, a real phone, the live AI reader and reduced motion.
 
 ### 2026-12-19: scores on the 78 held-out replies
 Owner: Arnab

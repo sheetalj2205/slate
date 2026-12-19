@@ -6,6 +6,7 @@ import { formatCents } from "@/lib/money";
 import type { CounterSuggestion, SuggestionKind } from "@/server/offers/counterSuggest";
 import { api, messageOf } from "./api";
 import { feeNumber } from "./creatorMessages";
+import { SimilarReplies } from "./SimilarReplies";
 import { canAnswer, compareTerms, hasCounter, INTENT, listNames, missesFee, nextOffer, strayAmounts, withoutNotice, type ReviewGroup } from "./replyPlan";
 
 type Props = {
@@ -40,6 +41,7 @@ export function ReviewCard({ campaign, group, busy, change }: Props) {
           {!left && <button className="link" aria-expanded={fixing} onClick={() => setFixing(!fixing)}>Correct this</button>}
         </p>
         {latest.reviewReasons.map((r) => <p className="alert" key={r}>{r}</p>)}
+        <SimilarReplies key={latest.interpretationId} interpretationId={latest.interpretationId} />
         {fixing && <Correct campaign={campaign} group={group} busy={busy} change={change} onDone={() => setFixing(false)} />}
       </div>
       {answer ? (
