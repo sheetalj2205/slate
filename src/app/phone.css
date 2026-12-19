@@ -1,5 +1,5 @@
 /* The demo phone window (/phone). Colours and type come from the tokens in globals.css. */
-.phone-window { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 48px; align-items: start; max-width: 1200px; margin: 0 auto; padding: 48px 32px; background: var(--bg); color: var(--ink); }
+.phone-window { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 48px; align-items: start; max-width: 1200px; margin: 0 auto; padding: 48px 32px; background: var(--white); color: var(--ink); }
 .phone-list h1 { margin: 0; overflow-wrap: break-word; min-width: 0; }
 .phone-list .soft { color: var(--soft); }
 .phone-deal { margin-top: 32px; }
@@ -20,7 +20,7 @@
 .phone-reset .quiet, .phone-confirm .quiet { background: transparent; color: var(--ink); border-color: var(--line); }
 
 /* A plain phone outline. The page inside is the real creator page. */
-.phone-frame { width: 100%; max-width: 400px; aspect-ratio: 9 / 19.5; max-height: calc(100vh - 96px); margin-left: auto; border: 10px solid var(--black); border-radius: 44px; overflow: clip; background: var(--black); }
+.phone-frame { width: 100%; max-width: 400px; aspect-ratio: 9 / 19.5; max-height: calc(100vh - 96px); margin-left: auto; border: 10px solid var(--ink); border-radius: 44px; overflow: clip; background: var(--ink); }
 .phone-frame iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--bone); }
 .phone-off { background: var(--ink); opacity: 0.12; }
 

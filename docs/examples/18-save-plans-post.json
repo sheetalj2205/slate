@@ -1,13 +1,13 @@
 {
   "plan": {
-    "id": "d14272a5-a114-4cd5-8b00-83dd081a1ebe",
+    "id": "f12ec798-aa08-4498-a4dd-87c2a7c7e0de",
     "kind": "raise_budget",
     "option": {
-      "id": "raise_budget:c5aa8d8f-083b-4043-9860-363754794dd5:1240000:320000:1240000",
+      "id": "raise_budget:a78d59ef-9c54-44c0-bf1e-6db615c02a4d:1240000:320000:1240000",
       "kind": "raise_budget",
       "summary": "Ask the brand for $400 more",
       "gapCents": 40000,
-      "creatorId": "c5aa8d8f-083b-4043-9860-363754794dd5",
+      "creatorId": "a78d59ef-9c54-44c0-bf1e-6db615c02a4d",
       "creatorName": "Lee",
       "newCapCents": 1240000,
       "draftMessage": "Sam can no longer post. To keep all 3 videos, Lee can post for $400 more than the agreed budget. The new total would be $12,400. Do you agree?",
@@ -18,7 +18,7 @@
     "status": "waiting",
     "message": "Sam can no longer post. To keep all 3 videos, Lee can post for $400 more than the agreed budget. The new total would be $12,400. Do you agree?",
     "offerId": null,
-    "createdAt": "2026-12-19T20:48:44.381Z",
+    "createdAt": "2026-12-19T21:05:49.145Z",
     "answeredAt": null
   },
   "link": null

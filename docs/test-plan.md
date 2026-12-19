@@ -14,6 +14,15 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-19: A5, creator page matches Sheetal's 8 phone mockups
+Owner: Arnab
+1. Run `npx vitest run tests/creator-steps.test.ts` -> 1 pass. The creator view now has `changedFrom`, `managerMessage` and `lastMessage`.
+2. At 375 px, open Maya's invite -> "Northline would like", the fee in Inter bold, a grey box with the final-choice notice, and a docked "Review and accept" over "Ask for a change" and "Decline". Scroll -> "I'm interested, but not ready to say yes" after the terms.
+3. Ask for a change with "Yes if it's $4,800. Does that include ads?" -> the "Your message was sent" box quotes it, and the buttons become "Accept $4,200 instead", "Write again" and "Decline". It's still there after a reload.
+4. Send version 2 with a message -> "Northline sent a new offer", then "What changed: Your fee went from $4,200 to $4,800. Everything else is the same.", then "Message from the manager".
+5. Review and say yes -> "You said yes" with "Not booked yet". Book her from Slate -> "You're booked" with a tick, within about 8 seconds and no reload. The old offer 01 link shows the red "replaced" notice. `/phone` shows the phone outline again on the new CSS.
+Result: Pass. All 8 steps were checked in the browser, with no console errors.
+
 ### 2026-12-19: A5, creator offer page polish (from the UI polish spec)
 Owner: Arnab
 1. Open an offer link at phone width -> the fee is in the serif, and there's no scrollbar. "Review and accept" sits on a solid bar with a hairline, and nothing shows through it while scrolling.

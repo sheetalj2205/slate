@@ -1,28 +1,51 @@
-/* The creator's offer page (/o/[token]). Builds on .creator in globals.css; colours and type come from its tokens. */
+/* The creator's offer page (/o/[token]), drawn to match the 8 phone-step mockups. Colours and type come from globals.css tokens. */
 
 /* No desktop scrollbar inside the demo phone frame. Phones overlay their own. */
 html:has(main.creator) { scrollbar-width: none; }
 html:has(main.creator)::-webkit-scrollbar { display: none; }
 
+.creator .page { padding-top: 24px; }
+.creator .page > .label { font-size: 15px; }
+.creator .page > .title { margin-top: 4px; }
+
 /* Italic Boska leans left: give capitals room so the A in Ari never clips. */
-.creator .title, .creator .spot b { padding-left: 4px; margin-left: -4px; overflow: visible; }
+.creator .title { padding-left: 4px; margin-left: -4px; overflow: visible; }
 
-/* The fee is set in the serif, like the KPIs on the manager's screens. */
-.creator .price { font: italic 700 52px/1.05 var(--serif); letter-spacing: -0.02em; padding-left: 4px; margin-left: -4px; }
+/* The fee is Inter, bold. Boska is for the page title only. */
+.creator .price { margin-top: 12px; font-family: var(--sans), sans-serif; font-weight: 700; }
+.creator .lead { margin-top: 2px; font-size: 17px; }
 
-/* "Review and accept" sits on a solid bar with a hairline, so content never shows through as it scrolls. */
-.creator .stick {
+/* One grey box: where things stand. */
+.creator .box { margin-top: 20px; padding: 14px 16px; background: var(--bone); font-size: 15px; }
+.creator .box > b { display: flex; align-items: center; gap: 6px; }
+.creator .box .check-mark { width: 16px; height: 16px; }
+.creator .box s { color: var(--soft); }
+
+.creator .body { margin-top: 28px; }
+.creator .body > * + * { margin-top: 28px; }
+.creator .body > button, .creator .stack button { width: 100%; min-height: 48px; }
+
+/* "< Back to the offer" sits above the title on every step after the first. */
+.creator button.back-link { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-size: 15px; }
+
+/* The buttons for this step, docked at the bottom on a solid bar with a hairline. */
+.creator .dock {
+  position: sticky;
+  bottom: 0;
   z-index: 2;
-  margin: 24px -20px 0;
-  padding: 12px 20px max(12px, env(safe-area-inset-bottom));
-  background: var(--bg);
+  display: grid;
+  gap: 8px;
+  margin: 32px -20px 0;
+  padding: 12px 20px max(16px, env(safe-area-inset-bottom));
+  background: var(--white);
   border-top: 1px solid var(--line);
 }
-.creator .stick .go { width: 100%; }
+.creator .dock button { width: 100%; min-height: 50px; }
+.creator .dock-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.creator .fine { color: var(--soft); font-size: 14px; text-align: center; }
 
 /* A replaced offer says so in red, and opens wider when someone tries to accept it. */
 .creator .replaced {
-  margin: 0 0 24px;
   padding: 12px 16px;
   border-left: 3px solid var(--warn);
   color: var(--warn);
@@ -35,7 +58,7 @@ html:has(main.creator)::-webkit-scrollbar { display: none; }
   to { opacity: 1; transform: none; }
 }
 
-/* "Say yes" on an offer that was just replaced: a short shake, then the notice above. */
+/* "Say yes" on an offer that was just replaced: a short shake, then the notice. */
 .creator .go.refused { animation: refused 280ms var(--ease-in-out); }
 @keyframes refused {
   0%, 100% { transform: translateX(0); }
@@ -43,15 +66,13 @@ html:has(main.creator)::-webkit-scrollbar { display: none; }
   40%, 80% { transform: translateX(4px); }
 }
 
-/* The status under the creator's name pops in when it changes (the manager answered, or a booking landed). */
-.creator .spot .pop { display: inline-block; animation: pop 200ms var(--ease-out); }
+/* The grey box pops in when the status changes (a reply sent, a new offer, a booking). */
+.creator .box.pop { animation: pop 200ms var(--ease-out); }
 @keyframes pop {
-  from { transform: scale(0.94); opacity: 0.6; }
+  from { transform: scale(0.97); opacity: 0.6; }
   to { transform: scale(1); opacity: 1; }
 }
 
-.creator button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-
 @media (prefers-reduced-motion: reduce) {
-  .creator .replaced, .creator .go.refused, .creator .spot .pop { animation: none; }
+  .creator .replaced, .creator .go.refused, .creator .box.pop { animation: none; }
 }

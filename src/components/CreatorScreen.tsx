@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import type { CreatorOfferView, OfferStatus, ProcessReplyResponse } from "@/contracts";
+import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import type { CreatorOfferView, ProcessReplyResponse } from "@/contracts";
 import { formatCents } from "@/lib/money";
 import { api, ApiProblem, messageOf } from "./api";
 import { ChangeForm } from "./ChangeForm";
@@ -23,15 +23,12 @@ const newKey = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) 
 /** The bubble appears under the button, which is often at the bottom of the screen. */
 const intoView = (el: HTMLElement | null) => el?.scrollIntoView({ block: "nearest" });
 
-/** What the creator's spot looks like. Only a booking fills it. */
-const SPOT: Partial<Record<OfferStatus, string>> = {
-  sent: "Waiting for your answer",
-  interested: "You're interested. Not booked",
-  negotiating: "You sent a message. Not booked",
-  said_yes: "You said yes. Not booked yet",
-  booked: "Booked",
-  standby: "Standby. Not booked",
-};
+/** How each change reads in "What changed". */
+const SUBJECT: Record<string, string> = { "Total fee": "Your fee", "Post on": "The post date", Work: "The work" };
+
+const Chevron = () => (
+  <svg aria-hidden="true" width="8" height="12" viewBox="0 0 8 12"><path d="M6.5 1 1.5 6l5 5" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>
+);
 
 export function CreatorScreen({ token }: { token: string }) {
   const path = `/api/creator/${encodeURIComponent(token)}`;
@@ -44,7 +41,6 @@ export function CreatorScreen({ token }: { token: string }) {
   /** The message on its way, while Slate reads it. */
   const [sending, setSending] = useState<string | null>(null);
   const [stopped, setStopped] = useState(false);
-  const [confirmedAt, setConfirmedAt] = useState<string | null>(null);
   /** Bumped when "Say yes" hits an offer that was replaced, to shake the button. */
   const [refused, setRefused] = useState(0);
   const working = useRef(false);
@@ -175,7 +171,7 @@ export function CreatorScreen({ token }: { token: string }) {
     );
   }
 
-  const { offer, brandName, matchReason, notice, canConfirm, stale } = data;
+  const { offer, brandName, matchReason, notice, canConfirm, stale, changedFrom, managerMessage, lastMessage } = data;
   const { terms, status } = offer;
   const fee = formatCents(offer.feeCents);
   const number = String(offer.version).padStart(2, "0");
@@ -191,7 +187,7 @@ export function CreatorScreen({ token }: { token: string }) {
 
   const confirm = () =>
     act(async () => {
-      const r = await api<{ receipt: { confirmedAt: string } }>(`${path}/confirm`, "POST", { offerVersion: offer.version, eventKey: `confirm-${offer.id}` }).catch(async (e) => {
+      await api(`${path}/confirm`, "POST", { offerVersion: offer.version, eventKey: `confirm-${offer.id}` }).catch(async (e) => {
         // A newer offer replaced this one while it was open: shake the button, then show what changed.
         if (e instanceof ApiProblem && e.status === 409) {
           setRefused((n) => n + 1);
@@ -200,7 +196,6 @@ export function CreatorScreen({ token }: { token: string }) {
         throw e;
       });
       setSent(null);
-      setConfirmedAt(r.receipt.confirmedAt);
     });
 
   // Shown where the thumb just was: the message as a bubble while it is read, or what went wrong.
@@ -212,17 +207,17 @@ export function CreatorScreen({ token }: { token: string }) {
       <p className="soft reading">Slate is reading...</p>
     </div>
   );
-  const back = <button disabled={busy} onClick={showOffer}>Back to the offer</button>;
   const go = (label: string, onClick: () => void) => (
     <button key={refused} className={`go${refused ? " refused" : ""}`} disabled={busy} onClick={onClick}>{busy ? "Sending..." : label}</button>
   );
+  const date = terms.postDate ? shortDate(terms.postDate) : "a date not agreed yet";
 
   const price = (
     <section aria-labelledby="fee">
       <h2 id="fee">Your fee</h2>
       <dl className="terms num">
         {terms.lineItems.map((l) => <div key={l.label}><dt>{l.label}</dt><dd>{formatCents(l.amountCents)}</dd></div>)}
-        <div className="total"><dt>Total</dt><dd>{fee} {terms.currency}</dd></div>
+        <div className="total"><dt>Total</dt><dd>{fee}</dd></div>
       </dl>
     </section>
   );
@@ -238,65 +233,52 @@ export function CreatorScreen({ token }: { token: string }) {
   if (shown !== "offer") {
     return (
       <main className="creator">
-        <div className="slate small">
-          <div className="wrap">
-            <p className="label">{brandName}, offer {number}</p>
-            <h1 className="title" ref={heading} tabIndex={-1}>
-              {{ review: "Check, then say yes", changes: committed ? "Send a message" : "Suggest changes or ask", decline: "Say no to this offer?", dropout: "Drop out?" }[shown]}
-            </h1>
+        <div className="wrap page">
+          <button className="link back-link" disabled={busy} onClick={showOffer}><Chevron /> Back to the offer</button>
+          <h1 className="title" ref={heading} tabIndex={-1}>
+            {{ review: "Check, then say yes", changes: committed ? "Send a message" : "Ask for a change", decline: "Say no to this offer?", dropout: "Drop out?" }[shown]}
+          </h1>
+          <div className="body">
+            {shown === "review" && (
+              <>
+                {price}
+                {allTerms}
+                <div className="dock">
+                  {alert}
+                  {go(`Say yes to ${fee}`, confirm)}
+                  <p className="fine">You are booked only when you get a booking message.</p>
+                </div>
+              </>
+            )}
+            {shown === "changes" && <ChangeForm offer={offer} termsToo={answering} busy={busy} onSend={reply} alert={alert} />}
+            {shown === "decline" && (
+              <>
+                <p>You don&apos;t need to give a reason. This closes the offer.</p>
+                <section className="apart" aria-labelledby="stop">
+                  <h2 id="stop">Don&apos;t want offers from us at all?</h2>
+                  <p>This says no and asks us not to contact you again.</p>
+                  <button disabled={busy} onClick={() => reply(TAP.stop, "tap")}>Decline and stop contact</button>
+                </section>
+                <div className="dock">
+                  {alert}
+                  {go("Decline this offer", () => reply(TAP.decline, "tap"))}
+                </div>
+              </>
+            )}
+            {shown === "dropout" && (
+              <>
+                <p>
+                  {status === "booked"
+                    ? "You're booked. If you drop out, the manager will look for someone else, and you can't undo it here."
+                    : "The manager will take you off this campaign. You can't undo it here."}
+                </p>
+                <div className="dock">
+                  {alert}
+                  {go("Drop out", () => reply(TAP.dropOut, "tap"))}
+                </div>
+              </>
+            )}
           </div>
-        </div>
-        <div className="wrap below">
-          {shown === "review" && (
-            <>
-              {price}
-              {allTerms}
-              <p className="say">{notice}</p>
-              <div className="stack">
-                {alert}
-                {go(`Say yes to ${fee}`, confirm)}
-                {back}
-              </div>
-            </>
-          )}
-          {shown === "changes" && (
-            <>
-              <ChangeForm offer={offer} termsToo={answering} busy={busy} onSend={reply} />
-              <div className="stack">
-                {alert}
-                {back}
-              </div>
-            </>
-          )}
-          {shown === "decline" && (
-            <>
-              <p>You don&apos;t need to give a reason. This closes the offer.</p>
-              <div className="stack">
-                {alert}
-                {go("Decline this offer", () => reply(TAP.decline, "tap"))}
-                {back}
-              </div>
-              <section className="apart" aria-labelledby="stop">
-                <h2 id="stop">Don&apos;t want offers from us at all?</h2>
-                <p>This says no and asks us not to contact you again.</p>
-                <button disabled={busy} onClick={() => reply(TAP.stop, "tap")}>Decline and stop contact</button>
-              </section>
-            </>
-          )}
-          {shown === "dropout" && (
-            <>
-              <p>
-                {status === "booked"
-                  ? "You're booked. If you drop out, the manager will look for someone else, and you can't undo it here."
-                  : "The manager will take you off this campaign. You can't undo it here."}
-              </p>
-              <div className="stack">
-                {alert}
-                {go("Drop out", () => reply(TAP.dropOut, "tap"))}
-                {back}
-              </div>
-            </>
-          )}
         </div>
       </main>
     );
@@ -314,115 +296,138 @@ export function CreatorScreen({ token }: { token: string }) {
             ? status === "withdrawn" ? "You dropped out" : status === "declined" ? "You said no" : "This offer is closed"
             : terms.deliverable ?? "An offer for you";
 
-  const next =
-    status === "booked"
-      ? "The manager has booked you. Nothing else to do here."
-      : status === "standby"
-        ? "The manager has filled this campaign for now. We'll contact you first if a spot opens."
-        : notice;
+  const kicker = stale
+    ? `${brandName}, offer ${number}`
+    : answering && changedFrom
+      ? `${brandName} sent a new offer`
+      : status === "sent"
+        ? firm ? `${brandName} would like` : `${brandName} is asking if you're interested`
+        : brandName;
+
+  // One grey box under the fee: where things stand, in a sentence or two.
+  let box: ReactNode = null;
+  if (answering && lastMessage) {
+    box = <><b>Your message was sent</b><p>&ldquo;{lastMessage.text}&rdquo;</p></>;
+  } else if (answering && changedFrom) {
+    box = (
+      <>
+        <b>What changed</b>
+        <p>
+          {changeRows(changedFrom.changes).map(([label, from, to]) => (
+            <Fragment key={label}>{SUBJECT[label] ?? label} went from <s>{from}</s> to <b>{to}</b>.{" "}</Fragment>
+          ))}
+          Everything else is the same.
+        </p>
+      </>
+    );
+  } else if (answering) {
+    box = <p>{notice}</p>;
+  } else if (status === "booked") {
+    box = <><b><Check /> Booked by the manager</b><p>Nothing else to do here for now.</p></>;
+  } else if (status === "standby") {
+    box = <><b>On standby</b><p>The manager has filled this campaign for now. We&apos;ll contact you first if a spot opens.</p></>;
+  } else if (status === "said_yes") {
+    box = <><b>Not booked yet</b><p>{notice}</p></>;
+  }
 
   return (
     <main className="creator">
-      <div className="slate">
-        <div className="wrap">
-          <p className="label between"><span>{answering ? `${brandName} would like` : brandName}</span> <span>{firm ? `Offer ${number}` : "Interest check"}</span></p>
-          <h1 className="title" ref={heading} tabIndex={-1}>{title}</h1>
-          {!closed && !stale && (
-            <>
-              <p className="price num">{fee}</p>
-              <p className="lead">
-                {!answering && terms.deliverable && <>{terms.deliverable}<br /></>}
-                Post on {terms.postDate ? shortDate(terms.postDate) : "a date not agreed yet"}
-                {terms.adsAllowed === false && <><br />No paid ads</>}
-              </p>
-              <p className={`spot${status === "booked" ? " filled" : ""}`} role="status"><b>{offer.creatorName}{status === "booked" && <Check />}</b> <span key={status} className="label pop">{SPOT[status]}</span></p>
-            </>
-          )}
-        </div>
-      </div>
-
-      <div className="wrap below">
-        {sent && (
-          <section className="sent" role="status">
-            <h2>Sent to the manager</h2>
-            <div className="chat"><p className="bubble">{sent}</p></div>
-            {answering && <p>You haven&apos;t accepted anything. You&apos;ll get an answer or a new offer.</p>}
-          </section>
-        )}
-
-        {stale && (
-          <p className={`replaced${refused ? " opened" : ""}`} role="alert">
-            Offer {number} was replaced. You can&apos;t accept it any more.
-          </p>
-        )}
-        {stale && (
-          <section aria-labelledby="changed">
-            <h2 id="changed">What changed in offer {String(stale.currentVersion).padStart(2, "0")}</h2>
-            {changeRows(stale.changes).map(([label, from, to]) => (
-              <dl className="terms" key={label}>
-                <div><dt>{label}</dt><dd><s>{from}</s> <b>{to}</b></dd></div>
-              </dl>
-            ))}
-            <p className="say">You can&apos;t accept offer {number} any more. Open the link in our newest message to see offer {String(stale.currentVersion).padStart(2, "0")}.</p>
-          </section>
-        )}
-
-        {closed && (
-          <section>
-            <p>
-              {stopped
-                ? "We won't contact you again."
-                : status === "expired" ? "It can't be accepted any more." : "Thanks for telling us. You don't need to do anything else."}
-            </p>
-            {!stopped && status !== "expired" && (
-              <div className="stack apart">
-                {alert}
-                <button disabled={busy} onClick={() => reply(TAP.stop, "tap")}>Don&apos;t contact me again</button>
-              </div>
-            )}
-          </section>
-        )}
-
-        {committed && (
+      <div className="wrap page">
+        <p className="label">{kicker}</p>
+        <h1 className="title" ref={heading} tabIndex={-1}>{title}</h1>
+        {!closed && !stale && (
           <>
-            <p className="say">{next}</p>
-            <section aria-labelledby="receipt">
-              <h2 id="receipt">Your receipt</h2>
-              <p className="soft">
-                Offer {number}, {fee}
-                {confirmedAt && `, confirmed ${new Date(confirmedAt).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}`}
-              </p>
-            </section>
-            {price}
-            {allTerms}
-            <div className="stack">
-              {alert}
-              <button disabled={busy} onClick={() => open("changes")}>Send a message</button>
-              <button disabled={busy} onClick={() => open("dropout")}>Drop out</button>
-            </div>
+            <p className="price num">{fee}</p>
+            <p className="lead">{committed ? `${terms.deliverable ?? "The work"}, post on ${date}` : `Post on ${date}.${terms.adsAllowed === false ? " No paid ads." : ""}`}</p>
           </>
         )}
+        {box && <div key={`${status}-${!!lastMessage}`} className="box pop" role="status">{box}</div>}
 
-        {answering && (
-          <>
+        <div className="body">
+          {answering && lastMessage && <p>You haven&apos;t accepted anything. The manager&apos;s answer will show up here.</p>}
+
+          {committed && sent && (
+            <section className="sent" role="status">
+              <h2>Sent to the manager</h2>
+              <div className="chat"><p className="bubble">{sent}</p></div>
+            </section>
+          )}
+
+          {stale && (
+            <>
+              <p className={`replaced${refused ? " opened" : ""}`} role="alert">
+                Offer {number} was replaced. You can&apos;t accept it any more.
+              </p>
+              <section aria-labelledby="changed">
+                <h2 id="changed">What changed in offer {String(stale.currentVersion).padStart(2, "0")}</h2>
+                {changeRows(stale.changes).map(([label, from, to]) => (
+                  <dl className="terms" key={label}>
+                    <div><dt>{label}</dt><dd><s>{from}</s> <b>{to}</b></dd></div>
+                  </dl>
+                ))}
+                <p className="say">Open the link in our newest message to see offer {String(stale.currentVersion).padStart(2, "0")}.</p>
+              </section>
+            </>
+          )}
+
+          {closed && (
+            <section>
+              <p>
+                {stopped
+                  ? "We won't contact you again."
+                  : status === "expired" ? "It can't be accepted any more." : "Thanks for telling us. You don't need to do anything else."}
+              </p>
+              {!stopped && status !== "expired" && (
+                <div className="stack apart">
+                  {alert}
+                  <button disabled={busy} onClick={() => reply(TAP.stop, "tap")}>Don&apos;t contact me again</button>
+                </div>
+              )}
+            </section>
+          )}
+
+          {answering && managerMessage && (
+            <section aria-labelledby="from">
+              <h2 id="from">Message from the manager</h2>
+              <p>{managerMessage}</p>
+            </section>
+          )}
+          {answering && !managerMessage && !lastMessage && (
             <section aria-labelledby="why">
               <h2 id="why">Why you</h2>
               <p>{matchReason}</p>
             </section>
-            {price}
-            {allTerms}
-            <p className="say">{notice}</p>
-            {firm && !canConfirm && <p className="alert">Some terms are not agreed yet, so you can&apos;t accept this offer. Ask the manager about them.</p>}
-            {canConfirm && (
-              <div className="stick"><button className="go" disabled={busy} onClick={() => open("review")}>Review and accept</button></div>
+          )}
+          {(answering || committed) && price}
+          {(answering || committed) && allTerms}
+          {answering && status === "sent" && (
+            <button disabled={busy} onClick={() => reply(TAP.interested, "tap")}>{firm ? "I'm interested, but not ready to say yes" : "I'm interested"}</button>
+          )}
+          {answering && firm && !canConfirm && <p className="alert">Some terms are not agreed yet, so you can&apos;t accept this offer. Ask the manager about them.</p>}
+        </div>
+
+        {answering && (
+          <div className="dock">
+            {alert}
+            {canConfirm && status === "negotiating" ? (
+              <button disabled={busy} onClick={() => open("review")}>Accept {fee} instead</button>
+            ) : canConfirm && (
+              <button className="go" disabled={busy} onClick={() => open("review")}>Review and accept</button>
             )}
-            <div className="stack">
-              {alert}
-              <button disabled={busy} onClick={() => open("changes")}>Suggest changes or ask</button>
-              {status === "sent" && <button disabled={busy} onClick={() => reply(TAP.interested, "tap")}>{firm ? "Interested only" : "I'm interested"}</button>}
+            <div className="dock-pair">
+              <button disabled={busy} onClick={() => open("changes")}>{status === "negotiating" ? "Write again" : "Ask for a change"}</button>
               <button disabled={busy} onClick={() => open("decline")}>Decline</button>
             </div>
-          </>
+          </div>
+        )}
+        {committed && (
+          <div className="dock">
+            {alert}
+            <div className="dock-pair">
+              <button disabled={busy} onClick={() => open("changes")}>Send a message</button>
+              <button disabled={busy} onClick={() => open("dropout")}>Drop out</button>
+            </div>
+          </div>
         )}
       </div>
     </main>

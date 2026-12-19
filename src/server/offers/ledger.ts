@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from "node:crypto";
-import { and, eq, inArray, ne, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, ne, sql } from "drizzle-orm";
 import type { DbOrTx, Tx } from "@/db/client";
 import { getDb } from "@/db/client";
 import { brandExport, campaign, creator, event, interpretation, message, note, offer, outbox, savePlan, suppression, evidence } from "@/db/schema";
@@ -228,12 +228,25 @@ export async function creatorView(token: string): Promise<CreatorOfferView> {
     throw new ApiFailure(410, "expired_link", "This offer link has expired.");
   }
   const sample = (await db.select().from(evidence).where(and(eq(evidence.creatorId, cr.id), eq(evidence.kind, "work_sample"))))[0];
+  const versions = o.version > 1 || o.status === "superseded" ? await db.select().from(offer).where(eq(offer.threadId, o.threadId)) : [o];
   let staleInfo: CreatorOfferView["stale"] = null;
   if (o.status === "superseded") {
-    const versions = await db.select().from(offer).where(eq(offer.threadId, o.threadId));
     const cur = versions.reduce((a, b) => (b.version > a.version ? b : a));
     staleInfo = { currentVersion: cur.version, changes: termChanges(o.terms, cur.terms, o.feeCents, cur.feeCents) };
   }
+  // Version 2 and later: what changed, and the manager's words that came with it.
+  const prev = versions.filter((v) => v.version < o.version).reduce<OfferRow | null>((a, b) => (!a || b.version > a.version ? b : a), null);
+  let managerMessage: string | null = null;
+  if (prev) {
+    const [invite] = await db.select({ body: outbox.body }).from(outbox).where(and(eq(outbox.offerId, o.id), eq(outbox.kind, "invite")));
+    managerMessage = invite?.body.split(" Review it here:")[0].trim() || null;
+  }
+  const [last] = await db
+    .select({ text: message.text, at: message.createdAt })
+    .from(message)
+    .where(and(eq(message.offerId, o.id), eq(message.offerVersion, o.version)))
+    .orderBy(desc(message.createdAt))
+    .limit(1);
   return {
     offer: toOfferView(o, cr.name),
     brandName: camp.brief.brand.value ?? camp.name,
@@ -241,6 +254,9 @@ export async function creatorView(token: string): Promise<CreatorOfferView> {
     workSample: sample ? { title: sample.title, url: sample.url ?? "" } : null,
     notice: FINAL_CHOICE_NOTICE,
     canConfirm: o.kind === "firm" && ["sent", "interested", "negotiating"].includes(o.status) && missingTerms(o.terms).length === 0,
+    changedFrom: prev ? { version: prev.version, changes: termChanges(prev.terms, o.terms, prev.feeCents, o.feeCents) } : null,
+    managerMessage,
+    lastMessage: last ? { text: last.text, sentAt: last.at.toISOString() } : null,
     stale: staleInfo,
   };
 }

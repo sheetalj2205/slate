@@ -438,6 +438,17 @@ export const CreatorOfferView = z.object({
   workSample: z.object({ title: z.string(), url: z.string() }).nullable(),
   notice: z.string(),
   canConfirm: z.boolean(),
+  /** Set on version 2 and later: what changed since the version before. */
+  changedFrom: z
+    .object({
+      version: z.number().int(),
+      changes: z.array(z.object({ field: z.string(), from: z.string(), to: z.string() })),
+    })
+    .nullable(),
+  /** The manager's words that came with this version (version 2 and later). */
+  managerMessage: z.string().nullable(),
+  /** The creator's latest message about this version, so "sent" survives a reload. */
+  lastMessage: z.object({ text: z.string(), sentAt: z.string() }).nullable(),
   /** Set when this link is for an older version. The creator sees what changed. */
   stale: z
     .object({

@@ -1,5 +1,5 @@
 {
-  "id": "4d07dd43-4722-488f-befa-9ea7383e43f3",
+  "id": "5d5f01e9-2fb3-4596-b97e-8979712b2ab2",
   "name": "Northline Ridge launch",
   "briefText": "Northline is launching the Ridge trail running shoe in the US.\nWe need two Instagram Reels and one TikTok, posted by February 15, 2027.\nApproved all-in budget: $12,000.\nCreators may allow 30 days of US organic reuse. Paid ads and exclusivity are not included.\nShow the lacing system on a short run. Northline's brand team approves the content.",
   "brief": {
@@ -63,21 +63,21 @@
   "currency": "USD",
   "slots": [
     {
-      "id": "d4a4bd63-d3bc-4b2d-92c4-94446e83a4c2",
+      "id": "71ed27ac-768d-45c2-9a0f-d40fc02fac24",
       "platform": "instagram",
       "deliverable": "1 Instagram Reel",
       "postDate": "2027-02-12",
       "bookedOfferId": null
     },
     {
-      "id": "f28b44af-7a06-4e91-9963-3f6730a7e872",
+      "id": "dff669a9-550d-413d-abd1-77250c54665c",
       "platform": "instagram",
       "deliverable": "1 Instagram Reel",
       "postDate": "2027-02-12",
       "bookedOfferId": null
     },
     {
-      "id": "1177549c-3851-4482-98d9-9de7d349ffbd",
+      "id": "ab102552-2a72-4967-9fa7-7f83c3420cd4",
       "platform": "tiktok",
       "deliverable": "1 TikTok video",
       "postDate": "2027-02-12",
@@ -86,7 +86,7 @@
   ],
   "creators": [
     {
-      "id": "07cb4655-1155-421d-b2d9-aa43a6858c6a",
+      "id": "09048d98-e20a-41a1-bc2a-f1eea6393239",
       "name": "Ari",
       "handle": "@ari.runs",
       "bio": "Trail runner in Colorado. Shoe reviews and race-day vlogs.",
@@ -108,7 +108,7 @@
       "savedNotes": []
     },
     {
-      "id": "acb197e1-6a8c-4cae-aaef-fd0c3cc2387b",
+      "id": "52cf2a80-9d4d-4375-8002-fe0cfc86431a",
       "name": "Maya",
       "handle": "@maya.miles",
       "bio": "Marathoner and coach. Honest gear reviews.",
@@ -129,7 +129,7 @@
       "savedNotes": []
     },
     {
-      "id": "932fcfbc-27b7-4528-bb08-25bca494752a",
+      "id": "c93de326-237c-4a4f-88b1-26cf007717db",
       "name": "Jo",
       "handle": "@jo.trails",
       "bio": "Ultra runner. Long days in the mountains.",
@@ -151,7 +151,7 @@
       "savedNotes": []
     },
     {
-      "id": "c5aa8d8f-083b-4043-9860-363754794dd5",
+      "id": "a78d59ef-9c54-44c0-bf1e-6db615c02a4d",
       "name": "Lee",
       "handle": "@lee.strides",
       "bio": "Weekend runner. Easy-pace vlogs and city routes.",
@@ -172,7 +172,7 @@
       "savedNotes": []
     },
     {
-      "id": "43eb0635-58d9-46d3-ac6d-61d3f360ede0",
+      "id": "d1d5c499-4c0f-493e-a8da-3830be191a81",
       "name": "Sam",
       "handle": "@sam.sprints",
       "bio": "Track and road runner. Short, punchy running tutorials.",
@@ -194,7 +194,7 @@
       "savedNotes": []
     },
     {
-      "id": "01df77fc-5c16-4c44-84a0-ccffb518fdee",
+      "id": "e850c39f-3f55-4256-938e-8390db592913",
       "name": "Nia",
       "handle": "@nia.outdoors",
       "bio": "Hiker and camper. Boots, packs and trail food.",
@@ -216,7 +216,7 @@
       "savedNotes": []
     },
     {
-      "id": "4f130790-813a-450c-89c1-39d4eaa90357",
+      "id": "031bb6df-b650-472a-a3af-5118ab1c26d0",
       "name": "Rex",
       "handle": "@rex.lifts",
       "bio": "Strength coach who runs on weekends.",

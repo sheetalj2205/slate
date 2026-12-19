@@ -1,5 +1,5 @@
 {
-  "id": "4d07dd43-4722-488f-befa-9ea7383e43f3",
+  "id": "5d5f01e9-2fb3-4596-b97e-8979712b2ab2",
   "name": "Northline Ridge launch",
   "briefText": "Northline is launching the Ridge trail running shoe in the US.\nWe need two Instagram Reels and one TikTok, posted by February 15, 2027.\nApproved all-in budget: $12,000.\nCreators may allow 30 days of US organic reuse. Paid ads and exclusivity are not included.\nShow the lacing system on a short run. Northline's brand team approves the content.",
   "brief": {
@@ -63,21 +63,21 @@
   "currency": "USD",
   "slots": [
     {
-      "id": "d4a4bd63-d3bc-4b2d-92c4-94446e83a4c2",
+      "id": "71ed27ac-768d-45c2-9a0f-d40fc02fac24",
       "platform": "instagram",
       "deliverable": "1 Instagram Reel",
       "postDate": "2027-02-12",
-      "bookedOfferId": "1e8d676f-b125-4f1c-87a3-fcce7787110b"
+      "bookedOfferId": "3e430f84-0923-422c-acda-c23e32108fcd"
     },
     {
-      "id": "f28b44af-7a06-4e91-9963-3f6730a7e872",
+      "id": "dff669a9-550d-413d-abd1-77250c54665c",
       "platform": "instagram",
       "deliverable": "1 Instagram Reel",
       "postDate": "2027-02-12",
-      "bookedOfferId": "0c4098a4-901d-47cd-89a7-d4bfad1bf4b4"
+      "bookedOfferId": "5ddfe3c3-2ff0-4005-9969-513eebe11c7b"
     },
     {
-      "id": "1177549c-3851-4482-98d9-9de7d349ffbd",
+      "id": "ab102552-2a72-4967-9fa7-7f83c3420cd4",
       "platform": "tiktok",
       "deliverable": "1 TikTok video",
       "postDate": "2027-02-12",
@@ -86,7 +86,7 @@
   ],
   "creators": [
     {
-      "id": "07cb4655-1155-421d-b2d9-aa43a6858c6a",
+      "id": "09048d98-e20a-41a1-bc2a-f1eea6393239",
       "name": "Ari",
       "handle": "@ari.runs",
       "bio": "Trail runner in Colorado. Shoe reviews and race-day vlogs.",
@@ -108,7 +108,7 @@
       "savedNotes": []
     },
     {
-      "id": "acb197e1-6a8c-4cae-aaef-fd0c3cc2387b",
+      "id": "52cf2a80-9d4d-4375-8002-fe0cfc86431a",
       "name": "Maya",
       "handle": "@maya.miles",
       "bio": "Marathoner and coach. Honest gear reviews.",
@@ -129,7 +129,7 @@
       "savedNotes": []
     },
     {
-      "id": "932fcfbc-27b7-4528-bb08-25bca494752a",
+      "id": "c93de326-237c-4a4f-88b1-26cf007717db",
       "name": "Jo",
       "handle": "@jo.trails",
       "bio": "Ultra runner. Long days in the mountains.",
@@ -151,7 +151,7 @@
       "savedNotes": []
     },
     {
-      "id": "c5aa8d8f-083b-4043-9860-363754794dd5",
+      "id": "a78d59ef-9c54-44c0-bf1e-6db615c02a4d",
       "name": "Lee",
       "handle": "@lee.strides",
       "bio": "Weekend runner. Easy-pace vlogs and city routes.",
@@ -174,7 +174,7 @@
       ]
     },
     {
-      "id": "43eb0635-58d9-46d3-ac6d-61d3f360ede0",
+      "id": "d1d5c499-4c0f-493e-a8da-3830be191a81",
       "name": "Sam",
       "handle": "@sam.sprints",
       "bio": "Track and road runner. Short, punchy running tutorials.",
@@ -196,7 +196,7 @@
       "savedNotes": []
     },
     {
-      "id": "01df77fc-5c16-4c44-84a0-ccffb518fdee",
+      "id": "e850c39f-3f55-4256-938e-8390db592913",
       "name": "Nia",
       "handle": "@nia.outdoors",
       "bio": "Hiker and camper. Boots, packs and trail food.",
@@ -218,7 +218,7 @@
       "savedNotes": []
     },
     {
-      "id": "4f130790-813a-450c-89c1-39d4eaa90357",
+      "id": "031bb6df-b650-472a-a3af-5118ab1c26d0",
       "name": "Rex",
       "handle": "@rex.lifts",
       "bio": "Strength coach who runs on weekends.",
@@ -242,10 +242,10 @@
   ],
   "offers": [
     {
-      "id": "1e8d676f-b125-4f1c-87a3-fcce7787110b",
-      "campaignId": "4d07dd43-4722-488f-befa-9ea7383e43f3",
-      "slotId": "d4a4bd63-d3bc-4b2d-92c4-94446e83a4c2",
-      "creatorId": "07cb4655-1155-421d-b2d9-aa43a6858c6a",
+      "id": "3e430f84-0923-422c-acda-c23e32108fcd",
+      "campaignId": "5d5f01e9-2fb3-4596-b97e-8979712b2ab2",
+      "slotId": "71ed27ac-768d-45c2-9a0f-d40fc02fac24",
+      "creatorId": "09048d98-e20a-41a1-bc2a-f1eea6393239",
       "creatorName": "Ari",
       "version": 1,
       "kind": "firm",
@@ -285,14 +285,14 @@
         "paymentTrigger": "Paid within 30 days of the approved post going live"
       },
       "missingTerms": [],
-      "expiresAt": "2026-12-22T20:48:44.151Z",
-      "sentAt": "2026-12-19T20:48:44.151Z"
+      "expiresAt": "2026-12-22T21:05:48.913Z",
+      "sentAt": "2026-12-19T21:05:48.913Z"
     },
     {
-      "id": "6c321d23-f011-4359-901f-4c1684ee779b",
-      "campaignId": "4d07dd43-4722-488f-befa-9ea7383e43f3",
-      "slotId": "f28b44af-7a06-4e91-9963-3f6730a7e872",
-      "creatorId": "acb197e1-6a8c-4cae-aaef-fd0c3cc2387b",
+      "id": "806785e9-bc94-4575-8821-ca37e95c3156",
+      "campaignId": "5d5f01e9-2fb3-4596-b97e-8979712b2ab2",
+      "slotId": "dff669a9-550d-413d-abd1-77250c54665c",
+      "creatorId": "52cf2a80-9d4d-4375-8002-fe0cfc86431a",
       "creatorName": "Maya",
       "version": 1,
       "kind": "firm",
@@ -332,14 +332,14 @@
         "paymentTrigger": "Paid within 30 days of the approved post going live"
       },
       "missingTerms": [],
-      "expiresAt": "2026-12-22T20:48:44.167Z",
-      "sentAt": "2026-12-19T20:48:44.167Z"
+      "expiresAt": "2026-12-22T21:05:48.928Z",
+      "sentAt": "2026-12-19T21:05:48.928Z"
     },
     {
-      "id": "32480c95-c02b-4560-a44d-e8f70561f21f",
-      "campaignId": "4d07dd43-4722-488f-befa-9ea7383e43f3",
-      "slotId": "1177549c-3851-4482-98d9-9de7d349ffbd",
-      "creatorId": "932fcfbc-27b7-4528-bb08-25bca494752a",
+      "id": "aa037405-3c75-41cc-9ca1-45db5fa17f41",
+      "campaignId": "5d5f01e9-2fb3-4596-b97e-8979712b2ab2",
+      "slotId": "ab102552-2a72-4967-9fa7-7f83c3420cd4",
+      "creatorId": "c93de326-237c-4a4f-88b1-26cf007717db",
       "creatorName": "Jo",
       "version": 1,
       "kind": "firm",
@@ -379,14 +379,14 @@
         "paymentTrigger": "Paid within 30 days of the approved post going live"
       },
       "missingTerms": [],
-      "expiresAt": "2026-12-22T20:48:44.180Z",
-      "sentAt": "2026-12-19T20:48:44.180Z"
+      "expiresAt": "2026-12-22T21:05:48.941Z",
+      "sentAt": "2026-12-19T21:05:48.941Z"
     },
     {
-      "id": "b6e1c149-652b-402e-9162-b82faf133ff6",
-      "campaignId": "4d07dd43-4722-488f-befa-9ea7383e43f3",
-      "slotId": "1177549c-3851-4482-98d9-9de7d349ffbd",
-      "creatorId": "43eb0635-58d9-46d3-ac6d-61d3f360ede0",
+      "id": "4dc8972d-eb78-43d5-97df-b7f46218e04f",
+      "campaignId": "5d5f01e9-2fb3-4596-b97e-8979712b2ab2",
+      "slotId": "ab102552-2a72-4967-9fa7-7f83c3420cd4",
+      "creatorId": "d1d5c499-4c0f-493e-a8da-3830be191a81",
       "creatorName": "Sam",
       "version": 1,
       "kind": "firm",
@@ -426,14 +426,14 @@
         "paymentTrigger": "Paid within 30 days of the approved post going live"
       },
       "missingTerms": [],
-      "expiresAt": "2026-12-22T20:48:44.193Z",
-      "sentAt": "2026-12-19T20:48:44.193Z"
+      "expiresAt": "2026-12-22T21:05:48.954Z",
+      "sentAt": "2026-12-19T21:05:48.954Z"
     },
     {
-      "id": "970a0ca8-ee0d-4dfa-9f19-30fdd83c306e",
-      "campaignId": "4d07dd43-4722-488f-befa-9ea7383e43f3",
-      "slotId": "1177549c-3851-4482-98d9-9de7d349ffbd",
-      "creatorId": "c5aa8d8f-083b-4043-9860-363754794dd5",
+      "id": "c9849a77-acb0-4cff-aa28-ba8c61ebe7fc",
+      "campaignId": "5d5f01e9-2fb3-4596-b97e-8979712b2ab2",
+      "slotId": "ab102552-2a72-4967-9fa7-7f83c3420cd4",
+      "creatorId": "a78d59ef-9c54-44c0-bf1e-6db615c02a4d",
       "creatorName": "Lee",
       "version": 1,
       "kind": "firm",
@@ -473,14 +473,14 @@
         "paymentTrigger": "Paid within 30 days of the approved post going live"
       },
       "missingTerms": [],
-      "expiresAt": "2026-12-22T20:48:44.205Z",
-      "sentAt": "2026-12-19T20:48:44.205Z"
+      "expiresAt": "2026-12-22T21:05:48.966Z",
+      "sentAt": "2026-12-19T21:05:48.966Z"
     },
     {
-      "id": "e3bcef86-8a71-4d8c-8bd7-7dd4f0a19587",
-      "campaignId": "4d07dd43-4722-488f-befa-9ea7383e43f3",
-      "slotId": "f28b44af-7a06-4e91-9963-3f6730a7e872",
-      "creatorId": "01df77fc-5c16-4c44-84a0-ccffb518fdee",
+      "id": "11433aec-0ab6-48cc-984f-aeb297fd3c8d",
+      "campaignId": "5d5f01e9-2fb3-4596-b97e-8979712b2ab2",
+      "slotId": "dff669a9-550d-413d-abd1-77250c54665c",
+      "creatorId": "e850c39f-3f55-4256-938e-8390db592913",
       "creatorName": "Nia",
       "version": 1,
       "kind": "firm",
@@ -520,14 +520,14 @@
         "paymentTrigger": "Paid within 30 days of the approved post going live"
       },
       "missingTerms": [],
-      "expiresAt": "2026-12-22T20:48:44.217Z",
-      "sentAt": "2026-12-19T20:48:44.217Z"
+      "expiresAt": "2026-12-22T21:05:48.978Z",
+      "sentAt": "2026-12-19T21:05:48.978Z"
     },
     {
-      "id": "0c4098a4-901d-47cd-89a7-d4bfad1bf4b4",
-      "campaignId": "4d07dd43-4722-488f-befa-9ea7383e43f3",
-      "slotId": "f28b44af-7a06-4e91-9963-3f6730a7e872",
-      "creatorId": "acb197e1-6a8c-4cae-aaef-fd0c3cc2387b",
+      "id": "5ddfe3c3-2ff0-4005-9969-513eebe11c7b",
+      "campaignId": "5d5f01e9-2fb3-4596-b97e-8979712b2ab2",
+      "slotId": "dff669a9-550d-413d-abd1-77250c54665c",
+      "creatorId": "52cf2a80-9d4d-4375-8002-fe0cfc86431a",
       "creatorName": "Maya",
       "version": 2,
       "kind": "firm",
@@ -567,8 +567,8 @@
         "paymentTrigger": "Paid within 30 days of the approved post going live"
       },
       "missingTerms": [],
-      "expiresAt": "2026-12-22T20:48:44.301Z",
-      "sentAt": "2026-12-19T20:48:44.301Z"
+      "expiresAt": "2026-12-22T21:05:49.067Z",
+      "sentAt": "2026-12-19T21:05:49.067Z"
     }
   ],
   "money": {
@@ -581,8 +581,8 @@
   },
   "reviewItems": [
     {
-      "interpretationId": "3b7cb245-d406-43b2-ae96-a9dc2038725d",
-      "offerId": "b6e1c149-652b-402e-9162-b82faf133ff6",
+      "interpretationId": "c14f0a67-1dee-46f0-b305-7f9cfd2e3ec2",
+      "offerId": "4dc8972d-eb78-43d5-97df-b7f46218e04f",
       "creatorName": "Sam",
       "messageText": "I need to pull out.",
       "intents": [
@@ -594,29 +594,29 @@
   ],
   "messages": [
     {
-      "id": "ad350413-521a-4e96-ab02-654e9e7fdc85",
-      "offerId": "970a0ca8-ee0d-4dfa-9f19-30fdd83c306e",
+      "id": "d9e42fa5-fe64-44ed-9ea9-41b8a590c7f1",
+      "offerId": "c9849a77-acb0-4cff-aa28-ba8c61ebe7fc",
       "offerVersion": 1,
-      "creatorId": "c5aa8d8f-083b-4043-9860-363754794dd5",
+      "creatorId": "a78d59ef-9c54-44c0-bf1e-6db615c02a4d",
       "creatorName": "Lee",
       "text": "I never do paid ads, by the way.",
       "channel": "text",
-      "receivedAt": "2026-12-19T20:48:44.227Z",
-      "interpretationId": "db9a0a25-2951-43cb-b017-de68fb41863e",
+      "receivedAt": "2026-12-19T21:05:48.988Z",
+      "interpretationId": "0867a8f0-9f8d-4462-bf2a-84c41318eb8f",
       "intents": [],
       "reviewReasons": [],
       "resolved": false
     },
     {
-      "id": "9f0b73f6-fa19-4346-80db-8b9a5f580233",
-      "offerId": "6c321d23-f011-4359-901f-4c1684ee779b",
+      "id": "def322d0-2cfd-4b65-aeb2-10751b5300ed",
+      "offerId": "806785e9-bc94-4575-8821-ca37e95c3156",
       "offerVersion": 1,
-      "creatorId": "acb197e1-6a8c-4cae-aaef-fd0c3cc2387b",
+      "creatorId": "52cf2a80-9d4d-4375-8002-fe0cfc86431a",
       "creatorName": "Maya",
       "text": "Yes if it's $4.8k. Does that include ads?",
       "channel": "text",
-      "receivedAt": "2026-12-19T20:48:44.267Z",
-      "interpretationId": "2f536753-fdaf-45d4-a125-2d239080cc99",
+      "receivedAt": "2026-12-19T21:05:49.030Z",
+      "interpretationId": "a0ddbe08-aabe-45fb-8150-963edf9b16c1",
       "intents": [
         "counter",
         "question"
@@ -625,15 +625,15 @@
       "resolved": true
     },
     {
-      "id": "39236cae-6315-4b63-8587-458d793f2614",
-      "offerId": "32480c95-c02b-4560-a44d-e8f70561f21f",
+      "id": "1a8f7bf3-b46a-445a-b841-bb422d61e5c1",
+      "offerId": "aa037405-3c75-41cc-9ca1-45db5fa17f41",
       "offerVersion": 1,
-      "creatorId": "932fcfbc-27b7-4528-bb08-25bca494752a",
+      "creatorId": "c93de326-237c-4a4f-88b1-26cf007717db",
       "creatorName": "Jo",
       "text": "I'm going to pass.",
       "channel": "text",
-      "receivedAt": "2026-12-19T20:48:44.275Z",
-      "interpretationId": "2f3a561f-9830-4a7e-92ef-7ec498d86850",
+      "receivedAt": "2026-12-19T21:05:49.038Z",
+      "interpretationId": "2ebe4ef0-8000-4d9c-881a-a029d081aea0",
       "intents": [
         "decline"
       ],
@@ -641,15 +641,15 @@
       "resolved": false
     },
     {
-      "id": "1608dc3b-a644-4921-9bdd-bdb44c90cb71",
-      "offerId": "b6e1c149-652b-402e-9162-b82faf133ff6",
+      "id": "37d775d2-cffb-4f10-977a-0f00c54fc6d2",
+      "offerId": "4dc8972d-eb78-43d5-97df-b7f46218e04f",
       "offerVersion": 1,
-      "creatorId": "43eb0635-58d9-46d3-ac6d-61d3f360ede0",
+      "creatorId": "d1d5c499-4c0f-493e-a8da-3830be191a81",
       "creatorName": "Sam",
       "text": "I need to pull out.",
       "channel": "text",
-      "receivedAt": "2026-12-19T20:48:44.342Z",
-      "interpretationId": "3b7cb245-d406-43b2-ae96-a9dc2038725d",
+      "receivedAt": "2026-12-19T21:05:49.108Z",
+      "interpretationId": "c14f0a67-1dee-46f0-b305-7f9cfd2e3ec2",
       "intents": [
         "withdrawal"
       ],
@@ -659,194 +659,194 @@
   ],
   "outbox": [
     {
-      "id": "31be8fb2-2bf5-4c6f-9dd8-17919d02b086",
-      "offerId": "1e8d676f-b125-4f1c-87a3-fcce7787110b",
+      "id": "75a817a7-69c0-43df-8f68-b9d10d8528ad",
+      "offerId": "3e430f84-0923-422c-acda-c23e32108fcd",
       "creatorName": "Ari",
       "kind": "reminder",
-      "body": "Hi Ari, a reminder about your offer: /o/Z39W1XT7fypxvo9rvLurpCZfC8L6Wjhq. The manager makes the final choice. You are booked only when you get a booking message.",
+      "body": "Hi Ari, a reminder about your offer: /o/KlG1fSoSKkWbHEpetyOgk4i9XGs0U0AO. The manager makes the final choice. You are booked only when you get a booking message.",
       "status": "cancelled",
       "cancelReason": "Creator confirmed",
-      "createdAt": "2026-12-19T20:48:44.149Z"
+      "createdAt": "2026-12-19T21:05:48.910Z"
     },
     {
-      "id": "99da93ce-d462-40e0-904b-8adf0cb0cf39",
-      "offerId": "1e8d676f-b125-4f1c-87a3-fcce7787110b",
+      "id": "e4e5e908-9eb6-4b4c-862f-c3189efbc6af",
+      "offerId": "3e430f84-0923-422c-acda-c23e32108fcd",
       "creatorName": "Ari",
       "kind": "invite",
-      "body": "Hi Ari, here is offer 01: 1 Instagram Reel for $3,400. Review it here: /o/Z39W1XT7fypxvo9rvLurpCZfC8L6Wjhq. The manager makes the final choice. You are booked only when you get a booking message.",
+      "body": "Hi Ari, here is offer 01: 1 Instagram Reel for $3,400. Review it here: /o/KlG1fSoSKkWbHEpetyOgk4i9XGs0U0AO. The manager makes the final choice. You are booked only when you get a booking message.",
       "status": "queued",
       "cancelReason": null,
-      "createdAt": "2026-12-19T20:48:44.149Z"
+      "createdAt": "2026-12-19T21:05:48.910Z"
     },
     {
-      "id": "2ecc91c0-6634-4296-9388-726dc5d9204a",
-      "offerId": "6c321d23-f011-4359-901f-4c1684ee779b",
+      "id": "97247151-3c2c-4583-bd92-1af262370c59",
+      "offerId": "806785e9-bc94-4575-8821-ca37e95c3156",
       "creatorName": "Maya",
       "kind": "invite",
-      "body": "Hi Maya, here is offer 01: 1 Instagram Reel for $4,200. Review it here: /o/GCqE2Qr_pFkVx3xAlsh_IKJE2xrMEG_8. The manager makes the final choice. You are booked only when you get a booking message.",
+      "body": "Hi Maya, here is offer 01: 1 Instagram Reel for $4,200. Review it here: /o/cR_37yq8Xjk9LxSVv0lZgZ2rC46u0bcL. The manager makes the final choice. You are booked only when you get a booking message.",
       "status": "cancelled",
       "cancelReason": "Offer replaced by a new version",
-      "createdAt": "2026-12-19T20:48:44.167Z"
+      "createdAt": "2026-12-19T21:05:48.926Z"
     },
     {
-      "id": "7814da30-254a-42ec-9abc-d082a8f8c2d6",
-      "offerId": "6c321d23-f011-4359-901f-4c1684ee779b",
+      "id": "28fe74ec-bcb3-4b1a-a726-f70f641aad77",
+      "offerId": "806785e9-bc94-4575-8821-ca37e95c3156",
       "creatorName": "Maya",
       "kind": "reminder",
-      "body": "Hi Maya, a reminder about your offer: /o/GCqE2Qr_pFkVx3xAlsh_IKJE2xrMEG_8. The manager makes the final choice. You are booked only when you get a booking message.",
+      "body": "Hi Maya, a reminder about your offer: /o/cR_37yq8Xjk9LxSVv0lZgZ2rC46u0bcL. The manager makes the final choice. You are booked only when you get a booking message.",
       "status": "cancelled",
       "cancelReason": "Creator replied",
-      "createdAt": "2026-12-19T20:48:44.167Z"
+      "createdAt": "2026-12-19T21:05:48.926Z"
     },
     {
-      "id": "473cd2d6-a115-4492-a24d-dae1ac2e4410",
-      "offerId": "32480c95-c02b-4560-a44d-e8f70561f21f",
+      "id": "c3297d1d-eeb6-4750-97ec-a379108ab37b",
+      "offerId": "aa037405-3c75-41cc-9ca1-45db5fa17f41",
       "creatorName": "Jo",
       "kind": "invite",
-      "body": "Hi Jo, here is offer 01: 1 TikTok video for $3,300. Review it here: /o/-wbrbLjFgaTQgQpKDV9Ta7-9c73Ziug-. The manager makes the final choice. You are booked only when you get a booking message.",
+      "body": "Hi Jo, here is offer 01: 1 TikTok video for $3,300. Review it here: /o/k-6fZdfQCnIfj_hGCoHnlGbSbi3frvgD. The manager makes the final choice. You are booked only when you get a booking message.",
       "status": "cancelled",
       "cancelReason": "Offer declined",
-      "createdAt": "2026-12-19T20:48:44.181Z"
+      "createdAt": "2026-12-19T21:05:48.940Z"
     },
     {
-      "id": "9539380d-8067-42f1-b72b-326df6c7f2a1",
-      "offerId": "32480c95-c02b-4560-a44d-e8f70561f21f",
+      "id": "17ba2df5-ef82-4c95-91df-207d5060f0f3",
+      "offerId": "aa037405-3c75-41cc-9ca1-45db5fa17f41",
       "creatorName": "Jo",
       "kind": "reminder",
-      "body": "Hi Jo, a reminder about your offer: /o/-wbrbLjFgaTQgQpKDV9Ta7-9c73Ziug-. The manager makes the final choice. You are booked only when you get a booking message.",
+      "body": "Hi Jo, a reminder about your offer: /o/k-6fZdfQCnIfj_hGCoHnlGbSbi3frvgD. The manager makes the final choice. You are booked only when you get a booking message.",
       "status": "cancelled",
       "cancelReason": "Creator replied",
-      "createdAt": "2026-12-19T20:48:44.181Z"
+      "createdAt": "2026-12-19T21:05:48.940Z"
     },
     {
-      "id": "b90012cf-f5e6-448e-9028-8124adc850d7",
-      "offerId": "b6e1c149-652b-402e-9162-b82faf133ff6",
+      "id": "11cd1c13-2379-4b6f-837b-b9b42339a92e",
+      "offerId": "4dc8972d-eb78-43d5-97df-b7f46218e04f",
       "creatorName": "Sam",
       "kind": "invite",
-      "body": "Hi Sam, here is offer 01: 1 TikTok video for $2,700. Review it here: /o/cSNq7iLf0EREKPKDfNfTf0F4hOIp9-0L. The manager makes the final choice. You are booked only when you get a booking message.",
+      "body": "Hi Sam, here is offer 01: 1 TikTok video for $2,700. Review it here: /o/pD902z9FhNLyZZCGTiH6PiVJY9WKn63H. The manager makes the final choice. You are booked only when you get a booking message.",
       "status": "cancelled",
       "cancelReason": "Offer withdrawn",
-      "createdAt": "2026-12-19T20:48:44.194Z"
+      "createdAt": "2026-12-19T21:05:48.953Z"
     },
     {
-      "id": "09b34e37-10dc-47d3-8ccb-81e9671c626a",
-      "offerId": "b6e1c149-652b-402e-9162-b82faf133ff6",
+      "id": "11e408fc-a587-4c7f-a521-956410ffe2e4",
+      "offerId": "4dc8972d-eb78-43d5-97df-b7f46218e04f",
       "creatorName": "Sam",
       "kind": "reminder",
-      "body": "Hi Sam, a reminder about your offer: /o/cSNq7iLf0EREKPKDfNfTf0F4hOIp9-0L. The manager makes the final choice. You are booked only when you get a booking message.",
+      "body": "Hi Sam, a reminder about your offer: /o/pD902z9FhNLyZZCGTiH6PiVJY9WKn63H. The manager makes the final choice. You are booked only when you get a booking message.",
       "status": "cancelled",
       "cancelReason": "Creator confirmed",
-      "createdAt": "2026-12-19T20:48:44.194Z"
+      "createdAt": "2026-12-19T21:05:48.953Z"
     },
     {
-      "id": "e3c94927-b758-4489-8fd8-73562c13a17c",
-      "offerId": "970a0ca8-ee0d-4dfa-9f19-30fdd83c306e",
+      "id": "1eb59000-7fe0-4127-854f-341c34ba5002",
+      "offerId": "c9849a77-acb0-4cff-aa28-ba8c61ebe7fc",
+      "creatorName": "Lee",
+      "kind": "invite",
+      "body": "Hi Lee, here is offer 01: 1 TikTok video for $3,200. Review it here: /o/bBEon_5F8fQuD8_s6JrJJD0nBD7dLP2C. The manager makes the final choice. You are booked only when you get a booking message.",
+      "status": "cancelled",
+      "cancelReason": "Creator moved to standby",
+      "createdAt": "2026-12-19T21:05:48.965Z"
+    },
+    {
+      "id": "b7c012c6-bd6a-4d48-9fa8-edc0e0133fa9",
+      "offerId": "c9849a77-acb0-4cff-aa28-ba8c61ebe7fc",
       "creatorName": "Lee",
       "kind": "reminder",
-      "body": "Hi Lee, a reminder about your offer: /o/rsI7pTUS3AfFCQu6B32JwUZUMuf2KNp6. The manager makes the final choice. You are booked only when you get a booking message.",
+      "body": "Hi Lee, a reminder about your offer: /o/bBEon_5F8fQuD8_s6JrJJD0nBD7dLP2C. The manager makes the final choice. You are booked only when you get a booking message.",
       "status": "cancelled",
       "cancelReason": "Creator replied",
-      "createdAt": "2026-12-19T20:48:44.206Z"
+      "createdAt": "2026-12-19T21:05:48.965Z"
     },
     {
-      "id": "442d306b-8f33-4778-ba63-0119a869eb0f",
-      "offerId": "970a0ca8-ee0d-4dfa-9f19-30fdd83c306e",
-      "creatorName": "Lee",
-      "kind": "invite",
-      "body": "Hi Lee, here is offer 01: 1 TikTok video for $3,200. Review it here: /o/rsI7pTUS3AfFCQu6B32JwUZUMuf2KNp6. The manager makes the final choice. You are booked only when you get a booking message.",
-      "status": "cancelled",
-      "cancelReason": "Creator moved to standby",
-      "createdAt": "2026-12-19T20:48:44.206Z"
-    },
-    {
-      "id": "f27f4a0c-a7c0-40ba-ad06-c3a567f154f1",
-      "offerId": "e3bcef86-8a71-4d8c-8bd7-7dd4f0a19587",
+      "id": "dfa1a4eb-fe1f-4352-8a09-37e3edac5f35",
+      "offerId": "11433aec-0ab6-48cc-984f-aeb297fd3c8d",
       "creatorName": "Nia",
       "kind": "invite",
-      "body": "Hi Nia, here is offer 01: 1 Instagram Reel for $3,900. Review it here: /o/EXcXxpf4k3ohzECRpl0Xz-XSBVH0Vxfu. The manager makes the final choice. You are booked only when you get a booking message.",
+      "body": "Hi Nia, here is offer 01: 1 Instagram Reel for $3,900. Review it here: /o/s_cY-3WMxOV0zGIWnTUt0cOMfkslCLOd. The manager makes the final choice. You are booked only when you get a booking message.",
       "status": "cancelled",
       "cancelReason": "Creator moved to standby",
-      "createdAt": "2026-12-19T20:48:44.217Z"
+      "createdAt": "2026-12-19T21:05:48.977Z"
     },
     {
-      "id": "bc3d7bb4-8006-40c7-ace7-51c6c2bd2f78",
-      "offerId": "e3bcef86-8a71-4d8c-8bd7-7dd4f0a19587",
+      "id": "3b5d1ce0-88e7-4df5-b69f-507b447fc52f",
+      "offerId": "11433aec-0ab6-48cc-984f-aeb297fd3c8d",
       "creatorName": "Nia",
       "kind": "reminder",
-      "body": "Hi Nia, a reminder about your offer: /o/EXcXxpf4k3ohzECRpl0Xz-XSBVH0Vxfu. The manager makes the final choice. You are booked only when you get a booking message.",
+      "body": "Hi Nia, a reminder about your offer: /o/s_cY-3WMxOV0zGIWnTUt0cOMfkslCLOd. The manager makes the final choice. You are booked only when you get a booking message.",
       "status": "cancelled",
       "cancelReason": "Creator moved to standby",
-      "createdAt": "2026-12-19T20:48:44.217Z"
+      "createdAt": "2026-12-19T21:05:48.977Z"
     },
     {
-      "id": "ba4939e5-997b-4a2c-abee-a295c216b72e",
-      "offerId": "0c4098a4-901d-47cd-89a7-d4bfad1bf4b4",
+      "id": "0e578020-0192-4085-833a-a723f4f215fd",
+      "offerId": "5ddfe3c3-2ff0-4005-9969-513eebe11c7b",
+      "creatorName": "Maya",
+      "kind": "invite",
+      "body": "Hi Maya, here is offer 02: 1 Instagram Reel for $4,800. Review it here: /o/K48kSxSVjpFR46GP0czR7RUeMpsnUdT4. The manager makes the final choice. You are booked only when you get a booking message.",
+      "status": "queued",
+      "cancelReason": null,
+      "createdAt": "2026-12-19T21:05:49.066Z"
+    },
+    {
+      "id": "4cdbaef3-91b4-4b07-8b55-a4b91f4aae7b",
+      "offerId": "5ddfe3c3-2ff0-4005-9969-513eebe11c7b",
       "creatorName": "Maya",
       "kind": "reminder",
-      "body": "Hi Maya, a reminder about your offer: /o/qp0QkUpxvJlLoZXJ1qWyXbgw9HU09gmT. The manager makes the final choice. You are booked only when you get a booking message.",
+      "body": "Hi Maya, a reminder about your offer: /o/K48kSxSVjpFR46GP0czR7RUeMpsnUdT4. The manager makes the final choice. You are booked only when you get a booking message.",
       "status": "cancelled",
       "cancelReason": "Creator confirmed",
-      "createdAt": "2026-12-19T20:48:44.301Z"
+      "createdAt": "2026-12-19T21:05:49.066Z"
     },
     {
-      "id": "0e4cd53c-23aa-4daa-86d3-08018902a798",
-      "offerId": "0c4098a4-901d-47cd-89a7-d4bfad1bf4b4",
-      "creatorName": "Maya",
-      "kind": "invite",
-      "body": "Hi Maya, here is offer 02: 1 Instagram Reel for $4,800. Review it here: /o/qp0QkUpxvJlLoZXJ1qWyXbgw9HU09gmT. The manager makes the final choice. You are booked only when you get a booking message.",
-      "status": "queued",
-      "cancelReason": null,
-      "createdAt": "2026-12-19T20:48:44.301Z"
-    },
-    {
-      "id": "dea7daeb-1037-4299-ae70-af394f8da31b",
-      "offerId": "970a0ca8-ee0d-4dfa-9f19-30fdd83c306e",
-      "creatorName": "Lee",
-      "kind": "standby",
-      "body": "Hi Lee, the manager has filled this campaign for now. You're on standby and we'll contact you first if a spot opens. You are not booked.",
-      "status": "queued",
-      "cancelReason": null,
-      "createdAt": "2026-12-19T20:48:44.316Z"
-    },
-    {
-      "id": "98daaf41-65eb-4f55-abbe-b44a8928bd06",
-      "offerId": "0c4098a4-901d-47cd-89a7-d4bfad1bf4b4",
+      "id": "b293d1d4-12fb-4078-9aaf-9f3a1fe720e2",
+      "offerId": "5ddfe3c3-2ff0-4005-9969-513eebe11c7b",
       "creatorName": "Maya",
       "kind": "booking",
       "body": "Hi Maya, you're booked for 1 Instagram Reel at $4,800. Thank you!",
       "status": "queued",
       "cancelReason": null,
-      "createdAt": "2026-12-19T20:48:44.316Z"
+      "createdAt": "2026-12-19T21:05:49.082Z"
     },
     {
-      "id": "b266ede6-1aa0-4449-8f1e-d7e203e7706c",
-      "offerId": "1e8d676f-b125-4f1c-87a3-fcce7787110b",
-      "creatorName": "Ari",
-      "kind": "booking",
-      "body": "Hi Ari, you're booked for 1 Instagram Reel at $3,400. Thank you!",
-      "status": "queued",
-      "cancelReason": null,
-      "createdAt": "2026-12-19T20:48:44.316Z"
-    },
-    {
-      "id": "6cc2f0a4-abba-4e03-8ec7-8c364c71599b",
-      "offerId": "e3bcef86-8a71-4d8c-8bd7-7dd4f0a19587",
+      "id": "baf5f393-0c13-4646-96f5-8961825bfb93",
+      "offerId": "11433aec-0ab6-48cc-984f-aeb297fd3c8d",
       "creatorName": "Nia",
       "kind": "standby",
       "body": "Hi Nia, the manager has filled this campaign for now. You're on standby and we'll contact you first if a spot opens. You are not booked.",
       "status": "queued",
       "cancelReason": null,
-      "createdAt": "2026-12-19T20:48:44.316Z"
+      "createdAt": "2026-12-19T21:05:49.082Z"
     },
     {
-      "id": "c37b1182-b6fa-4e1c-a38d-e83682c59f42",
-      "offerId": "b6e1c149-652b-402e-9162-b82faf133ff6",
+      "id": "d4200040-7d70-4464-8a57-042cf2e5eea5",
+      "offerId": "3e430f84-0923-422c-acda-c23e32108fcd",
+      "creatorName": "Ari",
+      "kind": "booking",
+      "body": "Hi Ari, you're booked for 1 Instagram Reel at $3,400. Thank you!",
+      "status": "queued",
+      "cancelReason": null,
+      "createdAt": "2026-12-19T21:05:49.082Z"
+    },
+    {
+      "id": "affc69e7-4520-4ea6-a6c5-ff682da9afe4",
+      "offerId": "c9849a77-acb0-4cff-aa28-ba8c61ebe7fc",
+      "creatorName": "Lee",
+      "kind": "standby",
+      "body": "Hi Lee, the manager has filled this campaign for now. You're on standby and we'll contact you first if a spot opens. You are not booked.",
+      "status": "queued",
+      "cancelReason": null,
+      "createdAt": "2026-12-19T21:05:49.082Z"
+    },
+    {
+      "id": "fba12da1-bd0f-4783-b4a7-2ecf7c2c9b8d",
+      "offerId": "4dc8972d-eb78-43d5-97df-b7f46218e04f",
       "creatorName": "Sam",
       "kind": "booking",
       "body": "Hi Sam, you're booked for 1 TikTok video at $2,700. Thank you!",
       "status": "cancelled",
       "cancelReason": "Offer withdrawn",
-      "createdAt": "2026-12-19T20:48:44.316Z"
+      "createdAt": "2026-12-19T21:05:49.082Z"
     }
   ],
   "pinnedCreatorIds": [],

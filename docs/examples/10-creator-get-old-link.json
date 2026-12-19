@@ -1,9 +1,9 @@
 {
   "offer": {
-    "id": "6c321d23-f011-4359-901f-4c1684ee779b",
-    "campaignId": "4d07dd43-4722-488f-befa-9ea7383e43f3",
-    "slotId": "f28b44af-7a06-4e91-9963-3f6730a7e872",
-    "creatorId": "acb197e1-6a8c-4cae-aaef-fd0c3cc2387b",
+    "id": "806785e9-bc94-4575-8821-ca37e95c3156",
+    "campaignId": "5d5f01e9-2fb3-4596-b97e-8979712b2ab2",
+    "slotId": "dff669a9-550d-413d-abd1-77250c54665c",
+    "creatorId": "52cf2a80-9d4d-4375-8002-fe0cfc86431a",
     "creatorName": "Maya",
     "version": 1,
     "kind": "firm",
@@ -43,8 +43,8 @@
       "paymentTrigger": "Paid within 30 days of the approved post going live"
     },
     "missingTerms": [],
-    "expiresAt": "2026-12-22T20:48:44.167Z",
-    "sentAt": "2026-12-19T20:48:44.167Z"
+    "expiresAt": "2026-12-22T21:05:48.928Z",
+    "sentAt": "2026-12-19T21:05:48.928Z"
   },
   "brandName": "Northline",
   "matchReason": "Your trail shoe review: fit and grip fits Northline's running, footwear brief.",
@@ -54,6 +54,12 @@
   },
   "notice": "The manager makes the final choice. You are booked only when you get a booking message.",
   "canConfirm": false,
+  "changedFrom": null,
+  "managerMessage": null,
+  "lastMessage": {
+    "text": "Yes if it's $4.8k. Does that include ads?",
+    "sentAt": "2026-12-19T21:05:49.030Z"
+  },
   "stale": {
     "currentVersion": 2,
     "changes": [

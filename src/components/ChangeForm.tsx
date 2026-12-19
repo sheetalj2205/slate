@@ -33,9 +33,11 @@ type Props = {
   termsToo: boolean;
   busy: boolean;
   onSend: (text: string, channel: "text" | "voice") => void;
+  /** What went wrong, or the message while Slate reads it. Shown above the send button. */
+  alert?: React.ReactNode;
 };
 
-export function ChangeForm({ offer, termsToo, busy, onSend }: Props) {
+export function ChangeForm({ offer, termsToo, busy, onSend, alert }: Props) {
   const { terms } = offer;
   const [form, setForm] = useState<Changes>(EMPTY);
   const [spoken, setSpoken] = useState(false);
@@ -149,11 +151,11 @@ export function ChangeForm({ offer, termsToo, busy, onSend }: Props) {
       )}
 
       <div>
-        <label htmlFor="f-note">{termsToo ? "Anything else, or a question" : "Your message"}</label>
+        <label htmlFor="f-note">{termsToo ? "Message or question" : "Your message"}</label>
         <textarea {...described("note")} rows={4} value={form.note} onChange={(e) => setNote(e.target.value)} />
         {error("note")}
         {canSpeak && (
-          <button type="button" className="speak" aria-pressed={listening} disabled={busy} onClick={speak}>{listening ? "Stop listening" : "Speak instead"}</button>
+          <button type="button" className="link speak" aria-pressed={listening} disabled={busy} onClick={speak}>{listening ? "Stop listening" : "Speak instead"}</button>
         )}
         <p role="status" className="soft">{listening ? "Listening. Your words appear above. Press stop when you're done." : spoken ? "Read it through. Fix anything that came out wrong." : ""}</p>
         {micProblem && <p className="alert" role="alert">{micProblem}</p>}
@@ -176,8 +178,11 @@ export function ChangeForm({ offer, termsToo, busy, onSend }: Props) {
         </div>
       )}
 
-      <p>Sending a message never accepts the offer{termsToo ? "" : " or cancels it"}.</p>
-      <button className="go" disabled={busy || listening}>{busy ? "Sending..." : "Send message"}</button>
+      <div className="dock">
+        {alert}
+        <button className="go" disabled={busy || listening}>{busy ? "Sending..." : "Send message"}</button>
+        <p className="fine">Sending this does not accept the offer{termsToo ? "" : " or cancel it"}.</p>
+      </div>
     </form>
   );
 }
