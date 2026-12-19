@@ -14,6 +14,15 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-19: fixes for Sheetal's 7 review bugs (board #119)
+Owner: Arnab
+1. Run `npx vitest run tests/review-fixes.test.ts` -> 8 pass. Each of the 7 fails on the old code.
+2. Maya asks $4,800, then accepts $4,200 and is booked -> the board shows $4,200. If she says yes and then asks for more, the board shows the new ask.
+3. Reply on an expired link -> still a 410, and the reply shows in the review list once (retries don't repeat it).
+4. Book Lee after the brand agrees to fewer videos -> a clear 409 "spot was dropped". Replace a booked offer -> 409. Retry a save plan whose save failed -> the same offer and link, no second offer.
+5. Rules reader: "Dec 19, 2026" -> 2026; no year -> the offer's post-date year, else the next such date. A campaign edit while the brand's new cap is saving keeps the new cap.
+Result: Pass. tsc, lint, 164 tests and build all clean.
+
 ### 2026-12-19: design and motion pass from Arnab's review
 Owner: Sheetal
 

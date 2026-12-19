@@ -1,7 +1,7 @@
 import { and, eq, inArray } from "drizzle-orm";
 import { getDb } from "@/db/client";
 import { allocation, campaign, event, outbox, savePlan, slot } from "@/db/schema";
-import type { SavePlanView } from "@/contracts";
+import type { SaveOption, SavePlanView } from "@/contracts";
 import { formatCents } from "@/lib/money";
 import { conflict, invalid, notFound, stale } from "../errors";
 import { getCampaignRow, loadState, toSavePlanView } from "../state";
@@ -26,11 +26,21 @@ export async function createSavePlan(sessionId: string, campaignId: string, inpu
   const [prior] = await db.select().from(event).where(eq(event.uniqueKey, uniqueKey));
   if (prior) return prior.result as PlanResult;
 
+  // A retry after the offer went out but the plan failed to save reuses that offer
+  // and the option picked then (sending it already changed the options).
+  const [sentBefore] = await db.select().from(event).where(eq(event.uniqueKey, `offer.approve:${input.eventKey}:offer`));
+  const [picked] = sentBefore ? await db.select().from(event).where(eq(event.uniqueKey, `save.pick:${input.eventKey}`)) : [];
   const s = await loadState(db, sessionId, campaignId);
-  const { options } = await computeSaveOptions(s);
-  const opt = options.find((o) => o.id === input.option);
-  if (!opt) throw stale("The deal changed since these options were shown. Reload them.", { options });
+  let opt: SaveOption | undefined;
+  if (picked) {
+    opt = (picked.result as { option: SaveOption }).option;
+  } else {
+    const { options } = await computeSaveOptions(s);
+    opt = options.find((o) => o.id === input.option);
+    if (!opt) throw stale("The deal changed since these options were shown. Reload them.", { options });
+  }
   if (opt.kind === "change_terms") throw invalid("Changing terms is not available yet.");
+  const chosen: SaveOption = opt;
   const text = (input.message ?? opt.draftMessage ?? "").trim() || null;
   if (opt.draftMessage && !text) throw invalid("This option sends a message. Write or keep the draft.");
 
@@ -38,12 +48,17 @@ export async function createSavePlan(sessionId: string, campaignId: string, inpu
   // replaced offers can't be accepted. A lower offer also makes the old yes stop counting.
   let offerId: string | null = null;
   let link: string | null = null;
-  if (opt.creatorId && opt.needsYesFrom === "creator") {
+  if (sentBefore && picked) {
+    const r = sentBefore.result as { offer: { id: string }; link: string };
+    offerId = r.offer.id;
+    link = r.link;
+  } else if (opt.creatorId && opt.needsYesFrom === "creator") {
     const cur = s.current.find((o) => o.creatorId === opt.creatorId);
     const who = s.creators.find((c) => c.id === opt.creatorId);
     const open = s.slots.find((x) => who?.platforms.includes(x.platform) && !s.allocations.some((a) => a.slotId === x.id));
     const slotId = cur?.slotId ?? open?.id;
     if (!slotId || opt.offerFeeCents == null) throw stale("That creator's offer changed. Reload the options.");
+    await db.insert(event).values({ campaignId, uniqueKey: `save.pick:${input.eventKey}`, actor: "manager", type: "save.pick", reason: opt.summary, result: { option: opt } }).onConflictDoNothing();
     const draft = await createOffer(sessionId, {
       campaignId,
       creatorId: opt.creatorId,
@@ -59,12 +74,12 @@ export async function createSavePlan(sessionId: string, campaignId: string, inpu
 
   return db.transaction(async (tx) => {
     await tx.select().from(campaign).where(eq(campaign.id, campaignId)).for("update");
-    return once(tx, input.eventKey, { campaignId, actor: "manager", type: "save.plan", reason: opt.summary }, async () => {
+    return once(tx, input.eventKey, { campaignId, actor: "manager", type: "save.plan", reason: chosen.summary }, async () => {
       const [row] = await tx
         .insert(savePlan)
-        .values({ campaignId, kind: opt.kind, option: opt, status: opt.needsYesFrom ? "waiting" : "agreed", message: text, offerId })
+        .values({ campaignId, kind: chosen.kind, option: chosen, status: chosen.needsYesFrom ? "waiting" : "agreed", message: text, offerId })
         .returning();
-      if (opt.needsYesFrom === "brand" && text) {
+      if (chosen.needsYesFrom === "brand" && text) {
         await tx.insert(outbox).values({ campaignId, creatorId: null, kind: "brand", body: text, deliveryKey: `brand:${row.id}` });
       }
       return { plan: toSavePlanView(row), link };

@@ -132,12 +132,19 @@ export function creatorInputs(s: State): CreatorInput[] {
   }));
 }
 
-/** Latest unresolved fee counter for an offer thread, if any. */
-function counterAsk(s: State, o: OfferRow): number | null {
+/**
+ * Latest unresolved fee counter for an offer thread, if any. A booked offer
+ * costs what was booked. After a yes, only a counter sent after that yes
+ * counts: an earlier ask was dropped when the creator accepted.
+ */
+export function counterAsk(s: Pick<State, "offers" | "interps">, o: OfferRow): number | null {
+  if (o.status === "booked") return null;
+  const since = o.status === "said_yes" && o.saidYesAt ? o.saidYesAt.getTime() : null;
   const ids = new Set(s.offers.filter((x) => x.threadId === o.threadId && x.version === o.version).map((x) => x.id));
   let ask: number | null = null;
   for (const { i } of s.interps) {
     if (!ids.has(i.offerId) || i.resolved) continue;
+    if (since != null && i.createdAt.getTime() <= since) continue;
     const fee = i.data.edits.find((e) => e.field === "feeCents");
     if (fee) ask = Number(fee.value);
   }

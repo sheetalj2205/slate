@@ -42,6 +42,17 @@ const CHANGE = /\b(need|change|switch|update|adjust|move|only|instead|can'?t do 
 const DATE =
   /\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b/i;
 
+/** The same date followed by a year: "December 19, 2026". */
+const DATE_YEAR = new RegExp(`${DATE.source.slice(0, -2)},?\\s+(\\d{4})\\b`, "i");
+
+/** With no year written or known, the next time that day comes round. */
+function nextYearFor(month: number, day: number, today = new Date()): number {
+  const y = today.getFullYear();
+  const thisYear = new Date(Date.UTC(y, month - 1, day));
+  const start = new Date(Date.UTC(y, today.getMonth(), today.getDate()));
+  return thisYear < start ? y + 1 : y;
+}
+
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 
 export function readReplyByRules(
@@ -119,7 +130,8 @@ export function readReplyByRules(
   const date = text.match(DATE);
   if (date && /\b(post|posting|go live|publish|instead|move|push|shift|change|by)\b/i.test(text)) {
     const m = MONTHS.indexOf(date[1].slice(0, 3).toLowerCase()) + 1;
-    const year = opts.year ?? 2027;
+    const written = text.match(DATE_YEAR);
+    const year = written ? Number(written[3]) : (opts.year ?? nextYearFor(m, Number(date[2])));
     const iso = `${year}-${String(m).padStart(2, "0")}-${String(Number(date[2])).padStart(2, "0")}`;
     addEdit("counter", { field: "postDate", value: iso, quote: date[0] });
   }

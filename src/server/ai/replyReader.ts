@@ -238,7 +238,8 @@ export async function interpretReply(
   let source: Interpretation["source"] = "rules";
   const t = ctx.terms;
   const current = { adsAllowed: t.adsAllowed ?? undefined, exclusivity: t.exclusivity ?? undefined, revisions: t.revisions ?? undefined, reuseDays: t.reuse?.days ?? undefined, postDate: t.postDate ?? undefined };
-  const rules = () => readReplyByRules(ctx.text, { channel: ctx.channel, currentFeeCents: ctx.feeCents, current });
+  const postYear = Number(t.postDate?.slice(0, 4));
+  const rules = () => readReplyByRules(ctx.text, { channel: ctx.channel, currentFeeCents: ctx.feeCents, current, year: Number.isInteger(postYear) && postYear > 2000 ? postYear : undefined });
   const chain: ModelReader[] = !opts.reader || opts.reader === "auto" ? modelChain() : opts.reader === "rules" ? [] : [opts.reader];
   let reading: RawReading | null = null;
   const failures: string[] = [];

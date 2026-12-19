@@ -69,49 +69,53 @@ export async function patchCampaign(
   },
 ) {
   const db = getDb();
-  const camp = await getCampaignRow(db, sessionId, campaignId);
-  const brief = structuredClone(camp.brief);
-  const baseTerms = structuredClone(camp.baseTerms);
-  const f = patch.briefFields;
-  if (f) {
-    const filled: string[] = [];
-    if (f.deadline) {
-      brief.deadline = { value: f.deadline, source: "Entered by the manager" };
-      baseTerms.postDate = f.deadline;
-      filled.push("deadline");
+  await getCampaignRow(db, sessionId, campaignId);
+  // Lock and reread the row, so an edit can't undo a cap the brand just raised.
+  await db.transaction(async (tx) => {
+    const [camp] = await tx.select().from(campaign).where(eq(campaign.id, campaignId)).for("update");
+    const brief = structuredClone(camp.brief);
+    const baseTerms = structuredClone(camp.baseTerms);
+    const f = patch.briefFields;
+    if (f) {
+      const filled: string[] = [];
+      if (f.deadline) {
+        brief.deadline = { value: f.deadline, source: "Entered by the manager" };
+        baseTerms.postDate = f.deadline;
+        filled.push("deadline");
+      }
+      if (f.reuse !== undefined) {
+        if (f.reuse && f.reuse.channels.length && (f.reuse.days == null || !f.reuse.territory)) throw invalid("Reuse needs a channel, a number of days and a territory.");
+        brief.reuse = { value: f.reuse, source: "Entered by the manager" };
+        baseTerms.reuse = f.reuse;
+        filled.push("reuse", "reuse details (channel, term and territory)");
+      }
+      if (f.adsAllowed !== undefined) {
+        brief.adsAllowed = { value: f.adsAllowed, source: "Entered by the manager" };
+        baseTerms.adsAllowed = f.adsAllowed;
+        filled.push("paid ads");
+      }
+      if (f.exclusivity !== undefined) {
+        brief.exclusivity = { value: f.exclusivity, source: "Entered by the manager" };
+        baseTerms.exclusivity = f.exclusivity;
+        filled.push("exclusivity");
+      }
+      brief.missing = brief.missing.filter((m) => !filled.includes(m));
     }
-    if (f.reuse !== undefined) {
-      if (f.reuse && f.reuse.channels.length && (f.reuse.days == null || !f.reuse.territory)) throw invalid("Reuse needs a channel, a number of days and a territory.");
-      brief.reuse = { value: f.reuse, source: "Entered by the manager" };
-      baseTerms.reuse = f.reuse;
-      filled.push("reuse", "reuse details (channel, term and territory)");
-    }
-    if (f.adsAllowed !== undefined) {
-      brief.adsAllowed = { value: f.adsAllowed, source: "Entered by the manager" };
-      baseTerms.adsAllowed = f.adsAllowed;
-      filled.push("paid ads");
-    }
-    if (f.exclusivity !== undefined) {
-      brief.exclusivity = { value: f.exclusivity, source: "Entered by the manager" };
-      baseTerms.exclusivity = f.exclusivity;
-      filled.push("exclusivity");
-    }
-    brief.missing = brief.missing.filter((m) => !filled.includes(m));
-  }
-  if (patch.capCents !== undefined) brief.capCents = { value: patch.capCents, source: brief.capCents.source ?? "Entered by the manager" };
-  await db
-    .update(campaign)
-    .set({
-      brief,
-      baseTerms,
-      capCents: patch.capCents ?? camp.capCents,
-      capConfirmed: patch.capConfirmed ?? camp.capConfirmed,
-      fixedCostsCents: patch.fixedCostsCents ?? camp.fixedCostsCents,
-      pinnedCreatorIds: patch.pinCreatorIds ?? camp.pinnedCreatorIds,
-      excludedCreatorIds: patch.excludeCreatorIds ?? camp.excludedCreatorIds,
-    })
-    .where(eq(campaign.id, campaignId));
-  await markExportsStale(db, campaignId);
+    if (patch.capCents !== undefined) brief.capCents = { value: patch.capCents, source: brief.capCents.source ?? "Entered by the manager" };
+    await tx
+      .update(campaign)
+      .set({
+        brief,
+        baseTerms,
+        capCents: patch.capCents ?? camp.capCents,
+        capConfirmed: patch.capConfirmed ?? camp.capConfirmed,
+        fixedCostsCents: patch.fixedCostsCents ?? camp.fixedCostsCents,
+        pinnedCreatorIds: patch.pinCreatorIds ?? camp.pinnedCreatorIds,
+        excludedCreatorIds: patch.excludeCreatorIds ?? camp.excludedCreatorIds,
+      })
+      .where(eq(campaign.id, campaignId));
+    await markExportsStale(tx, campaignId);
+  });
   return campaignView(await loadState(db, sessionId, campaignId));
 }
 

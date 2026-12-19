@@ -93,6 +93,8 @@ export async function createOffer(
     if (input.previousOfferId) {
       const [prev] = await db.select().from(offer).where(and(eq(offer.id, input.previousOfferId), eq(offer.campaignId, camp.id)));
       if (!prev) throw notFound("Previous offer");
+      const thread = await db.select().from(offer).where(eq(offer.threadId, prev.threadId));
+      if (thread.some((v) => v.status === "booked")) throw conflict("conflict", `${cr.name} is already booked. A booked offer can't be replaced.`);
       threadId = prev.threadId;
       const [{ max }] = await db.select({ max: sql<number>`max(${offer.version})` }).from(offer).where(eq(offer.threadId, prev.threadId));
       version = Number(max) + 1;
@@ -149,6 +151,7 @@ export async function approveOffer(sessionId: string, offerId: string, input: { 
       const latest = Math.max(...versions.map((v) => v.version));
       if (o.version !== input.expectedVersion || o.version !== latest) throw stale(`Offer is at version ${latest}. Reload and review it.`, { latestVersion: latest });
       if (o.status !== "draft") throw conflict("conflict", `Offer is already ${o.status}.`);
+      if (versions.some((v) => v.id !== o.id && v.status === "booked")) throw conflict("conflict", "This creator is already booked. A booked offer can't be replaced.");
       const missing = missingTerms(o.terms);
       if (o.kind === "firm" && missing.length) throw invalid(`Fill in these terms before sending: ${missing.join(", ")}.`);
       const [cr] = await tx.select().from(creator).where(eq(creator.id, o.creatorId));
@@ -281,8 +284,8 @@ export async function processReply(sessionId: string, input: { campaignId: strin
 async function replyToOffer(o: OfferRow, input: { text: string; channel: string; eventKey: string }) {
   const db = getDb();
   if (o.expiresAt && o.expiresAt < new Date() && !["said_yes", "booked", "standby"].includes(o.status)) {
-    // Keep the reply recoverable for the manager, but refuse the action.
-    await db.insert(message).values({ offerId: o.id, offerVersion: o.version, text: input.text, channel: input.channel, uniqueKey: `reply:${input.eventKey}` }).onConflictDoNothing();
+    // Keep the reply for the manager to review, but refuse the action.
+    await keepExpiredReply(o, input);
     throw new ApiFailure(410, "expired_link", "This offer link has expired. Your message was saved for the manager.");
   }
 
@@ -339,6 +342,32 @@ async function replyToOffer(o: OfferRow, input: { text: string; channel: string;
   // 4. After the commit, tell the manager on Slack without holding up the reply.
   alertReplyAfterCommit({ offerId: o.id, interpretationId: result.interpretationId, reading: result.interpretation, text: input.text });
   return result;
+}
+
+/** Saves a reply that came in on an expired link, with a reading that asks the manager to look. Never changes the offer's terms or status. */
+async function keepExpiredReply(o: OfferRow, input: { text: string; channel: string; eventKey: string }) {
+  await getDb().transaction(async (tx) => {
+    await lockCampaign(tx, o.campaignId);
+    const uniqueKey = `reply:${input.eventKey}`;
+    let [msg] = await tx.insert(message).values({ offerId: o.id, offerVersion: o.version, text: input.text, channel: input.channel, uniqueKey }).onConflictDoNothing().returning();
+    if (!msg) [msg] = await tx.select().from(message).where(eq(message.uniqueKey, uniqueKey));
+    const [prior] = await tx.select().from(interpretation).where(eq(interpretation.messageId, msg.id));
+    if (prior) return;
+    const reading: Interpretation = {
+      messageId: msg.id,
+      offerId: o.id,
+      offerVersion: o.version,
+      intents: [],
+      edits: [],
+      questions: [],
+      suggestedNotes: [],
+      reviewReasons: ["This reply came after the offer link expired. Read it, then send a new offer if you still want this creator."],
+      source: "rules",
+    };
+    await tx.insert(interpretation).values({ messageId: msg.id, offerId: o.id, data: reading });
+    await tx.update(offer).set({ needsReview: true }).where(eq(offer.id, o.id));
+    await markExportsStale(tx, o.campaignId);
+  });
 }
 
 export async function creatorConfirm(token: string, input: { offerVersion: number; eventKey: string }) {

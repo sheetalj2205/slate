@@ -41,7 +41,16 @@ export async function bookCreators(sessionId: string, campaignId: string, input:
         const taken = new Set(active.map((a) => a.slotId));
         const assignment = new Map<string, string>();
         for (const o of offers) {
-          const own = slots.find((s) => s.id === o.slotId)!;
+          const own = slots.find((s) => s.id === o.slotId);
+          if (!own) {
+            // The brand agreed to fewer videos and this creator's spot was dropped.
+            const [dropped] = await tx.select().from(slot).where(eq(slot.id, o.slotId));
+            const other = slots.find((s) => s.platform === dropped?.platform && !taken.has(s.id));
+            if (!other) throw conflict("slot_taken", `${names.get(o.creatorId)}'s spot was dropped when the brand agreed to fewer videos, and no other ${dropped?.platform ?? "matching"} spot is free. Reload.`);
+            taken.add(other.id);
+            assignment.set(o.id, other.id);
+            continue;
+          }
           const choice = !taken.has(own.id) ? own : slots.find((s) => s.platform === own.platform && !taken.has(s.id));
           if (!choice) throw conflict("slot_taken", `No ${own.platform} slot is free for ${names.get(o.creatorId)}. Someone else booked it. Reload.`);
           taken.add(choice.id);
