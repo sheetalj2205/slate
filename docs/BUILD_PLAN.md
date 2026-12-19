@@ -215,9 +215,9 @@ A panel that sits inside another CRM is a next step. We mention it and don't bui
 ## Together, Fri 7 PM to 8:30 PM
 - [ ] Find out the Arena input and the answers.json format. We have no starter kit README, so ask the organizer. This is worth up to 10 points.
 - [ ] Both use Node 22.12 or newer. Sheetal's Mac has Node 22, but it must come first in PATH.
-- [ ] Sheetal creates the Next.js app in the slate repo. Check that .gitignore covers .env*.local before the first push.
+- [ ] Arnab creates the Next.js app on branch arnab/foundation. Check that .gitignore covers .env*.local before the first push. Sheetal reviews the pull request and builds screens on top of it. Nobody creates a second app.
 - [ ] Arnab creates the hosted database and Vercel project. Keys go in .env.local and Vercel only, never in git.
-- [ ] Write src/contracts.ts and one Northline example response for every route, so Sheetal can build screens before the API is ready
+- [ ] Arnab writes src/contracts.ts and one Northline example response for every route, so Sheetal can build screens before the API is ready. Sheetal checks them against the prototype.
 Done when: both can run the app, and an empty page is live at a public link.
 
 ## ARNAB: AI and backend
@@ -229,8 +229,8 @@ Done when: reset gives the same clean demo every time.
 
 A2. Claude baseline and Arena (Fri 10 PM to midnight)
 - [ ] First version of the reply reader
-- [ ] "npm run arena" writes arena/answers.json using the same functions as the app. If the format isn't known yet, build the reader and finish this as soon as it is.
-Done when: a correctly formatted answers.json exists.
+- [ ] "npm run arena" writes arena/answers.json using the same functions as the app. If the format isn't known yet, use a temporary format behind one small adapter and swap it when the real one is known.
+Done when: answers.json is made by our code. If the real format is still unknown, mark it as temporary.
 
 A3. Reply reader and checks (Sat morning)
 - [ ] Validate output with Zod. Quotes must appear word for word in the message.

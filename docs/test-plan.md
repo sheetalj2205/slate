@@ -14,6 +14,12 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-18: Arnab creates the app (build plan)
+Owner: Sheetal
+1. Read the setup steps in BUILD_PLAN.md -> Arnab creates the app and the shared contract, Sheetal reviews
+2. Read A2 in BUILD_PLAN.md -> the Arena format is temporary until the real one is known
+Result: Pass
+
 ### 2026-12-18: empty Next.js app
 Owner: Sheetal
 1. Run `npm run lint` -> no errors
