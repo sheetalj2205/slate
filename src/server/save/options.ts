@@ -104,6 +104,33 @@ export async function computeSaveOptions(s: State): Promise<SaveOptionsResponse>
     gapCents = lineup.gap.overCapCents ?? 0;
   }
 
+  // No full set can fill every open spot, but someone who already said yes can still fill one of them.
+  if (!lineup.best) {
+    const allocated = new Set(s.allocations.map((a) => a.offerId));
+    let room = left;
+    const taken = new Set<string>();
+    for (const o of s.current) {
+      if (allocated.has(o.id) || !saidYesAt(o, o.feeCents)) continue;
+      const platform = s.slots.find((x) => x.id === o.slotId)?.platform;
+      const spot = openSlots.find((x) => !taken.has(x.id) && (x.id === o.slotId || x.platform === platform));
+      if (!spot || (room != null && o.feeCents > room)) continue;
+      taken.add(spot.id);
+      if (room != null) room -= o.feeCents;
+      add({
+        kind: "use_backup",
+        summary: `Book ${name(o.creatorId)}, who already said yes`,
+        creatorId: o.creatorId,
+        creatorName: name(o.creatorId),
+        gapCents: 0,
+        newTotalCents: used + o.feeCents,
+        newCapCents: cap,
+        offerFeeCents: o.feeCents,
+        needsYesFrom: null,
+        draftMessage: null,
+      });
+    }
+  }
+
   // Going ahead with fewer videos needs at least one booked video.
   if (s.allocations.length > 0 && openSlots.length < total) {
     const keep = total - openSlots.length;
@@ -121,7 +148,10 @@ export async function computeSaveOptions(s: State): Promise<SaveOptionsResponse>
     });
   }
 
-  const gapText = lineup.gap?.explanation ? ` ${lineup.gap.explanation}.` : "";
+  const PLATFORM_NAME: Record<string, string> = { tiktok: "TikTok", instagram: "Instagram", youtube: "YouTube" };
+  const gapText = lineup.gap?.explanation
+    ? ` ${lineup.gap.explanation.replace(/\.$/, "").replace(/\b(tiktok|instagram|youtube)\b/g, (m) => PLATFORM_NAME[m])}.`
+    : "";
   const situation = `${who} ${fmt(used)} is used${left == null ? "" : ` and ${fmt(left)} is left`}.${gapText}`;
   return { situation, usedCents: used, leftCents: left, options };
 }

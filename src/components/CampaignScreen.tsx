@@ -280,7 +280,9 @@ export function CampaignScreen({ id }: { id: string }) {
       return `${listNames(people.map((p) => p.card.name))} ${people.length === 1 ? "is" : "are"} booked.`;
     });
   // Slate's own picks for the open spots, all of whom already said yes.
-  const bookFromWay = () => book(openPicks.filter((p) => p.offer));
+  // A way that names one creator who said yes books that creator, even when no full set fills every spot.
+  const bookFromWay = () =>
+    book(way?.creatorId && way.needsYesFrom === null ? asked.filter((p) => p.id === way.creatorId && p.offer?.status === "said_yes") : openPicks.filter((p) => p.offer));
 
   /** Adds or removes someone from the booking. Someone added takes the place of the lowest fit on a full platform. */
   const toggle = (p: Person) => {

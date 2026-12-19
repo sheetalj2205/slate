@@ -14,6 +14,14 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-19: Save the deal can book one creator who said yes
+Owner: Arnab
+1. Run `npx vitest run tests/save-partial.test.ts` -> pass.
+2. Osterlane: book Nova, have Iris say no, then have Dez (TikTok) and Theo (Instagram) say yes. Save the deal shows "Book Dez, who already said yes" and a Book Dez button. Theo has no option because the only Instagram spot is Nova's.
+3. Click Book Dez -> "Dez is booked." and 2 of 3 spots are filled. "Go ahead with 2 videos" stays as the next option.
+4. The sentence ends "Not enough eligible creators for TikTok." with one full stop.
+Result: Pass in the browser.
+
 ### 2026-12-19: Interested creators: clearer headline and "Write to" in Messages
 Owner: Arnab
 1. Run `npx vitest run tests/next-step.test.ts` -> pass. With Nova interested and Iris and Dez silent, the headline reads "Nova is interested but hasn't said yes yet. Waiting for Iris and Dez to reply."
