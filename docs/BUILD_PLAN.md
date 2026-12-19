@@ -293,10 +293,10 @@ S3. Creator phone screen (Sat morning)
 Done when: the full flow works on a real phone.
 
 S4. Replies, booking and Save the deal (Sat 10 AM to 4 PM)
-- [ ] Creator's words beside sent and draft terms, with an editable reply and approve button
-- [ ] "Needs review" list with correction note
-- [ ] Compare everyone who was invited, then a "Book these three" button
-- [ ] Save the deal: what's used, what's left, the gap, the options with new totals and who must say yes
+- [x] Creator's words beside sent and draft terms, with an editable reply and approve button
+- [x] "Needs review" list with correction note
+- [x] Compare everyone who was invited, then a "Book these three" button
+- [x] Save the deal: what's used, what's left, the gap, the options with new totals and who must say yes
 Done when: the story goes from Maya's counter to a saved deal on screen.
 
 S5. Brand team view, What if? and notes (Sat 4 PM to 7 PM)

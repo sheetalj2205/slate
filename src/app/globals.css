@@ -109,10 +109,12 @@ button:disabled { opacity: 0.55; cursor: default; }
 .filled, .costs, .left { flex-basis: 0; }
 
 .under { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px; margin-top: 14px; }
+.under p { display: flex; flex-wrap: wrap; }
 .under span { white-space: nowrap; margin-right: 18px; }
 .key { display: inline-block; width: 12px; height: 12px; background: #6e6a62; margin-right: 7px; }
 .key.creators { background: var(--bone); }
 .slate .alert { margin-top: 14px; max-width: 70ch; }
+.slate .facts .alert { margin-top: 0; }
 
 /* Below the slate */
 .below { padding-top: 52px; padding-bottom: 80px; }
@@ -156,6 +158,53 @@ details p { max-width: 70ch; }
 .why dt { font-weight: 600; }
 .why dd { margin: 0; }
 
+/* Replies: the creator's words on the left, the manager's answer on the right. */
+.review { margin-bottom: 64px; }
+.review ul { list-style: none; margin: 0; padding: 0; }
+.reply { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 24px 56px; padding: 26px 0 36px; border-bottom: 1px solid var(--line); }
+.said > * + * { margin-top: 12px; }
+.said h3 + .label { margin-top: 0; }
+.said .quote { margin: 12px 0 0; font-size: 20px; line-height: 1.4; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.answer, .fix { display: grid; gap: 18px; justify-items: stretch; }
+.ask.answer > * + *, .ask.fix > * + *, .next.ask > * + * { margin-top: 0; }
+.choices legend { margin-bottom: 8px; }
+.ask fieldset.choices { gap: 0; }
+.ask .choice { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 0; border-bottom: 1px solid var(--line); font-weight: 400; cursor: pointer; }
+.choice input, .way input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--red); }
+.choice .tag { vertical-align: 1px; }
+.choice > :last-child:not(:nth-child(2)) { margin-left: auto; text-align: right; }
+.ask .choice .alert { margin-top: 0; }
+.versions { table-layout: fixed; }
+.versions thead td { width: 22%; }
+.versions th, .versions td { padding: 9px 12px 9px 0; vertical-align: top; text-align: left; }
+.versions tbody th { font: inherit; letter-spacing: 0; color: var(--soft); }
+.versions .changed td:last-child { font-weight: 700; }
+.versions .changed td:nth-child(2) { color: var(--soft); text-decoration: line-through; }
+.answer .go + .soft { margin-top: 10px; }
+.answer textarea + .soft { margin-top: 6px; }
+.gone h3, .gone .fee { color: var(--soft); }
+.spots .filled .label { display: block; color: inherit; }
+.send section + section { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 28px; }
+
+/* Save the deal sits on the board, right under the gap it closes. */
+.save { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 32px; display: grid; gap: 22px; }
+.slate .save .lead { margin-top: -10px; }
+.waiting { border: 1px dashed #8d887f; padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+.ways { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 4px; }
+.ways legend { padding: 0; margin-bottom: 10px; }
+.way { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 4px 14px; align-content: start; padding: 18px 20px 20px; border: 1px solid var(--line); cursor: pointer; transition: background-color 150ms, color 150ms; }
+.way > :not(input) { grid-column: 2; }
+.way input { grid-row: 1; margin-top: 4px; }
+.way b { font-size: 20px; line-height: 1.3; }
+.way:hover { border-color: var(--ink); }
+.way:has(:checked) { background: var(--bone); color: #141210; border-color: var(--bone); color-scheme: light; }
+.way:has(:focus-visible) { outline: 3px solid var(--red); outline-offset: 3px; }
+.next.ask { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px 40px; align-items: end; }
+.next.ask textarea { color: #141210; border-color: var(--bone); }
+.next .go { width: 100%; max-width: 300px; }
+.next .soft { margin-top: 10px; }
+
 /* The creator's phone. One column at every width. */
 .creator .wrap { max-width: 520px; padding-left: 20px; padding-right: 20px; }
 .creator .slate { background: var(--black); }
@@ -197,7 +246,7 @@ details p { max-width: 70ch; }
 .ask fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 22px; }
 .ask legend { padding: 0; margin-bottom: 18px; }
 .ask label { font-weight: 600; }
-.ask input:not([type="checkbox"]), .ask textarea {
+.ask input:not([type="checkbox"]):not([type="radio"]), .ask textarea {
   display: block;
   width: 100%;
   min-height: 52px;
@@ -229,7 +278,7 @@ details p { max-width: 70ch; }
 @media (max-width: 1040px) {
   .desk { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
   .send { grid-column: 1; grid-row: auto; position: static; }
-  .file { grid-template-columns: minmax(0, 1fr); }
+  .file, .reply, .next.ask { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
   .wrap { padding: 0 16px; }

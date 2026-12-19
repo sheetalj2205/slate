@@ -2,23 +2,29 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { CampaignView, LineupResponse, OfferView } from "@/contracts";
+import type { CampaignView, LineupResponse, OfferView, SaveOptionsResponse } from "@/contracts";
 import { formatCents } from "@/lib/money";
 import { api, messageOf } from "./api";
 import { planCampaign, type Person } from "./campaignPlan";
 import { PLATFORM, shortDate } from "./format";
+import { bookingCheck, listNames, numberWord, previewOption, reviewGroups, type Board } from "./replyPlan";
+import { ReviewCard } from "./ReviewCard";
+import { openOptions, SaveDeal } from "./SaveDeal";
 
-type Data = { campaign: CampaignView; lineup: LineupResponse };
+type Data = { campaign: CampaignView; lineup: LineupResponse; save: SaveOptionsResponse };
+
+const REFRESH_MS = 8000;
 
 const FACTOR = { audience: "Audience", relevant_work: "Past work", format: "Video style", preferences: "What they like" };
 const count = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 async function fetchData(id: string): Promise<Data> {
-  const [campaign, lineup] = await Promise.all([
+  const [campaign, lineup, save] = await Promise.all([
     api<CampaignView>(`/api/campaigns/${id}`),
     api<LineupResponse>(`/api/campaigns/${id}/lineup`, "POST"),
+    api<SaveOptionsResponse>(`/api/campaigns/${id}/save-options`),
   ]);
-  return { campaign, lineup };
+  return { campaign, lineup, save };
 }
 
 export function CampaignScreen({ id }: { id: string }) {
@@ -26,7 +32,11 @@ export function CampaignScreen({ id }: { id: string }) {
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [done, setDone] = useState("");
+  /** Who the manager wants to book. Null follows Slate's picks. */
+  const [chosenIds, setChosenIds] = useState<string[] | null>(null);
+  const [wayId, setWayId] = useState<string | null>(null);
   const working = useRef(false);
+  const changes = useRef(0);
 
   const reload = useCallback(async () => setData(await fetchData(id)), [id]);
 
@@ -34,11 +44,29 @@ export function CampaignScreen({ id }: { id: string }) {
     fetchData(id).then(setData, (e) => setProblem(messageOf(e)));
   }, [id]);
 
+  // Replies arrive while the manager is looking. A refresh that started before a change is thrown away.
+  useEffect(() => {
+    const timer = setInterval(() => {
+      if (working.current || document.hidden) return;
+      const before = changes.current;
+      fetchData(id).then((d) => { if (changes.current === before) setData(d); }, () => {});
+    }, REFRESH_MS);
+    return () => clearInterval(timer);
+  }, [id]);
+
+  // Long enough to read, then out of the way. Problems stay until the next try.
+  useEffect(() => {
+    if (!done) return;
+    const timer = setTimeout(() => setDone(""), 8000);
+    return () => clearTimeout(timer);
+  }, [done]);
+
   /** Runs one change at a time, then always shows the server's latest state. */
   async function change(work: () => Promise<string>) {
     // A ref, because a fast double-click lands before the buttons are drawn as disabled.
     if (working.current) return;
     working.current = true;
+    changes.current++;
     setBusy(true);
     setProblem(null);
     setDone("");
@@ -75,14 +103,38 @@ export function CampaignScreen({ id }: { id: string }) {
     );
   }
 
-  const { campaign, lineup } = data;
-  const { picks, backups, others, toInvite } = planCampaign(campaign, lineup);
+  const { campaign, lineup, save } = data;
+  const { picks, backups, others, asked, toInvite } = planCampaign(campaign, lineup);
   const { capCents, capConfirmed, fixedCostsCents } = campaign.money;
   const shown = lineup.best ?? lineup.gap?.lineup ?? null;
-  const total = shown?.totalCents ?? null;
-  const over = total !== null && capCents !== null && total > capCents;
+  const booked = asked.filter((p) => p.offer!.status === "booked");
+  const openSpots = campaign.slots.filter((s) => !s.bookedOfferId).length;
+  const allBooked = campaign.slots.length > 0 && openSpots === 0;
+  const groups = reviewGroups(campaign);
+
+  // Save the deal opens when a booked deal has a gap, or when nobody fits any more.
+  const saving = !!save.situation && (booked.length > 0 || !lineup.best);
+  const ways = saving ? openOptions(campaign, save) : [];
+  const bookWay = ways.find((o) => o.needsYesFrom === null) ?? null;
+  const way = ways.find((o) => o.id === wayId) ?? bookWay;
+
+  const plan: Board | null = shown && {
+    picks: shown.picks.map((p) => ({ key: p.slotId, name: p.creatorName, feeCents: p.feeCents, booked: p.locked })),
+    totalCents: shown.totalCents,
+    capCents,
+  };
+  const board = plan && previewOption(plan, way);
+  const total = board?.totalCents ?? null;
+  const budget = board?.capCents ?? capCents;
+  const over = total !== null && budget !== null && total > budget;
+
+  // Only a yes to the current offer can be booked.
+  const ready = asked.filter((p) => p.offer!.status === "said_yes");
+  const chosen = ready.filter((p) => (chosenIds ? chosenIds.includes(p.offer!.id) : picks.some((x) => x.id === p.id)));
+  const check = bookingCheck(campaign, chosen.map((p) => p.offer!));
+  const rest = others.filter((p) => !asked.includes(p));
   const missing = campaign.brief.missing;
-  const invited = campaign.offers.some((o) => o.status !== "draft");
+  const invited = asked.length > 0;
   const canSend = !!lineup.best && missing.length === 0 && capConfirmed;
 
   const setPinned = (p: Person, pinned: boolean) =>
@@ -118,25 +170,52 @@ export function CampaignScreen({ id }: { id: string }) {
       return `${count(sent, "invite")} sent.`;
     });
 
+  const book = (people: Person[]) =>
+    change(async () => {
+      const ids = people.map((p) => p.offer!.id).sort();
+      await api(`/api/campaigns/${id}/book`, "POST", { offerIds: ids, eventKey: `book-${ids.join("-")}` });
+      setChosenIds(null);
+      setWayId(null);
+      return `${listNames(people.map((p) => p.card.name))} ${people.length === 1 ? "is" : "are"} booked.`;
+    });
+  // Slate's own picks for the open spots, all of whom already said yes.
+  const bookFromWay = () => book(picks.filter((p) => p.offer && p.offer.status !== "booked"));
+
+  const toggle = (p: Person) => {
+    const now = chosen.map((x) => x.offer!.id);
+    setChosenIds(now.includes(p.offer!.id) ? now.filter((x) => x !== p.offer!.id) : [...now, p.offer!.id]);
+  };
+
+  const phoneLink = (p: Person) =>
+    campaign.outbox.filter((m) => m.kind === "invite" && m.offerId === p.offer?.id).at(-1)?.body.match(/\/o\/[\w-]+/)?.[0];
+
   const row = (p: Person) => {
+    const sent = p.offer && p.offer.status !== "draft" ? p.offer : null;
+    const isChosen = chosen.includes(p);
+    const gone = sent && ["declined", "withdrawn", "expired"].includes(sent.status);
     const fit = Math.round(p.score.fit * 100);
     return (
-      <li key={p.id}>
+      <li key={p.id} className={gone ? "gone" : undefined}>
         <div className="person">
           <div>
             <h3>
               {p.card.name}
               {p.offer && <span className="tag label">{p.offer.statusLabel}</span>}
             </h3>
-            <p className="label">{p.platform ? PLATFORM[p.platform] : "Other platform"}</p>
+            <p className="label">{p.platform ? PLATFORM[p.platform] : "Other platform"}{sent && `, ${shortDate(sent.terms.postDate)}`}</p>
           </div>
           <div className="fit label">
             Fit {fit} of 100
             <span className="meter" aria-hidden="true"><i style={{ width: `${fit}%` }} /></span>
           </div>
-          <p className="fee num">{p.feeCents == null ? "No rate" : formatCents(p.feeCents)}</p>
+          <p className="fee num">{sent ? formatCents(sent.feeCents) : p.feeCents == null ? "No rate" : formatCents(p.feeCents)}</p>
           <div className="acts">
-            {((p.score.eligibility.status !== "blocked" && p.feeCents !== null) || p.pinned) && (
+            {sent?.status === "said_yes" && (
+              <button className="small" aria-pressed={isChosen} aria-label={`Choose ${p.card.name}`} disabled={busy} onClick={() => toggle(p)}>
+                {isChosen ? "Chosen" : "Choose"}
+              </button>
+            )}
+            {(p.pinned || (!sent && p.score.eligibility.status !== "blocked" && p.feeCents !== null)) && (
               <button className="small" aria-pressed={p.pinned} aria-label={`Pin ${p.card.name}`} disabled={busy} onClick={() => setPinned(p, !p.pinned)}>
                 {p.pinned ? "Pinned" : "Pin"}
               </button>
@@ -150,11 +229,15 @@ export function CampaignScreen({ id }: { id: string }) {
             )}
           </div>
         </div>
-        {p.score.eligibility.reasons.map((r) => <p className="alert note" key={r}>{r}</p>)}
+        {sent && !gone && sent.status !== "booked" && p.feeCents !== null && p.feeCents !== sent.feeCents && (
+          <p className="note num">{p.card.name} asked for {formatCents(p.feeCents)}. The offer still says {formatCents(sent.feeCents)}.</p>
+        )}
+        {!gone && p.score.eligibility.reasons.map((r) => <p className="alert note" key={r}>{r}</p>)}
         {p.score.warnings.map((w) => <p className="note" key={w}><b>Check:</b> {w}</p>)}
         <details>
           <summary>Why this score for {p.card.name}?</summary>
           <p>{p.card.bio}</p>
+          {phoneLink(p) && <p><a href={phoneLink(p)} target="_blank" rel="noreferrer">Demo: open {p.card.name}&rsquo;s phone in a new tab</a></p>}
           <dl className="why">
             {p.score.reasons.map((r) => (
               <div key={r.factor}>
@@ -189,11 +272,11 @@ export function CampaignScreen({ id }: { id: string }) {
               <p className="label">{campaign.brief.brand.value}, due {shortDate(campaign.brief.deadline.value)}</p>
               <h1 className="title">{campaign.name}</h1>
             </div>
-            {capCents !== null && (
+            {budget !== null && (
               <dl className="facts num">
-                <div><dt className="label">{total === null ? "Budget" : "This lineup"}</dt><dd>{formatCents(total ?? capCents)}</dd></div>
+                <div><dt className="label">{total === null ? "Budget" : allBooked ? "Booked" : way ? "New total" : "This lineup"}</dt><dd>{formatCents(total ?? budget)}</dd></div>
                 {total !== null && (
-                  <div><dt className="label">{over ? "Over budget" : "Left"}</dt><dd className={over ? "alert" : undefined}>{formatCents(Math.abs(capCents - total))}</dd></div>
+                  <div><dt className="label">{over ? "Over budget" : "Left"}</dt><dd className={over ? "alert" : undefined}>{formatCents(Math.abs(budget - total))}</dd></div>
                 )}
               </dl>
             )}
@@ -201,64 +284,125 @@ export function CampaignScreen({ id }: { id: string }) {
 
           {/* One picture of the lineup and the budget: each creator is as wide as their fee. The text around it says the same. */}
           <ul className="spots" aria-hidden="true">
-            {shown
-              ? shown.picks.map((p) => (
-                  <li className={`filled${over ? " over" : ""}`} key={p.slotId} style={{ flexGrow: p.feeCents }}>
-                    <b>{p.creatorName}</b> {formatCents(p.feeCents)}
+            {board
+              ? board.picks.map((p) => (
+                  <li className={`filled${over && !p.booked ? " over" : ""}`} key={p.key} style={{ flexGrow: p.feeCents }}>
+                    <b>{p.name}</b> {formatCents(p.feeCents)}
+                    {p.booked && <span className="label">Booked</span>}
                   </li>
                 ))
               : campaign.slots.map((s) => <li className="open" key={s.id}><b>{PLATFORM[s.platform]}</b> <span className="label">Open spot</span></li>)}
-            {shown && fixedCostsCents > 0 && <li className="costs" style={{ flexGrow: fixedCostsCents }} />}
-            {total !== null && capCents !== null && total < capCents && <li className="left" style={{ flexGrow: capCents - total }} />}
+            {board && fixedCostsCents > 0 && <li className="costs" style={{ flexGrow: fixedCostsCents }} />}
+            {total !== null && budget !== null && total < budget && <li className="left" style={{ flexGrow: budget - total }} />}
           </ul>
           <div className="under soft num">
             {total !== null && (
               <p>
                 <span><i className="key creators" aria-hidden="true" />Creators {formatCents(total - fixedCostsCents)}</span>
                 <span><i className="key" aria-hidden="true" />Other costs {formatCents(fixedCostsCents)}</span>
-                {capCents !== null && <span>Budget {formatCents(capCents)}</span>}
+                {budget !== null && <span>Budget {formatCents(budget)}</span>}
               </p>
             )}
-            {campaign.money.setAsideCents === 0 && <p>This is a plan. No money is set aside until you book.</p>}
+            <p>
+              {campaign.money.setAsideCents === 0
+                ? "This is a plan. No money is set aside until you book."
+                : `${formatCents(campaign.money.setAsideCents)} is set aside for ${listNames(booked.map((p) => p.card.name))}.`}
+            </p>
           </div>
           {!capConfirmed && <p className="alert">The budget is not confirmed yet.</p>}
-          {lineup.gap && <p className="alert">{lineup.gap.explanation}</p>}
+          {lineup.gap && !saving && <p className="alert">{lineup.gap.explanation}</p>}
           {lineup.solverStatus === "no_result" && <p className="alert">No result found in time. Reload to try again.</p>}
           {missing.length > 0 && <p className="alert">Still missing from the deal: {missing.join(", ")}.</p>}
+          {saving && <SaveDeal campaign={campaign} save={save} chosen={way} onChoose={setWayId} onBook={bookFromWay} busy={busy} change={change} />}
         </div>
       </div>
 
       <div className="wrap below">
+        {groups.length > 0 && (
+          <section className="review" aria-labelledby="review">
+            <div className="heading">
+              <h2 id="review">Needs review</h2>
+              <p className="soft">{count(groups.length, "creator")} waiting for you</p>
+            </div>
+            <ul>{groups.map((g) => <ReviewCard key={g.offer.creatorId} campaign={campaign} group={g} busy={busy} change={change} />)}</ul>
+          </section>
+        )}
         <div className="desk">
-          {picks.length + backups.length > 0 && (
+          {invited ? (
+            <div className="lists">
+              {group("asked", "Everyone you invited", asked, allBooked ? undefined : "Only someone who said yes can be booked.")}
+              {group("toinvite", "Not invited yet", toInvite)}
+            </div>
+          ) : picks.length + backups.length > 0 && (
             <div className="lists">
               {group("picks", `Best ${picks.length}`, picks)}
               {group("backups", "Backups", backups, "Invited too, in case someone says no.")}
             </div>
           )}
 
-          <section className="send" aria-labelledby="send">
-            <h2 id="send">{toInvite.length ? "Ready to invite?" : "Invites"}</h2>
-            {toInvite.length > 0 ? (
-              <>
-                <p className="label">{count(toInvite.length, "creator")} for {count(campaign.slots.length, "spot")}</p>
-                <ul>
-                  {toInvite.map((p) => (
-                    <li key={p.id}><span>{p.card.name}</span> <span className="num">{p.feeCents == null ? "No rate" : formatCents(p.feeCents)}</span></li>
-                  ))}
-                </ul>
-                <p className="say">Every invite says: &ldquo;The manager makes the final choice. You are booked only when you get a booking message.&rdquo;</p>
-                <button className="go" disabled={busy || !canSend} onClick={sendInvites}>
-                  {busy ? "Working..." : `Send ${count(toInvite.length, "invite")}`}
-                </button>
-                <p className="soft">Nothing goes out until you press send. In this demo, messages stay inside Slate.</p>
-              </>
-            ) : (
-              <p>{invited ? "Everyone on this list has an offer. Waiting for replies." : "There is nobody to invite."}</p>
+          <aside className="send">
+            {invited && (
+              <section aria-labelledby="book">
+                <h2 id="book">{allBooked ? "All booked" : ready.length && !bookWay ? "Ready to book?" : "Booking"}</h2>
+                <p className="label">{campaign.slots.length - openSpots} of {count(campaign.slots.length, "spot")} booked</p>
+                {booked.length + chosen.length > 0 && (
+                  <ul>
+                    {[...booked, ...(bookWay ? [] : chosen)].map((p) => (
+                      <li key={p.id}><span>{p.card.name}</span> <span className="num">{p.offer!.status === "booked" ? "Booked " : ""}{formatCents(p.offer!.feeCents)}</span></li>
+                    ))}
+                  </ul>
+                )}
+                {!bookWay && chosen.length > 0 && (
+                  <>
+                    <p className={`say num${check.ok ? "" : " alert"}`} role="status">
+                      {check.crowded
+                        ? `You chose more people than there are open ${PLATFORM[check.crowded]} spots.`
+                        : check.leftCents === null
+                          ? `${formatCents(check.totalCents)} with other costs.`
+                          : `${formatCents(check.totalCents)} with other costs, ${formatCents(Math.abs(check.leftCents))} ${check.leftCents < 0 ? "over budget" : "left"}.`}
+                    </p>
+                    <button className="go" disabled={busy || !check.ok} onClick={() => book(chosen)}>
+                      {busy ? "Working..." : chosen.length === 1 ? `Book ${chosen[0].card.name}` : `Book these ${numberWord(chosen.length)}`}
+                    </button>
+                    <p className="soft">
+                      {check.openAfter > 0
+                        ? `${count(check.openAfter, "spot")} will still be open.`
+                        : "Money is set aside now, and everyone else is told they're on standby."}
+                    </p>
+                  </>
+                )}
+                {!allBooked && !bookWay && chosen.length === 0 && (
+                  <p className="say">{ready.length ? "Choose who to book from the list." : saving ? "Save the deal first. Booking comes after that." : "Nobody can be booked yet. Waiting for a yes."}</p>
+                )}
+                {bookWay && <p className="say">{bookWay.summary}. The button is under Save the deal.</p>}
+                {allBooked && <p className="say">Every spot is filled.</p>}
+              </section>
             )}
-          </section>
+            {(!invited || (toInvite.length > 0 && !allBooked)) && (
+              <section aria-labelledby="send">
+                <h2 id="send">{toInvite.length ? (invited ? "More to invite" : "Ready to invite?") : "Invites"}</h2>
+                {toInvite.length > 0 ? (
+                  <>
+                    <p className="label">{count(toInvite.length, "creator")} for {count(campaign.slots.length, "spot")}</p>
+                    <ul>
+                      {toInvite.map((p) => (
+                        <li key={p.id}><span>{p.card.name}</span> <span className="num">{p.feeCents == null ? "No rate" : formatCents(p.feeCents)}</span></li>
+                      ))}
+                    </ul>
+                    <p className="say">Every invite says: &ldquo;The manager makes the final choice. You are booked only when you get a booking message.&rdquo;</p>
+                    <button className="go" disabled={busy || !canSend} onClick={sendInvites}>
+                      {busy ? "Working..." : `Send ${count(toInvite.length, "invite")}`}
+                    </button>
+                    <p className="soft">Nothing goes out until you press send. In this demo, messages stay inside Slate.</p>
+                  </>
+                ) : (
+                  <p>There is nobody to invite.</p>
+                )}
+              </section>
+            )}
+          </aside>
 
-          {others.length > 0 && <div className="lists">{group("others", "Not in this lineup", others)}</div>}
+          {rest.length > 0 && <div className="lists">{group("others", "Not in this lineup", rest)}</div>}
         </div>
 
         <div className="notice">
