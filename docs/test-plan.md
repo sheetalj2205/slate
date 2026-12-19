@@ -20,6 +20,41 @@ Owner: Sheetal
 2. Read A2 in BUILD_PLAN.md -> the Arena format is temporary until the real one is known
 Result: Pass
 
+### 2026-12-18: TypeScript SDK and API keys
+Owner: Arnab
+1. Start the app, then run `npm run sdk:example` -> best three for $11,900, "What if Maya asks $5,000?" gives $11,600, and Maya's emailed reply reads as counter + question
+2. Call any route with `Authorization: Bearer slk_nope` -> 401 "This API key is not valid."
+3. Call `POST /api/keys` with only a key, no cookie -> refused. A key cannot make more keys
+4. Send "Yes, I confirm. Book me!" through `processReply` -> the offer is not marked as said yes, and nobody is booked
+Result: Pass (`npm test`: 50 tests; example run against `next start`)
+
+### 2026-12-18: brand team view and creator notes
+Owner: Arnab
+1. Creator replies "I never do paid ads, by the way." -> one suggested note, no status change, nothing saved
+2. Manager saves it -> it shows on Maya's card. A dismissed note is never saved, and another session cannot decide it
+3. After Sam leaves and the manager asks the brand for $400 more -> brand team view says "Waiting on the brand", 2 of 3 booked, $9,200, and "Agree to $12,400, $400 more, to keep all 3 videos."
+4. Search the brand team view and the brand export for creator fees, messages, notes, fixed costs or reserves -> none found (test 12)
+Result: Pass (`npm test`: 45 tests, including tests 12 and 14)
+
+### 2026-12-18: pretend CRM import and Save the deal
+Owner: Arnab
+1. Reset the demo, then `GET /api/crm` -> the Northline deal, marked pretend, with nothing imported
+2. Import it twice -> the same campaign both times, nothing missing, best three cost $11,900
+3. Book Ari, Maya ($4,800) and Sam, then Sam leaves -> "$9,200 is used and $2,800 is left. $400 over with Lee." and three options: $12,400 (brand), $12,000 (Lee), $9,200 (brand)
+4. Try to book Lee before the brand says yes -> refused, over the cap. After the brand's yes -> booked at $12,400
+5. Offer Lee $2,800 -> his $3,200 yes no longer counts. He must confirm the new offer, then booking costs $12,000
+6. Two videos -> the brand's yes drops the open spot, and the total is $9,200
+Result: Pass (`npm test`: 41 tests, including test 11)
+
+### 2026-12-18: backend first cut (database, solver, readers, offers, booking, API, Arena)
+Owner: Arnab
+1. Run `npm test` -> 33 tests pass, covering tests 01 to 10 and 13
+2. Northline after Maya's counter and Jo's decline -> Ari, Maya and Sam, $11,900
+3. What if Maya asks $4,900 -> she stays at $12,000. At $5,000 -> Ari, Nia and Sam, $11,000
+4. Sam leaves after booking -> $9,200 used, $2,800 left, "$400 over with Lee", Lee stays on standby, brand view stale
+5. Run `npm run lint`, `npm run build` and `npm run arena` -> no errors, `arena/answers.json` written
+Result: Pass. Not built yet: CRM import, save-the-deal options, brand team view, notes, SDK (test 11, 12 brand-team part, 14).
+
 ### 2026-12-18: empty Next.js app
 Owner: Sheetal
 1. Run `npm run lint` -> no errors

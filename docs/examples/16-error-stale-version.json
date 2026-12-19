@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "stale_version",
+    "message": "This offer has been updated. Review the new version before confirming."
+  }
+}

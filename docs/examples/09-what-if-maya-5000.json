@@ -1,0 +1,40 @@
+{
+  "best": {
+    "picks": [
+      {
+        "slotId": "927ec776-4c57-457f-901d-0f294c5cf0e1",
+        "platform": "instagram",
+        "creatorId": "5bee7940-4c86-493d-87d2-11bb558f11ab",
+        "creatorName": "Ari",
+        "feeCents": 340000,
+        "fit": 0.923,
+        "locked": false,
+        "changeReason": null
+      },
+      {
+        "slotId": "f8f06dd2-6ebb-445b-b62f-0c4dde468616",
+        "platform": "instagram",
+        "creatorId": "55b92169-6167-45ae-aa89-cfc1d785bbcf",
+        "creatorName": "Nia",
+        "feeCents": 390000,
+        "fit": 0.574,
+        "locked": false,
+        "changeReason": null
+      },
+      {
+        "slotId": "12aa02d8-11de-4ac2-b6e5-faf878752226",
+        "platform": "tiktok",
+        "creatorId": "29179f74-be1f-4d7d-9d14-865ac7db0167",
+        "creatorName": "Sam",
+        "feeCents": 270000,
+        "fit": 0.724,
+        "locked": false,
+        "changeReason": null
+      }
+    ],
+    "feesCents": 1000000,
+    "totalCents": 1100000
+  },
+  "totalCents": 1100000,
+  "gap": null
+}

@@ -1,0 +1,258 @@
+{
+  "id": "d21a71b3-ae18-415d-aef5-fa4da174b292",
+  "name": "Northline Ridge launch",
+  "briefText": "Northline is launching the Ridge trail running shoe in the US.\nWe need two Instagram Reels and one TikTok, posted by February 15, 2027.\nApproved all-in budget: $12,000.\nCreators may allow 30 days of US organic reuse. Paid ads and exclusivity are not included.\nShow the lacing system on a short run. Northline's brand team approves the content.",
+  "brief": {
+    "brand": {
+      "value": "Northline",
+      "source": "CRM deal NL-2027-014: brand"
+    },
+    "reuse": {
+      "value": {
+        "days": 30,
+        "channels": [
+          "organic social"
+        ],
+        "startDate": "2027-02-12",
+        "territory": "US"
+      },
+      "source": "CRM deal NL-2027-014: usage rights"
+    },
+    "slots": {
+      "value": [
+        {
+          "count": 2,
+          "platform": "instagram",
+          "deliverable": "1 Instagram Reel"
+        },
+        {
+          "count": 1,
+          "platform": "tiktok",
+          "deliverable": "1 TikTok video"
+        }
+      ],
+      "source": "CRM deal NL-2027-014: deliverables"
+    },
+    "missing": [],
+    "capCents": {
+      "value": 1200000,
+      "source": "CRM deal NL-2027-014: agreed budget $12,000"
+    },
+    "category": {
+      "value": "running, footwear",
+      "source": "CRM deal NL-2027-014: category"
+    },
+    "deadline": {
+      "value": "2027-02-15",
+      "source": "CRM deal NL-2027-014: deadline"
+    },
+    "adsAllowed": {
+      "value": false,
+      "source": "CRM deal NL-2027-014: paid ads"
+    },
+    "capIsRange": false,
+    "exclusivity": {
+      "value": "None",
+      "source": "CRM deal NL-2027-014: exclusivity"
+    },
+    "audienceMarket": {
+      "value": "US",
+      "source": "CRM deal NL-2027-014: audience market"
+    }
+  },
+  "currency": "USD",
+  "slots": [
+    {
+      "id": "927ec776-4c57-457f-901d-0f294c5cf0e1",
+      "platform": "instagram",
+      "deliverable": "1 Instagram Reel",
+      "postDate": "2027-02-12",
+      "bookedOfferId": null
+    },
+    {
+      "id": "f8f06dd2-6ebb-445b-b62f-0c4dde468616",
+      "platform": "instagram",
+      "deliverable": "1 Instagram Reel",
+      "postDate": "2027-02-12",
+      "bookedOfferId": null
+    },
+    {
+      "id": "12aa02d8-11de-4ac2-b6e5-faf878752226",
+      "platform": "tiktok",
+      "deliverable": "1 TikTok video",
+      "postDate": "2027-02-12",
+      "bookedOfferId": null
+    }
+  ],
+  "creators": [
+    {
+      "id": "5bee7940-4c86-493d-87d2-11bb558f11ab",
+      "name": "Ari",
+      "handle": "@ari.runs",
+      "bio": "Trail runner in Colorado. Shoe reviews and race-day vlogs.",
+      "platforms": [
+        "instagram"
+      ],
+      "niches": [
+        "running",
+        "outdoors"
+      ],
+      "audienceMarket": "US",
+      "minFeeCents": 300000,
+      "quoteCents": 340000,
+      "workSample": {
+        "title": "Trail shoe test on a wet descent",
+        "url": "https://example.com/ari/trail-shoe-test",
+        "format": "reel"
+      },
+      "savedNotes": []
+    },
+    {
+      "id": "9042d40b-8867-4a32-b39b-de9a58d58379",
+      "name": "Maya",
+      "handle": "@maya.miles",
+      "bio": "Marathoner and coach. Honest gear reviews.",
+      "platforms": [
+        "instagram"
+      ],
+      "niches": [
+        "running"
+      ],
+      "audienceMarket": "US",
+      "minFeeCents": 400000,
+      "quoteCents": 420000,
+      "workSample": {
+        "title": "Trail shoe review: fit and grip",
+        "url": "https://example.com/maya/trail-shoe-review",
+        "format": "reel"
+      },
+      "savedNotes": []
+    },
+    {
+      "id": "c5c4ace3-bb64-49ec-95fe-746836996afa",
+      "name": "Jo",
+      "handle": "@jo.trails",
+      "bio": "Ultra runner. Long days in the mountains.",
+      "platforms": [
+        "tiktok"
+      ],
+      "niches": [
+        "running",
+        "hiking"
+      ],
+      "audienceMarket": "US",
+      "minFeeCents": 300000,
+      "quoteCents": 330000,
+      "workSample": {
+        "title": "50k race morning routine",
+        "url": "https://example.com/jo/50k-morning",
+        "format": "tiktok_video"
+      },
+      "savedNotes": []
+    },
+    {
+      "id": "a0d3bd51-7134-43f2-aa82-059533139cdd",
+      "name": "Lee",
+      "handle": "@lee.strides",
+      "bio": "Weekend runner. Easy-pace vlogs and city routes.",
+      "platforms": [
+        "tiktok"
+      ],
+      "niches": [
+        "running"
+      ],
+      "audienceMarket": "US",
+      "minFeeCents": 280000,
+      "quoteCents": 320000,
+      "workSample": {
+        "title": "Sunday long run vlog",
+        "url": "https://example.com/lee/long-run-vlog",
+        "format": "tiktok_video"
+      },
+      "savedNotes": []
+    },
+    {
+      "id": "29179f74-be1f-4d7d-9d14-865ac7db0167",
+      "name": "Sam",
+      "handle": "@sam.sprints",
+      "bio": "Track and road runner. Short, punchy running tutorials.",
+      "platforms": [
+        "tiktok"
+      ],
+      "niches": [
+        "running",
+        "fitness"
+      ],
+      "audienceMarket": "US",
+      "minFeeCents": 250000,
+      "quoteCents": 270000,
+      "workSample": {
+        "title": "10-minute running warm-up",
+        "url": "https://example.com/sam/running-warmup",
+        "format": "tiktok_video"
+      },
+      "savedNotes": []
+    },
+    {
+      "id": "55b92169-6167-45ae-aa89-cfc1d785bbcf",
+      "name": "Nia",
+      "handle": "@nia.outdoors",
+      "bio": "Hiker and camper. Boots, packs and trail food.",
+      "platforms": [
+        "instagram"
+      ],
+      "niches": [
+        "hiking",
+        "outdoors"
+      ],
+      "audienceMarket": "US",
+      "minFeeCents": 350000,
+      "quoteCents": 390000,
+      "workSample": {
+        "title": "Breaking in hiking boots",
+        "url": "https://example.com/nia/hiking-boots",
+        "format": "reel"
+      },
+      "savedNotes": []
+    },
+    {
+      "id": "57ac281a-71bf-45e8-9259-c3c1a0e1907f",
+      "name": "Rex",
+      "handle": "@rex.lifts",
+      "bio": "Strength coach who runs on weekends.",
+      "platforms": [
+        "instagram"
+      ],
+      "niches": [
+        "fitness",
+        "running"
+      ],
+      "audienceMarket": "US",
+      "minFeeCents": 250000,
+      "quoteCents": 300000,
+      "workSample": {
+        "title": "Leg day to long run",
+        "url": "https://example.com/rex/leg-day",
+        "format": "reel"
+      },
+      "savedNotes": []
+    }
+  ],
+  "offers": [],
+  "money": {
+    "capCents": 1200000,
+    "capConfirmed": true,
+    "fixedCostsCents": 100000,
+    "projectedCents": 1090000,
+    "setAsideCents": 0,
+    "remainingCents": 10000
+  },
+  "reviewItems": [],
+  "outbox": [],
+  "pinnedCreatorIds": [],
+  "excludedCreatorIds": [],
+  "exportStale": false,
+  "crmDealId": "NL-2027-014",
+  "savePlans": [],
+  "suggestedNotes": []
+}

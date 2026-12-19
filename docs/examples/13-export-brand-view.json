@@ -1,0 +1,45 @@
+{
+  "campaignName": "Northline Ridge launch",
+  "generatedAt": "2026-12-19T00:53:10.795Z",
+  "approvedBy": "Talent manager",
+  "stale": false,
+  "totalPrice": {
+    "amountCents": 1190000,
+    "currency": "USD"
+  },
+  "creators": [
+    {
+      "name": "Ari",
+      "handle": "@ari.runs",
+      "bio": "Trail runner in Colorado. Shoe reviews and race-day vlogs.",
+      "platform": "instagram",
+      "deliverable": "1 Instagram Reel",
+      "workSampleUrl": "https://example.com/ari/trail-shoe-test",
+      "postDate": "2027-02-12",
+      "rights": "30 days US organic social, no paid ads",
+      "status": "Booked"
+    },
+    {
+      "name": "Maya",
+      "handle": "@maya.miles",
+      "bio": "Marathoner and coach. Honest gear reviews.",
+      "platform": "instagram",
+      "deliverable": "1 Instagram Reel",
+      "workSampleUrl": "https://example.com/maya/trail-shoe-review",
+      "postDate": "2027-02-12",
+      "rights": "30 days US organic social, no paid ads",
+      "status": "Booked"
+    },
+    {
+      "name": "Sam",
+      "handle": "@sam.sprints",
+      "bio": "Track and road runner. Short, punchy running tutorials.",
+      "platform": "tiktok",
+      "deliverable": "1 TikTok video",
+      "workSampleUrl": "https://example.com/sam/running-warmup",
+      "postDate": "2027-02-12",
+      "rights": "30 days US organic social, no paid ads",
+      "status": "Booked"
+    }
+  ]
+}

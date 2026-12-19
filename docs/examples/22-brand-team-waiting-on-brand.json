@@ -1,0 +1,36 @@
+{
+  "campaign": "Northline Ridge launch",
+  "brand": "Northline",
+  "status": "Waiting on the brand",
+  "booked": [
+    {
+      "name": "Ari",
+      "deliverable": "1 Instagram Reel",
+      "postDate": "2027-02-12"
+    },
+    {
+      "name": "Maya",
+      "deliverable": "1 Instagram Reel",
+      "postDate": "2027-02-12"
+    }
+  ],
+  "slotsFilled": 2,
+  "slotsTotal": 3,
+  "totalCents": 920000,
+  "capCents": 1200000,
+  "changes": [
+    "Ari is booked.",
+    "Jo said no.",
+    "Sam can no longer post.",
+    "Maya is booked."
+  ],
+  "risks": [
+    "1 of 3 spots still open.",
+    "Filling every spot is $400 over the budget.",
+    "1 creator reply needs the manager's review."
+  ],
+  "waitingOnBrand": [
+    "Agree to $12,400, $400 more, to keep all 3 videos."
+  ],
+  "generatedAt": "2026-12-19T00:53:10.841Z"
+}

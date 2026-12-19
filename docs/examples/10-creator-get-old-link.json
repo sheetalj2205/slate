@@ -1,0 +1,67 @@
+{
+  "offer": {
+    "id": "519414d0-f47c-452c-b1d4-6a74b6190472",
+    "campaignId": "d21a71b3-ae18-415d-aef5-fa4da174b292",
+    "slotId": "f8f06dd2-6ebb-445b-b62f-0c4dde468616",
+    "creatorId": "9042d40b-8867-4a32-b39b-de9a58d58379",
+    "creatorName": "Maya",
+    "version": 1,
+    "kind": "firm",
+    "status": "superseded",
+    "statusLabel": "Superseded",
+    "needsReview": true,
+    "feeCents": 420000,
+    "terms": {
+      "reuse": {
+        "days": 30,
+        "channels": [
+          "organic social"
+        ],
+        "startDate": "2027-02-12",
+        "territory": "US"
+      },
+      "approver": "Northline brand team",
+      "currency": "USD",
+      "postDate": "2027-02-12",
+      "lineItems": [
+        {
+          "label": "Post",
+          "amountCents": 340000
+        },
+        {
+          "label": "Reuse",
+          "amountCents": 80000
+        }
+      ],
+      "revisions": 1,
+      "adsAllowed": false,
+      "disclosure": "#ad in the caption and the platform's paid-partnership label",
+      "deliverable": "1 Instagram Reel",
+      "exclusivity": "None",
+      "cancellation": "50% fee if Northline cancels after the content is approved",
+      "editsAllowed": "Northline may request one round of edits. The creator keeps the final cut.",
+      "paymentTrigger": "Paid within 30 days of the approved post going live"
+    },
+    "missingTerms": [],
+    "expiresAt": "2026-12-22T00:53:10.631Z",
+    "sentAt": "2026-12-19T00:53:10.631Z"
+  },
+  "brandName": "Northline",
+  "matchReason": "Your trail shoe review: fit and grip fits Northline's running, footwear brief.",
+  "workSample": {
+    "title": "Trail shoe review: fit and grip",
+    "url": "https://example.com/maya/trail-shoe-review"
+  },
+  "notice": "The manager makes the final choice. You are booked only when you get a booking message.",
+  "canConfirm": false,
+  "stale": {
+    "currentVersion": 2,
+    "changes": [
+      {
+        "field": "Creator fee",
+        "from": "$4,200",
+        "to": "$4,800"
+      }
+    ]
+  }
+}

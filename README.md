@@ -7,7 +7,39 @@
 3. Start: `npm run dev`
 4. Open http://localhost:3000
 
-**Check your work before you push:** `npm run lint` and `npm run build`
+**Run the backend too (about 5 minutes, first time only):**
+
+1. Start the database: `docker run -d --name slate-db -e POSTGRES_USER=slate -e POSTGRES_PASSWORD=slate -e POSTGRES_DB=slate -p 5433:5432 postgres:16-alpine`
+2. Make a test database: `docker exec slate-db psql -U slate -c "CREATE DATABASE slate_test;"`
+3. Copy settings: `cp .env.example .env.local`
+4. Create the tables: `npm run db:migrate` and `npm run db:test:migrate`
+5. Optional: add `ANTHROPIC_API_KEY` to `.env.local`. Without it, Slate uses its rules reader.
+
+**Other commands**
+
+1. `npm test`: all tests, including the full Northline story on a real database
+2. `npm run arena`: writes `arena/answers.json` (provisional format until the organizer shares theirs)
+3. `npm run examples`: writes one Northline response per route to [docs/examples](docs/examples)
+
+**Use the SDK (about 2 minutes)**
+
+1. Start the app: `npm run dev`
+2. In a second terminal, run the example: `npm run sdk:example`
+3. It makes a demo API key for you. To use your own, set `SLATE_API_KEY` (from `POST /api/keys`).
+
+```ts
+import { Slate } from "./sdk/slate";
+
+const slate = new Slate({ apiKey: process.env.SLATE_API_KEY!, baseUrl: "http://localhost:3000" });
+const campaign = await slate.importCampaign({ crmDealId: "NL-2027-014" });
+const { best } = await slate.optimize(campaign.id);
+const reply = await slate.processReply({ campaignId: campaign.id, creatorId: best!.picks[1].creatorId, text: "Yes if it's $4.8k. Does that include ads?" });
+// reply.interpretation.intents -> ["counter", "question"]. A reply never counts as a yes.
+```
+
+Methods: `importCampaign`, `optimize`, `processReply`, `whatIf`, `saveOptions`, `status`, `brandTeam`, `createOffer` and `approveOffer`. Each one calls one API route. None of them can confirm or book.
+
+**Check your work before you push:** `npm run lint`, `npm run build` and `npm test`
 
 **Where things are**
 

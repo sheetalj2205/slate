@@ -1,0 +1,46 @@
+{
+  "situation": "Sam can no longer post. $9,200 is used and $2,800 is left. $400 over with Lee.",
+  "usedCents": 920000,
+  "leftCents": 280000,
+  "options": [
+    {
+      "kind": "raise_budget",
+      "summary": "Ask the brand for $400 more",
+      "creatorId": "a0d3bd51-7134-43f2-aa82-059533139cdd",
+      "creatorName": "Lee",
+      "gapCents": 40000,
+      "newTotalCents": 1240000,
+      "newCapCents": 1240000,
+      "offerFeeCents": 320000,
+      "needsYesFrom": "brand",
+      "draftMessage": "Sam can no longer post. To keep all 3 videos, Lee can post for $400 more than the agreed budget. The new total would be $12,400. Do you agree?",
+      "id": "raise_budget:a0d3bd51-7134-43f2-aa82-059533139cdd:1240000:320000:1240000"
+    },
+    {
+      "kind": "lower_offer",
+      "summary": "Offer Lee $2,800",
+      "creatorId": "a0d3bd51-7134-43f2-aa82-059533139cdd",
+      "creatorName": "Lee",
+      "gapCents": 40000,
+      "newTotalCents": 1200000,
+      "newCapCents": 1200000,
+      "offerFeeCents": 280000,
+      "needsYesFrom": "creator",
+      "draftMessage": "Hi Lee, a 1 TikTok video spot is open on the Northline campaign. We can offer $2,800. This new offer replaces your earlier one.",
+      "id": "lower_offer:a0d3bd51-7134-43f2-aa82-059533139cdd:1200000:280000:1200000"
+    },
+    {
+      "kind": "fewer_videos",
+      "summary": "Go ahead with 2 videos",
+      "creatorId": null,
+      "creatorName": null,
+      "gapCents": 40000,
+      "newTotalCents": 920000,
+      "newCapCents": 1200000,
+      "offerFeeCents": null,
+      "needsYesFrom": "brand",
+      "draftMessage": "Sam can no longer post. We can go ahead with 2 videos instead of 3, for $9,200 in total. Do you agree?",
+      "id": "fewer_videos:none:920000:0:1200000"
+    }
+  ]
+}
