@@ -2,7 +2,7 @@ import { and, eq, inArray } from "drizzle-orm";
 import type { DbOrTx } from "@/db/client";
 import { getDb } from "@/db/client";
 import { campaign, creator, evidence, slot } from "@/db/schema";
-import { CRM_CREATORS, CRM_DEALS, CRM_NOTICE } from "@/db/crm";
+import { CRM_CREATORS, CRM_DEALS } from "@/db/crm";
 import type { CrmCreator, CrmDeal, CrmResponse, ExtractedBrief, ImportRequest, Terms } from "@/contracts";
 import { formatCents } from "@/lib/money";
 import { invalid, notFound } from "./errors";
@@ -14,7 +14,6 @@ export async function crmView(sessionId: string | null): Promise<CrmResponse> {
     ? await getDb().select({ id: campaign.id, crmDealId: campaign.crmDealId }).from(campaign).where(eq(campaign.sessionId, sessionId))
     : [];
   return {
-    notice: CRM_NOTICE,
     deals: CRM_DEALS.map((d) => ({ ...d, importedCampaignId: imported.find((c) => c.crmDealId === d.id)?.id ?? null })),
     creators: CRM_CREATORS,
   };

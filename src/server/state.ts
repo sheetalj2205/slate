@@ -72,6 +72,15 @@ export async function loadState(db: DbOrTx, sessionId: string, campaignId: strin
         .where(inArray(interpretation.offerId, offers.map((o) => o.id)))
         .orderBy(asc(interpretation.createdAt))
     : [];
+  // Every creator message, read or not (a message saved before its reading has no interpretation yet).
+  const msgs = offers.length
+    ? await db
+        .select({ m: message, i: interpretation })
+        .from(message)
+        .leftJoin(interpretation, eq(interpretation.messageId, message.id))
+        .where(inArray(message.offerId, offers.map((o) => o.id)))
+        .orderBy(asc(message.createdAt))
+    : [];
   const out = await db.select().from(outbox).where(eq(outbox.campaignId, campaignId)).orderBy(asc(outbox.createdAt));
   const plans = await db.select().from(savePlan).where(eq(savePlan.campaignId, campaignId)).orderBy(asc(savePlan.createdAt));
   const [lastExport] = await db.select().from(brandExport).where(eq(brandExport.campaignId, campaignId)).orderBy(desc(brandExport.createdAt)).limit(1);
@@ -83,7 +92,7 @@ export async function loadState(db: DbOrTx, sessionId: string, campaignId: strin
     if (!prev || o.version > prev.version) latestByThread.set(o.threadId, o);
   }
   const current = [...latestByThread.values()];
-  return { camp, slots, creators, evidence: ev, suppression: supp, offers, current, allocations: allocs, interps, outbox: out, lastExport, plans, notes };
+  return { camp, slots, creators, evidence: ev, suppression: supp, offers, current, allocations: allocs, interps, msgs, outbox: out, lastExport, plans, notes };
 }
 export type State = Awaited<ReturnType<typeof loadState>>;
 
@@ -252,6 +261,26 @@ export async function campaignView(s: State): Promise<CampaignView> {
       remainingCents: s.camp.capCents == null ? null : s.camp.capCents - s.camp.fixedCostsCents - Math.max(projected, setAside),
     },
     reviewItems,
+    messages: s.msgs.flatMap(({ m, i }) => {
+      const o = s.offers.find((x) => x.id === m.offerId);
+      if (!o) return [];
+      return [
+        {
+          id: m.id,
+          offerId: m.offerId,
+          offerVersion: m.offerVersion,
+          creatorId: o.creatorId,
+          creatorName: name(o.creatorId),
+          text: m.text,
+          channel: m.channel,
+          receivedAt: m.createdAt.toISOString(),
+          interpretationId: i?.id ?? null,
+          intents: i?.data.intents ?? [],
+          reviewReasons: i?.data.reviewReasons ?? [],
+          resolved: i?.resolved ?? false,
+        },
+      ];
+    }),
     outbox: s.outbox.map((x) => ({
       id: x.id,
       offerId: x.offerId,

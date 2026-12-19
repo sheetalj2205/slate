@@ -14,6 +14,14 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-19: A1, message history and no CRM notice
+Owner: Arnab
+1. Run `npx vitest run tests/messages.test.ts` -> 2 pass.
+2. Maya asks for $4,800, then the manager sends version 2 -> the review list is empty, but `messages` still has her words, marked resolved.
+3. Open `docs/examples/08-campaign-after-replies.json` -> `messages` lists each creator message with intents and review reasons.
+4. Open `docs/examples/00-crm-get.json` -> no `notice`. Brand views (13, 22, 23) -> no messages.
+Result: Pass.
+
 ### 2026-12-19: scores on the 78 held-out replies
 Owner: Arnab
 1. Readers frozen at 703281d before the replies were seen. Replies and labels stay in `data/private/exam/` (git ignores it).

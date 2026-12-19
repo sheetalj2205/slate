@@ -6,7 +6,7 @@
     {
       "kind": "raise_budget",
       "summary": "Ask the brand for $400 more",
-      "creatorId": "a0d3bd51-7134-43f2-aa82-059533139cdd",
+      "creatorId": "030661c6-db6e-4169-ba73-3927332c79ac",
       "creatorName": "Lee",
       "gapCents": 40000,
       "newTotalCents": 1240000,
@@ -14,12 +14,12 @@
       "offerFeeCents": 320000,
       "needsYesFrom": "brand",
       "draftMessage": "Sam can no longer post. To keep all 3 videos, Lee can post for $400 more than the agreed budget. The new total would be $12,400. Do you agree?",
-      "id": "raise_budget:a0d3bd51-7134-43f2-aa82-059533139cdd:1240000:320000:1240000"
+      "id": "raise_budget:030661c6-db6e-4169-ba73-3927332c79ac:1240000:320000:1240000"
     },
     {
       "kind": "lower_offer",
       "summary": "Offer Lee $2,800",
-      "creatorId": "a0d3bd51-7134-43f2-aa82-059533139cdd",
+      "creatorId": "030661c6-db6e-4169-ba73-3927332c79ac",
       "creatorName": "Lee",
       "gapCents": 40000,
       "newTotalCents": 1200000,
@@ -27,7 +27,7 @@
       "offerFeeCents": 280000,
       "needsYesFrom": "creator",
       "draftMessage": "Hi Lee, a 1 TikTok video spot is open on the Northline campaign. We can offer $2,800. This new offer replaces your earlier one.",
-      "id": "lower_offer:a0d3bd51-7134-43f2-aa82-059533139cdd:1200000:280000:1200000"
+      "id": "lower_offer:030661c6-db6e-4169-ba73-3927332c79ac:1200000:280000:1200000"
     },
     {
       "kind": "fewer_videos",

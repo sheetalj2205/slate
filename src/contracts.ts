@@ -273,6 +273,28 @@ export const ReviewItem = z.object({
 });
 export type ReviewItem = z.infer<typeof ReviewItem>;
 
+/**
+ * One message a creator sent, kept after the manager answers it. Newest last.
+ * What the agency sent them is in `outbox`.
+ */
+export const CreatorMessage = z.object({
+  id: z.string(),
+  offerId: z.string(),
+  offerVersion: z.number().int(),
+  creatorId: z.string(),
+  creatorName: z.string(),
+  text: z.string(),
+  channel: z.string(),
+  receivedAt: z.string(),
+  /** The reading, if the message was read. Empty when it was not read yet. */
+  interpretationId: z.string().nullable(),
+  intents: z.array(Intent),
+  reviewReasons: z.array(z.string()),
+  /** True once a later offer version answered it. */
+  resolved: z.boolean(),
+});
+export type CreatorMessage = z.infer<typeof CreatorMessage>;
+
 export const OutboxItem = z.object({
   id: z.string(),
   offerId: z.string().nullable(),
@@ -296,6 +318,8 @@ export const CampaignView = z.object({
   offers: z.array(OfferView),
   money: MoneySummary,
   reviewItems: z.array(ReviewItem),
+  /** Every creator message on this campaign, answered or not, oldest first. */
+  messages: z.array(CreatorMessage),
   outbox: z.array(OutboxItem),
   pinnedCreatorIds: z.array(z.string()),
   excludedCreatorIds: z.array(z.string()),
@@ -549,7 +573,8 @@ export type CrmDeal = z.infer<typeof CrmDeal>;
 
 /** GET /api/crm */
 export const CrmResponse = z.object({
-  notice: z.string(),
+  /** No longer sent. Kept optional so older readers don't break. */
+  notice: z.string().optional(),
   deals: z.array(CrmDeal.extend({ importedCampaignId: z.string().nullable() })),
   creators: z.array(CrmCreator),
 });

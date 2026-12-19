@@ -1,9 +1,9 @@
 {
   "offer": {
-    "id": "519414d0-f47c-452c-b1d4-6a74b6190472",
-    "campaignId": "d21a71b3-ae18-415d-aef5-fa4da174b292",
-    "slotId": "f8f06dd2-6ebb-445b-b62f-0c4dde468616",
-    "creatorId": "9042d40b-8867-4a32-b39b-de9a58d58379",
+    "id": "54062e3e-e9f4-4932-b598-ad19580d1c6e",
+    "campaignId": "cc801309-7d0a-4ea7-8eed-4cc28f166acf",
+    "slotId": "7be6a86f-f929-4080-a9bb-3c3141733781",
+    "creatorId": "0c6fdba4-3ad6-487e-bbde-1636ce85d727",
     "creatorName": "Maya",
     "version": 1,
     "kind": "firm",
@@ -43,8 +43,8 @@
       "paymentTrigger": "Paid within 30 days of the approved post going live"
     },
     "missingTerms": [],
-    "expiresAt": "2026-12-22T00:53:10.631Z",
-    "sentAt": "2026-12-19T00:53:10.631Z"
+    "expiresAt": "2026-12-22T20:43:26.964Z",
+    "sentAt": "2026-12-19T20:43:26.964Z"
   },
   "brandName": "Northline",
   "matchReason": "Your trail shoe review: fit and grip fits Northline's running, footwear brief.",

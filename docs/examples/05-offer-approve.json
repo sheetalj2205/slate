@@ -1,9 +1,9 @@
 {
   "offer": {
-    "id": "e02fe7e1-293a-4c80-aca1-da19e10ea357",
-    "campaignId": "d21a71b3-ae18-415d-aef5-fa4da174b292",
-    "slotId": "927ec776-4c57-457f-901d-0f294c5cf0e1",
-    "creatorId": "5bee7940-4c86-493d-87d2-11bb558f11ab",
+    "id": "6b592847-39a2-474e-bffe-9520fcbe2df9",
+    "campaignId": "cc801309-7d0a-4ea7-8eed-4cc28f166acf",
+    "slotId": "9862f86b-7a01-45b7-8991-162aa1926aa2",
+    "creatorId": "111f593f-5a12-4a91-af2c-7b190c2f46d6",
     "creatorName": "Ari",
     "version": 1,
     "kind": "firm",
@@ -43,8 +43,8 @@
       "paymentTrigger": "Paid within 30 days of the approved post going live"
     },
     "missingTerms": [],
-    "expiresAt": "2026-12-22T00:53:10.616Z",
-    "sentAt": "2026-12-19T00:53:10.616Z"
+    "expiresAt": "2026-12-22T20:43:26.950Z",
+    "sentAt": "2026-12-19T20:43:26.950Z"
   },
-  "link": "/o/qnQQCeK_0mw860srToD_86PYwNhBO0k_"
+  "link": "/o/-qmlSn3qnZ3wm_EN7Wr5eG91bEMh36VO"
 }
