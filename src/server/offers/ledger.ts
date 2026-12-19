@@ -8,8 +8,10 @@ import { FINAL_CHOICE_NOTICE } from "@/contracts";
 import { formatCents } from "@/lib/money";
 import { ApiFailure, conflict, invalid, notFound, stale } from "../errors";
 import { interpretReply } from "../ai/replyReader";
+import { memoryFor } from "../creatorMemory";
 import { missingTerms, toOfferView, getCampaignRow, TERMINAL, type OfferRow } from "../state";
 import { REUSE_FEE_CENTS } from "@/db/northline";
+import { alertReplyAfterCommit } from "../notify/slack";
 
 const LINK_HOURS = 72;
 const REMINDER_HOURS = 24;
@@ -297,13 +299,14 @@ async function replyToOffer(o: OfferRow, input: { text: string; channel: string;
   const versions = await db.select().from(offer).where(eq(offer.threadId, o.threadId));
   const currentVersion = Math.max(...versions.map((v) => v.version));
   const [camp] = await db.select().from(campaign).where(eq(campaign.id, o.campaignId));
+  const creatorNotes = await memoryFor(db, o.creatorId);
   const reading = await interpretReply(
-    { messageId: msg.id, offerId: o.id, offerVersion: o.version, text: input.text, channel: input.channel, terms: o.terms, feeCents: o.feeCents, brandName: camp.brief.brand.value ?? camp.name, alreadySaidYes: o.saidYesAt != null },
+    { messageId: msg.id, offerId: o.id, offerVersion: o.version, text: input.text, channel: input.channel, terms: o.terms, feeCents: o.feeCents, brandName: camp.brief.brand.value ?? camp.name, alreadySaidYes: o.saidYesAt != null, creatorNotes },
     currentVersion,
   );
 
   // 3. Save the reading and update the offer in one transaction.
-  return db.transaction(async (tx) => {
+  const result = await db.transaction(async (tx) => {
     await lockCampaign(tx, o.campaignId);
     const [i] = await tx.insert(interpretation).values({ messageId: msg.id, offerId: o.id, data: reading }).returning();
     if (reading.suggestedNotes.length) {
@@ -333,6 +336,9 @@ async function replyToOffer(o: OfferRow, input: { text: string; channel: string;
     await tx.insert(event).values({ campaignId: o.campaignId, offerId: o.id, uniqueKey: `reply.read:${msg.id}`, actor: "creator", type: "reply.read", reason: reading.intents.join(","), result: { interpretationId: i.id } });
     return { interpretationId: i.id, interpretation: reading, status };
   });
+  // 4. After the commit, tell the manager on Slack without holding up the reply.
+  alertReplyAfterCommit({ offerId: o.id, interpretationId: result.interpretationId, reading: result.interpretation, text: input.text });
+  return result;
 }
 
 export async function creatorConfirm(token: string, input: { offerVersion: number; eventKey: string }) {

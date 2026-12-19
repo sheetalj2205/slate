@@ -27,6 +27,57 @@ Owner: Sheetal
 9. Do the full flow on a real phone, including the microphone -> it works
 Result: Steps 1 to 8 Pass in Chrome at phone size, with the rules reader. Step 4 used a fake microphone. Step 9 Not run (needs a real phone)
 
+### 2026-12-19: creator memory from saved notes
+Owner: Arnab
+1. Read a reply for a creator with no saved notes -> the reader prompt is byte-for-byte the same as before
+2. Save "Never does paid ads" for Maya, then she replies "Paid ads are fine this time" -> review reason "This reply conflicts with what we know about the creator", and the offer needs review
+3. Maya replies "I never do paid ads" again -> no new suggested note
+4. GET /api/creators/<Maya's id>/memory -> only saved notes, newest first, at most 8
+5. Adaption's own memory was checked and not used: it is shared across all creators of a stack, so facts would leak between creators
+Result: Pass in tests (`tests/creator-memory.test.ts`: 13; readers, adaption and gemini tests still pass). Steps 2 and 4 not clicked through the UI yet
+
+### 2026-12-19: counter-offer suggestions
+Owner: Arnab
+1. Invite Ari, Maya and Sam on the Northline demo; Ari and Sam say yes; Maya replies "Yes if it's $4.8k" -> POST /api/interpretations/:id/suggest returns accept $4,800, meet halfway $4,500, $4,000 without reuse, keep $4,200, each with budget left; halfway is recommended
+2. Ask for a suggestion on a plain "Sounds great!" reply -> 400; from another session -> 404
+3. Without ADAPTION_API_KEY -> source "rules" and a template draft naming only $4,500
+4. Adaption returns a draft naming another amount -> the template is used instead
+5. A post date after the campaign deadline -> accept says so and is not recommended
+Result: Pass in tests (`tests/counter-suggest.test.ts`: 13). Step 3 with a real key needs the app running: not run yet
+
+### 2026-12-19: creator background check with Adaption web search
+Owner: Arnab
+1. With `ADAPTION_API_KEY` in `.env.local`, POST /api/creators/:id/check with `{ "campaignId": "...", "handle": "@mkbhd", "name": "Marques Brownlee" }` -> recent brands, competitor conflicts and risks, each with a source link
+2. Open every source link -> a real page that says what the item claims, no invented links
+3. Run the same check again within a day -> same result at once, no new Adaption cost
+4. Remove the key, or make Adaption fail -> source "none" and a summary saying the check could not run
+5. Check a made-up creator -> foundAnything false and "A web search found no recent brand deals..."
+Result: Steps 3 and 4 pass in tests (`tests/creator-check.test.ts`: 7). Step 1 run once outside the app (3 brands, 2 risks, USD 0.0014, 28 s). Steps 2 and 5 in the app: not run yet
+
+### 2026-12-19: training script for our own reply model
+Owner: Arnab
+1. Run `npm run train -- prepare --in data/practice.jsonl,data/practice-more.jsonl --out data/private/train.jsonl` -> 997 training rows and a 200-row holdout, counts per intent printed
+2. Check a row -> the prompt is the live reader's exact text, the answer is JSON in the reader's format
+3. Run `npm run train -- start --dataset <id> --model Qwen/Qwen3.5-9B` without `--yes` -> it only prints what it would send
+4. Run it with an unknown model id -> refused
+Result: Steps 1, 2 and 4 pass (`tests/train.test.ts`: 4, and a live check of the models list). Upload, start and download not run yet
+
+### 2026-12-19: Slack alerts for creator replies
+Owner: Arnab
+1. Set `SLACK_WEBHOOK_URL`, send a counter on an offer link -> one Slack message: creator, campaign, "Counter: $X (was $Y)", the quote, review line and campaign link; a `slack.sent` event is saved
+2. Connect Slack in Adaption, set `SLATE_SLACK_CHANNEL` -> the same message is posted through Adaption
+3. Set a channel with Slack not connected -> the reply still saves; a `slack.failed` event says Slack is not connected in Adaption
+4. Unset both -> no Slack call, no event
+5. Send a reply that only shares a note -> no Slack message
+Result: Steps 1, 3, 4 and 5 pass in tests (`tests/slack.test.ts`: 11). Step 2 needs Slack connected in Adaption: not run yet
+
+### 2026-12-19: relabel script for Adaption-expanded replies
+Owner: Arnab
+1. Run `npm run relabel -- --in new.jsonl --out labelled.jsonl --limit 20` -> 20 rows in the practice format, each with source and review reasons
+2. Stop it and run it again -> rows already in the output are skipped
+3. Run `npm run eval` -> same score as before (0.999), since the eval now shares its row code with relabel
+Result: Steps 1 and 3 pass (20 replies, USD 0.004, 0 fell back; eval 0.999, `npm test`: 72). Step 2 used when the full run resumed from the 20
+
 ### 2026-12-19: Adaption as the live reader, with Gemini as backup
 Owner: Arnab
 1. With `ADAPTION_API_KEY` and `GEMINI_API_KEY` in `.env.local`, send a reply -> it is read by Adaption (source "adaption")
