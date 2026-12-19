@@ -14,6 +14,15 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-18: CRM and campaign screens in the OVO Talent theme
+Owner: Sheetal
+1. Open the CRM -> black board with three open spots, $12,000 and Feb 15, then the creators on bone
+2. Press "Optimize with Slate" -> the same spots are filled by Ari, Maya and Jo, each as wide as their fee, $11,900 with $100 left
+3. Leave out Jo -> Sam, $11,300. Pin Lee -> $11,800. Pin Lee and Sam -> open spots, a red message, Send disabled
+4. Double-click Send -> exactly 6 invites
+5. View at 360px wide -> no sideways scroll. Measure text contrast on the campaign screen -> at least 4.5 to 1
+Result: Pass (`npm test`: 57 tests; lint and build pass). Not run: a real phone, or the backup font when Fontshare is blocked.
+
 ### 2026-12-18: frontend skills in the repo rules
 Owner: Sheetal
 1. Read section 4 of agent.md -> four skills, each with its install command

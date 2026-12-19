@@ -2,7 +2,7 @@
 
 Build window: Fri Dec 18, 7 PM ET to Sun Dec 20, 7 AM ET.
 Arnab: AI and backend. Sheetal: product, client and test data.
-Where this plan and Slate_Product_Specification_v2.pdf differ, this plan wins. The approved prototype (13 steps) shows how it should look and feel.
+Where this plan and Slate_Product_Specification_v2.pdf differ, this plan wins. The approved prototype (13 steps) shows the steps and wording. Colours, fonts and shapes follow ovotalent.com (decided Dec 18) and live in `src/app/globals.css`.
 
 ## What we are building
 The agency's software gets the deal in. **Slate keeps the deal alive once creators start replying.** It takes the manager from "the brand wants 3 creators" to "all 3 are booked".
@@ -270,7 +270,7 @@ Done when: results are saved in evals/results.json, pass or fail.
 ## SHEETAL: product, client and test data
 
 S1. Pretend CRM and campaign screen (Fri 8:30 PM to midnight)
-- [x] Layout, colours and plain wording from the approved prototype
+- [x] Plain wording from the approved prototype, colours and fonts from ovotalent.com
 - [x] CRM screen marked "pretend", with the Northline deal and the "Optimize with Slate" button
 - [x] Campaign screen: who to invite, score reasons, warnings, pin and exclude, budget bar
 Done when: it works on the example responses.

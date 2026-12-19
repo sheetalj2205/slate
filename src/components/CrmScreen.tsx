@@ -48,48 +48,76 @@ export function CrmScreen() {
     }
   }
 
+  const roster = crm?.creators.filter((c) => crm.deals.some((d) => d.creatorIds.includes(c.id))) ?? [];
+
   return (
     <>
-      <p className="pretend">{crm?.notice ?? "Pretend CRM for the demo. Everything here is made up."}</p>
-      <h1>Agreed deals</h1>
-      <p className="lead">The brand has said yes. Now book the creators.</p>
-      {problem && <p className="card alert" role="alert">{problem}</p>}
-      {!crm && !problem && <p className="card">Loading deals...</p>}
-      {crm?.deals.map((deal) => {
-        const roster = crm.creators.filter((c) => deal.creatorIds.includes(c.id));
-        return (
-          <section className="card" key={deal.id} aria-labelledby={deal.id}>
-            <p className="soft">{deal.stage}</p>
-            <h2 id={deal.id}>{deal.name}</h2>
-            <dl className="rows">
-              <div><dt>Brand</dt><dd>{deal.brand}</dd></div>
-              {deal.deliverables.map((d) => (
-                <div key={d.platform + d.deliverable}><dt>{PLATFORM[d.platform]} videos</dt><dd>{d.count}</dd></div>
-              ))}
-              <div><dt>Budget</dt><dd>{deal.capCents == null ? "Not set" : formatCents(deal.capCents)}{deal.capConfirmed ? "" : " (estimate)"}</dd></div>
-              <div><dt>Deadline</dt><dd>{shortDate(deal.deadline)}</dd></div>
-            </dl>
-            <details>
-              <summary>{roster.length} creators on file</summary>
-              <dl className="rows">
-                {roster.map((c) => (
-                  <div key={c.id}>
-                    <dt>{c.name} <span className="soft">{c.platforms.map((p) => PLATFORM[p]).join(", ")}</span></dt>
-                    <dd>{c.rateCents == null ? "No rate yet" : formatCents(c.rateCents)}</dd>
-                  </div>
-                ))}
-              </dl>
-            </details>
-            <button className="go wide" disabled={busy !== null} onClick={() => optimize(deal.id)}>
-              {busy === deal.id ? "Opening..." : deal.importedCampaignId ? "Open in Slate" : "Optimize with Slate"}
-            </button>
-          </section>
-        );
-      })}
-      {(problem || crm?.deals.some((d) => d.importedCampaignId)) && (
-        <div className="acts">
-          <button className="small" disabled={busy !== null} onClick={startOver}>{busy === "reset" ? "Starting over..." : "Start the demo over"}</button>
-          <p className="soft">This clears every offer and reply in your demo.</p>
+      <div className="slate">
+        <div className="wrap">
+          <p className="pretend label">{crm?.notice ?? "Pretend CRM for the demo. Everything here is made up."}</p>
+          <h1>Agreed deals</h1>
+          <p className="lead">The brand has said yes. Now book the creators.</p>
+          {problem && <p className="alert" role="alert">{problem}</p>}
+          {!crm && !problem && <p className="deal">Loading deals...</p>}
+          {crm?.deals.map((deal) => (
+            <section className="deal" key={deal.id} aria-labelledby={deal.id}>
+              <div className="headline">
+                <div>
+                  <p className="label">{deal.brand}, {deal.stage.toLowerCase()}</p>
+                  <h2 className="title" id={deal.id}>{deal.name}</h2>
+                </div>
+                <dl className="facts">
+                  <div><dt className="label">{deal.capConfirmed ? "Budget" : "Budget (estimate)"}</dt><dd>{deal.capCents == null ? "Not set" : formatCents(deal.capCents)}</dd></div>
+                  <div><dt className="label">Deadline</dt><dd>{shortDate(deal.deadline)}</dd></div>
+                </dl>
+              </div>
+              <ul className="spots" aria-label="Videos to book">
+                {deal.deliverables.flatMap((d) =>
+                  Array.from({ length: d.count }, (_, i) => (
+                    <li className="open" key={`${d.platform}-${d.deliverable}-${i}`}><b>{PLATFORM[d.platform]}</b> <span className="label">Open spot</span></li>
+                  )),
+                )}
+              </ul>
+              <button className="go" disabled={busy !== null} onClick={() => optimize(deal.id)}>
+                {busy === deal.id ? "Opening..." : deal.importedCampaignId ? "Open in Slate" : "Optimize with Slate"}
+              </button>
+            </section>
+          ))}
+        </div>
+      </div>
+
+      {(crm || problem) && (
+        <div className="wrap below file">
+          <div>
+            {crm && (
+              <>
+                <h2 id="roster">Creators on file</h2>
+                <p className="soft">{roster.length} people you already work with.</p>
+              </>
+            )}
+            {(problem || crm?.deals.some((d) => d.importedCampaignId)) && (
+              <>
+                <button className="small" disabled={busy !== null} onClick={startOver}>{busy === "reset" ? "Starting over..." : "Start the demo over"}</button>
+                <p className="soft">This clears every offer and reply in your demo.</p>
+              </>
+            )}
+          </div>
+          {crm && (
+            <div>
+              <table aria-labelledby="roster">
+                <thead><tr className="label"><th scope="col">Name</th><th scope="col">Posts on</th><th scope="col">Rate</th></tr></thead>
+                <tbody>
+                  {roster.map((c) => (
+                    <tr key={c.id}>
+                      <th scope="row">{c.name}</th>
+                      <td>{c.platforms.map((p) => PLATFORM[p]).join(", ")}</td>
+                      <td className="num">{c.rateCents == null ? "No rate yet" : formatCents(c.rateCents)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </div>
       )}
     </>

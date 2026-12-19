@@ -4,9 +4,9 @@ export default function ScreensLayout({ children }: { children: React.ReactNode 
   return (
     <>
       <header className="top">
-        <div>
-          <Link href="/">Slate</Link>
-          <Link href="/">All deals</Link>
+        <div className="wrap">
+          <Link href="/" className="brand">Slate</Link>
+          <Link href="/" className="label">All deals</Link>
         </div>
       </header>
       <main>{children}</main>

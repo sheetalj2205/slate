@@ -45,6 +45,6 @@ Always use these four skills when you build or change a screen. If one is missin
 4. **Superdesign**: turn a generic page into a tasteful one.
    `npx skills add superdesigndev/superdesign-skill`
 
-If a skill disagrees with the approved prototype or [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md), the prototype and plan win.
+If a skill disagrees with the approved prototype or [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md), the prototype and plan win. Colours and fonts follow ovotalent.com: use the ones already in [globals.css](src/app/globals.css), and never copy its logo, photos or font files.
 
 **Next:** open [docs/test-plan.md](docs/test-plan.md) and copy the template for your change.
