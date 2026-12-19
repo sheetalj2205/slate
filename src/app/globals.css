@@ -156,6 +156,68 @@ details p { max-width: 70ch; }
 .why dt { font-weight: 600; }
 .why dd { margin: 0; }
 
+/* The creator's phone. One column at every width. */
+.creator .wrap { max-width: 520px; padding-left: 20px; padding-right: 20px; }
+.creator .slate { background: var(--black); }
+.creator .slate .wrap { padding-top: 20px; padding-bottom: 28px; }
+.creator .below { padding-top: 32px; padding-bottom: 48px; }
+.creator .title { font-size: clamp(40px, 12vw, 56px); margin-top: 14px; overflow-wrap: break-word; }
+.creator .title:focus { outline: none; }
+.creator .small .title { font-size: 36px; line-height: 1.05; }
+.creator .slate .go { width: 100%; margin-top: 24px; }
+.between { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; }
+.price { font-size: 46px; font-weight: 600; line-height: 1.1; letter-spacing: -0.035em; margin-top: 18px; }
+/* The creator's own spot, drawn like the spots on the campaign board: an outline until the manager books. */
+.spot { margin-top: 26px; padding: 14px 16px; border: 1px dashed #8d887f; transition: background-color 350ms, color 350ms; }
+.spot b { display: block; font: italic 700 30px/1.2 var(--serif); letter-spacing: -0.02em; }
+.spot.filled { background: var(--bone); color: #141210; border-style: solid; border-color: var(--bone); }
+.spot.filled .label { color: inherit; }
+
+.creator h2 { font-size: 23px; margin-bottom: 8px; }
+.creator .below > * + *, .ask > * + * { margin-top: 32px; }
+.terms { margin: 0; }
+.terms > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 2px 16px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.terms dt { color: var(--soft); }
+.terms dd { margin: 0; overflow-wrap: break-word; }
+.terms.num dd { text-align: right; }
+.terms .total { font-weight: 600; }
+.terms .total dt { color: inherit; }
+.creator .below .say { border: 1px solid var(--ink); padding: 14px 16px; font-weight: 600; }
+.quote { background: #fff; padding: 14px 16px; margin: 8px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.stack { display: grid; gap: 12px; }
+.creator .below button { width: 100%; min-height: 52px; }
+.creator .go:hover:enabled { color: #141210; }
+.apart { border-top: 1px solid var(--line); padding-top: 28px; }
+.apart p { margin-bottom: 16px; }
+.creator section > .apart, .creator section > .say { margin-top: 24px; }
+/* Stays in reach of the thumb while the terms scroll past. */
+.stick { position: sticky; bottom: 0; background: var(--bg); padding: 12px 0 max(12px, env(safe-area-inset-bottom)); }
+.creator .below > .stick + .stack { margin-top: 0; }
+
+.ask fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 22px; }
+.ask legend { padding: 0; margin-bottom: 18px; }
+.ask label { font-weight: 600; }
+.ask input:not([type="checkbox"]), .ask textarea {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.ask textarea { resize: vertical; }
+.ask [aria-invalid="true"] { border-color: var(--warn); }
+.ask .alert { margin-top: 6px; }
+.ask .tick { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+.ask .tick input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--ink); }
+.speak { margin: 10px 0 6px; }
+
 /* Stays on screen, so the result shows wherever the button was. */
 .notice { position: sticky; bottom: 16px; width: fit-content; max-width: 100%; margin: 24px auto 0; }
 .notice p:not(:empty) { background: #fff; border: 1px solid currentColor; padding: 14px 20px; font-weight: 600; }

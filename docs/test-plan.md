@@ -14,6 +14,19 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-19: creator phone screen
+Owner: Sheetal
+1. Open Ari's link, press "Review and accept", then double-tap "Say yes to $3,400" -> one yes, a receipt, and "Not booked yet"
+2. Maya asks for $4,800 and "Does that include ads?" -> counter + question, and nothing is accepted
+3. Test 04: the manager sends Maya offer 02 -> her old link says it was replaced, shows $4,200 to $4,800, and has no accept button
+4. Test 05: say "fifteen hundred" -> the message can't be sent until the creator ticks "I said $1,500"
+5. Book Ari, Maya and Sam -> Sam's phone changes to Booked and Lee's to Standby without a reload. Sam drops out -> $8,200 stays set aside
+6. Jo declines, then presses "Don't contact me again" -> closed, and the phone says we won't contact Jo again
+7. Lose the connection while sending, then try again -> the message is kept and sent once
+8. Open it at 320 px wide -> nothing scrolls sideways
+9. Do the full flow on a real phone, including the microphone -> it works
+Result: Steps 1 to 8 Pass in Chrome at phone size, with the rules reader. Step 4 used a fake microphone. Step 9 Not run (needs a real phone)
+
 ### 2026-12-19: Adaption as the live reader, with Gemini as backup
 Owner: Arnab
 1. With `ADAPTION_API_KEY` and `GEMINI_API_KEY` in `.env.local`, send a reply -> it is read by Adaption (source "adaption")
