@@ -4,10 +4,13 @@
  */
 import type { CrmCreator, CrmDeal } from "@/contracts";
 import { NORTHLINE_BRIEF, NORTHLINE_CAMPAIGN, NORTHLINE_CREATORS, northlineBaseTerms } from "./northline";
+import { MORE_CREATORS, MORE_DEALS } from "./moreDeals";
+
+export { OSTERLANE_DEAL_ID } from "./moreDeals";
 
 export const CRM_NOTICE = "Pretend CRM for the demo. Every deal, brand and creator here is made up.";
 
-export const CRM_CREATORS: CrmCreator[] = NORTHLINE_CREATORS.map((c) => ({
+export const CRM_CREATORS: CrmCreator[] = [...NORTHLINE_CREATORS, ...MORE_CREATORS].map((c) => ({
   id: c.key,
   name: c.name,
   handle: c.handle,
@@ -52,9 +55,10 @@ function northlineDeal(): CrmDeal {
       paymentTrigger: t.paymentTrigger,
     },
     notes: NORTHLINE_BRIEF,
-    creatorIds: CRM_CREATORS.map((c) => c.id),
+    creatorIds: NORTHLINE_CREATORS.map((c) => c.key),
   };
 }
 
-export const CRM_DEALS: CrmDeal[] = [northlineDeal()];
+/** Northline first, then the five others. */
+export const CRM_DEALS: CrmDeal[] = [northlineDeal(), ...MORE_DEALS];
 export const NORTHLINE_DEAL_ID = "NL-2027-014";

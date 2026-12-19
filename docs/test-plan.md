@@ -14,6 +14,15 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-19: A3, five more CRM deals with Osterlane working end to end
+Owner: Arnab
+1. Run `npx vitest run tests/osterlane.test.ts` -> 2 pass.
+2. Open the CRM -> 6 deals, Northline first, at mixed stages (agreed, negotiating, proposal sent, live, completed).
+3. Import Osterlane -> 1 Reel and 2 TikToks, $9,000 cap. The lineup picks Nova, Iris and Dez for $7,900. Wren is left out because of her earbuds exclusivity.
+4. Invite all three, each says yes, then book -> $7,900, every spot booked.
+5. Northline after Osterlane -> still 7 creators, still $11,900 / $11,000 / $12,400 in the examples.
+Result: Pass. README now says all data is made up and this isn't OVO's real CRM.
+
 ### 2026-12-19: A2, each deal sees only its own creators
 Owner: Arnab
 1. Run `npx vitest run tests/deal-roster.test.ts` -> passes. It fails on the old code.

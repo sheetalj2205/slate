@@ -4,12 +4,12 @@
   "status": "Waiting on the brand",
   "booked": [
     {
-      "name": "Maya",
+      "name": "Ari",
       "deliverable": "1 Instagram Reel",
       "postDate": "2027-02-12"
     },
     {
-      "name": "Ari",
+      "name": "Maya",
       "deliverable": "1 Instagram Reel",
       "postDate": "2027-02-12"
     }
@@ -32,5 +32,5 @@
   "waitingOnBrand": [
     "Agree to $12,400, $400 more, to keep all 3 videos."
   ],
-  "generatedAt": "2026-12-19T20:43:27.203Z"
+  "generatedAt": "2026-12-19T20:48:44.387Z"
 }

@@ -1,5 +1,7 @@
 # Slate
 
+**All data in Slate is made up.** The CRM is a pretend one built for this demo, not OVO Talent's real CRM. Every deal, brand, creator, rate and message is invented (six deals: Northline, Osterlane Audio and four more at other stages).
+
 **Run the app (about 2 minutes):**
 
 1. Use Node 22.12 or newer: `node -v`

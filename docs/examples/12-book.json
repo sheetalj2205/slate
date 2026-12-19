@@ -1,57 +1,10 @@
 {
   "booked": [
     {
-      "id": "e235967b-5e20-4340-a5c2-f05b574aa80c",
-      "campaignId": "cc801309-7d0a-4ea7-8eed-4cc28f166acf",
-      "slotId": "7be6a86f-f929-4080-a9bb-3c3141733781",
-      "creatorId": "0c6fdba4-3ad6-487e-bbde-1636ce85d727",
-      "creatorName": "Maya",
-      "version": 2,
-      "kind": "firm",
-      "status": "booked",
-      "statusLabel": "Booked",
-      "needsReview": false,
-      "feeCents": 480000,
-      "terms": {
-        "reuse": {
-          "days": 30,
-          "channels": [
-            "organic social"
-          ],
-          "startDate": "2027-02-12",
-          "territory": "US"
-        },
-        "approver": "Northline brand team",
-        "currency": "USD",
-        "postDate": "2027-02-12",
-        "lineItems": [
-          {
-            "label": "Post",
-            "amountCents": 400000
-          },
-          {
-            "label": "Reuse",
-            "amountCents": 80000
-          }
-        ],
-        "revisions": 1,
-        "adsAllowed": false,
-        "disclosure": "#ad in the caption and the platform's paid-partnership label",
-        "deliverable": "1 Instagram Reel",
-        "exclusivity": "None",
-        "cancellation": "50% fee if Northline cancels after the content is approved",
-        "editsAllowed": "Northline may request one round of edits. The creator keeps the final cut.",
-        "paymentTrigger": "Paid within 30 days of the approved post going live"
-      },
-      "missingTerms": [],
-      "expiresAt": "2026-12-22T20:43:27.112Z",
-      "sentAt": "2026-12-19T20:43:27.112Z"
-    },
-    {
-      "id": "6b592847-39a2-474e-bffe-9520fcbe2df9",
-      "campaignId": "cc801309-7d0a-4ea7-8eed-4cc28f166acf",
-      "slotId": "9862f86b-7a01-45b7-8991-162aa1926aa2",
-      "creatorId": "111f593f-5a12-4a91-af2c-7b190c2f46d6",
+      "id": "1e8d676f-b125-4f1c-87a3-fcce7787110b",
+      "campaignId": "4d07dd43-4722-488f-befa-9ea7383e43f3",
+      "slotId": "d4a4bd63-d3bc-4b2d-92c4-94446e83a4c2",
+      "creatorId": "07cb4655-1155-421d-b2d9-aa43a6858c6a",
       "creatorName": "Ari",
       "version": 1,
       "kind": "firm",
@@ -91,14 +44,14 @@
         "paymentTrigger": "Paid within 30 days of the approved post going live"
       },
       "missingTerms": [],
-      "expiresAt": "2026-12-22T20:43:26.950Z",
-      "sentAt": "2026-12-19T20:43:26.950Z"
+      "expiresAt": "2026-12-22T20:48:44.151Z",
+      "sentAt": "2026-12-19T20:48:44.151Z"
     },
     {
-      "id": "f3fddf63-cde0-42fb-bfcd-c4add24a977a",
-      "campaignId": "cc801309-7d0a-4ea7-8eed-4cc28f166acf",
-      "slotId": "1f974279-3c1e-4c65-82a6-46cb5f1c7218",
-      "creatorId": "2143f0d2-c3ce-49f1-84e4-c788de5d1cc8",
+      "id": "b6e1c149-652b-402e-9162-b82faf133ff6",
+      "campaignId": "4d07dd43-4722-488f-befa-9ea7383e43f3",
+      "slotId": "1177549c-3851-4482-98d9-9de7d349ffbd",
+      "creatorId": "43eb0635-58d9-46d3-ac6d-61d3f360ede0",
       "creatorName": "Sam",
       "version": 1,
       "kind": "firm",
@@ -138,13 +91,60 @@
         "paymentTrigger": "Paid within 30 days of the approved post going live"
       },
       "missingTerms": [],
-      "expiresAt": "2026-12-22T20:43:26.987Z",
-      "sentAt": "2026-12-19T20:43:26.987Z"
+      "expiresAt": "2026-12-22T20:48:44.193Z",
+      "sentAt": "2026-12-19T20:48:44.193Z"
+    },
+    {
+      "id": "0c4098a4-901d-47cd-89a7-d4bfad1bf4b4",
+      "campaignId": "4d07dd43-4722-488f-befa-9ea7383e43f3",
+      "slotId": "f28b44af-7a06-4e91-9963-3f6730a7e872",
+      "creatorId": "acb197e1-6a8c-4cae-aaef-fd0c3cc2387b",
+      "creatorName": "Maya",
+      "version": 2,
+      "kind": "firm",
+      "status": "booked",
+      "statusLabel": "Booked",
+      "needsReview": false,
+      "feeCents": 480000,
+      "terms": {
+        "reuse": {
+          "days": 30,
+          "channels": [
+            "organic social"
+          ],
+          "startDate": "2027-02-12",
+          "territory": "US"
+        },
+        "approver": "Northline brand team",
+        "currency": "USD",
+        "postDate": "2027-02-12",
+        "lineItems": [
+          {
+            "label": "Post",
+            "amountCents": 400000
+          },
+          {
+            "label": "Reuse",
+            "amountCents": 80000
+          }
+        ],
+        "revisions": 1,
+        "adsAllowed": false,
+        "disclosure": "#ad in the caption and the platform's paid-partnership label",
+        "deliverable": "1 Instagram Reel",
+        "exclusivity": "None",
+        "cancellation": "50% fee if Northline cancels after the content is approved",
+        "editsAllowed": "Northline may request one round of edits. The creator keeps the final cut.",
+        "paymentTrigger": "Paid within 30 days of the approved post going live"
+      },
+      "missingTerms": [],
+      "expiresAt": "2026-12-22T20:48:44.301Z",
+      "sentAt": "2026-12-19T20:48:44.301Z"
     }
   ],
   "standbyOfferIds": [
-    "a5e7f1f5-4519-4f36-aad7-56864c1baeae",
-    "d1d7db94-6cbf-4d2b-9a8a-396e2f80a6c1"
+    "970a0ca8-ee0d-4dfa-9f19-30fdd83c306e",
+    "e3bcef86-8a71-4d8c-8bd7-7dd4f0a19587"
   ],
   "setAsideCents": 1090000,
   "totalCents": 1190000
