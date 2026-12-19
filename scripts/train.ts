@@ -358,10 +358,16 @@ async function start() {
     model,
     training_method: "instruction",
     max_iterations: iterations,
-    column_mapping: { prompt: "prompt", completion: "completion" },
     // The same key for the same request, so running this twice does not start two runs.
     idempotency_key: `slate-${createHash("sha256").update(`${dataset}|${model}|${iterations}`).digest("hex").slice(0, 24)}`,
   };
+  // A raw upload comes back as original_prompt / original_completion, so the
+  // mapping can be the upload's names ("plain"), those ("original"), or left
+  // for Adaption to infer ("none").
+  const mapping = arg("mapping") ?? "plain";
+  if (mapping === "plain") body.column_mapping = { prompt: "prompt", completion: "completion" };
+  else if (mapping === "original") body.column_mapping = { prompt: "original_prompt", completion: "original_completion" };
+  else if (mapping !== "none") throw new Error("--mapping must be plain, original or none.");
   const dataFormat = arg("data-format");
   if (dataFormat) body.data_format = dataFormat;
 
