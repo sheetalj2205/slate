@@ -55,6 +55,11 @@
       "text": "I could do it for fifteen hundred, sorry, fifty hundred",
       "channel": "voice",
       "feeCents": 340000
+    },
+    {
+      "id": "r10",
+      "text": "I never do paid ads, by the way.",
+      "feeCents": 320000
     }
   ]
 }

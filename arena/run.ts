@@ -76,7 +76,7 @@ async function main() {
       { messageId: r.id, offerId: "arena", offerVersion: 1, text: r.text, channel: r.channel ?? "text", terms: northlineBaseTerms(), feeCents: r.feeCents ?? 0, brandName: "Brand" },
       1,
     );
-    replies.push({ id: r.id, intents: i.intents, edits: i.edits, questions: i.questions, needsReview: i.reviewReasons.length > 0, reviewReasons: i.reviewReasons, reader: i.source });
+    replies.push({ id: r.id, intents: i.intents, edits: i.edits, questions: i.questions, suggestedNotes: i.suggestedNotes, needsReview: i.reviewReasons.length > 0, reviewReasons: i.reviewReasons, reader: i.source });
   }
 
   const answers = { schema: "slate-provisional-1", generatedAt: new Date().toISOString(), briefs, replies };

@@ -22,6 +22,7 @@ const ClaudeReading = z.object({
   intents: z.array(Intent),
   edits: z.array(z.object({ field: EditField, value: z.string(), quote: z.string() })),
   questions: z.array(z.object({ text: z.string(), quote: z.string() })),
+  suggestedNotes: z.array(z.object({ text: z.string(), quote: z.string() })),
   uncertain: z.boolean(),
   uncertaintyReason: z.string(),
 });
@@ -42,6 +43,7 @@ Intents (use every one that applies):
 Edits: one per changed term. field is one of feeCents, postDate, reuseDays, reuseChannels, adsAllowed, exclusivity, revisions, deliverable.
 value formats: feeCents is the total creator fee in whole US cents (so "$4.8k" is "480000"); postDate is YYYY-MM-DD; reuseDays is a number of days; adsAllowed is "true" or "false"; others are short text.
 quote must be copied character for character from the reply and must contain the words that support the edit.
+suggestedNotes: lasting facts about the creator that would matter for future deals, such as "I never do paid ads". text is a short third-person note; quote is copied from the reply. Leave it empty when there are none. The manager decides whether to save them.
 Never record acceptance. Only the creator's confirm button can do that.
 Set uncertain to true when the meaning, an amount, or a date is unclear, and explain why in uncertaintyReason (empty string otherwise).`;
 
@@ -82,7 +84,7 @@ async function readWithClaude(ctx: ReplyContext): Promise<RawReading> {
     }
     edits.push({ field: e.field, value: v, quote: e.quote });
   }
-  return { intents: out.intents, edits, questions: out.questions, reviewReasons };
+  return { intents: out.intents, edits, questions: out.questions, suggestedNotes: out.suggestedNotes, reviewReasons };
 }
 
 function normalizeValue(field: z.infer<typeof EditField>, raw: string): TermEdit["value"] | undefined {
@@ -135,15 +137,21 @@ export function verifyReading(reading: RawReading, ctx: ReplyContext, currentVer
     if (!ok) reviewReasons.push("A question quote is not in the message.");
     return ok;
   });
+  const suggestedNotes = reading.suggestedNotes.filter((n) => {
+    const ok = msg.includes(squash(n.quote));
+    if (!ok) reviewReasons.push("A suggested note quote is not in the message, so the note was dropped.");
+    return ok;
+  });
   if (ctx.offerVersion !== currentVersion) {
     reviewReasons.push(`This reply is about version ${ctx.offerVersion}, but the current offer is version ${currentVersion}. No change was made.`);
   }
   if (ctx.channel === "voice" && hasConfusableNumbers(ctx.text) && !reviewReasons.some((r) => r.includes("similar numbers"))) {
     reviewReasons.push("The voice transcript mixes up similar numbers (for example fifteen and fifty). Ask the creator to confirm the amount.");
   }
-  const intents = reading.intents.length ? [...new Set(reading.intents)] : (["ambiguous"] as const);
+  // A message that only shares a lasting fact has no intent; anything else empty is ambiguous.
+  const intents = reading.intents.length ? [...new Set(reading.intents)] : suggestedNotes.length ? [] : (["ambiguous"] as const);
   if (intents.includes("ambiguous") && !reviewReasons.length) reviewReasons.push("The reply is ambiguous.");
-  return { intents: [...intents], edits, questions, reviewReasons: [...new Set(reviewReasons)] };
+  return { intents: [...intents], edits, questions, suggestedNotes, reviewReasons: [...new Set(reviewReasons)] };
 }
 
 /**

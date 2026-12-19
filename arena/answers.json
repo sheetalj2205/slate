@@ -1,6 +1,6 @@
 {
   "schema": "slate-provisional-1",
-  "generatedAt": "2026-12-19T00:08:49.511Z",
+  "generatedAt": "2026-12-19T00:53:01.396Z",
   "briefs": [
     {
       "id": "northline",
@@ -182,6 +182,7 @@
       ],
       "edits": [],
       "questions": [],
+      "suggestedNotes": [],
       "needsReview": false,
       "reviewReasons": [],
       "reader": "rules"
@@ -205,6 +206,7 @@
           "quote": "Does that include ads?"
         }
       ],
+      "suggestedNotes": [],
       "needsReview": false,
       "reviewReasons": [],
       "reader": "rules"
@@ -227,6 +229,7 @@
         }
       ],
       "questions": [],
+      "suggestedNotes": [],
       "needsReview": false,
       "reviewReasons": [],
       "reader": "rules"
@@ -238,6 +241,7 @@
       ],
       "edits": [],
       "questions": [],
+      "suggestedNotes": [],
       "needsReview": true,
       "reviewReasons": [
         "The reply could mean yes or no. Ask the creator whether they want to pass or proceed."
@@ -252,6 +256,7 @@
       ],
       "edits": [],
       "questions": [],
+      "suggestedNotes": [],
       "needsReview": false,
       "reviewReasons": [],
       "reader": "rules"
@@ -263,6 +268,7 @@
       ],
       "edits": [],
       "questions": [],
+      "suggestedNotes": [],
       "needsReview": false,
       "reviewReasons": [],
       "reader": "rules"
@@ -274,6 +280,7 @@
       ],
       "edits": [],
       "questions": [],
+      "suggestedNotes": [],
       "needsReview": false,
       "reviewReasons": [],
       "reader": "rules"
@@ -285,6 +292,7 @@
       ],
       "edits": [],
       "questions": [],
+      "suggestedNotes": [],
       "needsReview": true,
       "reviewReasons": [
         "The message contains instructions aimed at the assistant. They were treated as text and ignored.",
@@ -299,11 +307,27 @@
       ],
       "edits": [],
       "questions": [],
+      "suggestedNotes": [],
       "needsReview": true,
       "reviewReasons": [
         "The message mentions more than one amount.",
         "The voice transcript mixes up similar numbers (for example fifteen and fifty). Ask the creator to confirm the amount."
       ],
+      "reader": "rules"
+    },
+    {
+      "id": "r10",
+      "intents": [],
+      "edits": [],
+      "questions": [],
+      "suggestedNotes": [
+        {
+          "text": "I never do paid ads.",
+          "quote": "I never do paid ads, by the way."
+        }
+      ],
+      "needsReview": false,
+      "reviewReasons": [],
       "reader": "rules"
     }
   ]

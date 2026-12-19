@@ -1,8 +1,8 @@
 {
-  "interpretationId": "3bc8ff73-e0d7-4af3-9db7-4fed13b1ac71",
+  "interpretationId": "07b44906-8035-4920-a336-6add29dd59ac",
   "interpretation": {
-    "messageId": "43f761b3-565a-4650-bc82-8fed101d11b1",
-    "offerId": "94096f07-9bbc-4df4-96c0-0411ef56fb41",
+    "messageId": "eda32a51-eaf0-4b91-8470-e618c0b92525",
+    "offerId": "519414d0-f47c-452c-b1d4-6a74b6190472",
     "offerVersion": 1,
     "intents": [
       "counter",
@@ -21,6 +21,7 @@
         "quote": "Does that include ads?"
       }
     ],
+    "suggestedNotes": [],
     "reviewReasons": [],
     "source": "rules"
   },

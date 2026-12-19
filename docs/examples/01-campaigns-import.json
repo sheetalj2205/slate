@@ -1,5 +1,5 @@
 {
-  "id": "00966563-5245-4b2c-8278-1b153309f023",
+  "id": "d21a71b3-ae18-415d-aef5-fa4da174b292",
   "name": "Northline Ridge launch",
   "briefText": "Northline is launching the Ridge trail running shoe in the US.\nWe need two Instagram Reels and one TikTok, posted by February 15, 2027.\nApproved all-in budget: $12,000.\nCreators may allow 30 days of US organic reuse. Paid ads and exclusivity are not included.\nShow the lacing system on a short run. Northline's brand team approves the content.",
   "brief": {
@@ -63,21 +63,21 @@
   "currency": "USD",
   "slots": [
     {
-      "id": "864bfc97-cf24-46eb-9622-4fcf8009d6d2",
+      "id": "927ec776-4c57-457f-901d-0f294c5cf0e1",
       "platform": "instagram",
       "deliverable": "1 Instagram Reel",
       "postDate": "2027-02-12",
       "bookedOfferId": null
     },
     {
-      "id": "cacfc9f3-c6f0-445b-a04b-393232dc4617",
+      "id": "f8f06dd2-6ebb-445b-b62f-0c4dde468616",
       "platform": "instagram",
       "deliverable": "1 Instagram Reel",
       "postDate": "2027-02-12",
       "bookedOfferId": null
     },
     {
-      "id": "83a6380b-0b09-42ee-8343-10c1bcc38ebd",
+      "id": "12aa02d8-11de-4ac2-b6e5-faf878752226",
       "platform": "tiktok",
       "deliverable": "1 TikTok video",
       "postDate": "2027-02-12",
@@ -86,7 +86,7 @@
   ],
   "creators": [
     {
-      "id": "2a2a739b-baba-403d-ac06-d4fc0583e577",
+      "id": "5bee7940-4c86-493d-87d2-11bb558f11ab",
       "name": "Ari",
       "handle": "@ari.runs",
       "bio": "Trail runner in Colorado. Shoe reviews and race-day vlogs.",
@@ -104,10 +104,11 @@
         "title": "Trail shoe test on a wet descent",
         "url": "https://example.com/ari/trail-shoe-test",
         "format": "reel"
-      }
+      },
+      "savedNotes": []
     },
     {
-      "id": "12b75440-ae21-46b2-bfc0-b3bc63b8c6ea",
+      "id": "9042d40b-8867-4a32-b39b-de9a58d58379",
       "name": "Maya",
       "handle": "@maya.miles",
       "bio": "Marathoner and coach. Honest gear reviews.",
@@ -124,10 +125,11 @@
         "title": "Trail shoe review: fit and grip",
         "url": "https://example.com/maya/trail-shoe-review",
         "format": "reel"
-      }
+      },
+      "savedNotes": []
     },
     {
-      "id": "c8b64f2d-cc88-4528-8e5e-61ed10361c86",
+      "id": "c5c4ace3-bb64-49ec-95fe-746836996afa",
       "name": "Jo",
       "handle": "@jo.trails",
       "bio": "Ultra runner. Long days in the mountains.",
@@ -145,10 +147,11 @@
         "title": "50k race morning routine",
         "url": "https://example.com/jo/50k-morning",
         "format": "tiktok_video"
-      }
+      },
+      "savedNotes": []
     },
     {
-      "id": "b10b3828-916a-4205-8a4d-66d0740d09d2",
+      "id": "a0d3bd51-7134-43f2-aa82-059533139cdd",
       "name": "Lee",
       "handle": "@lee.strides",
       "bio": "Weekend runner. Easy-pace vlogs and city routes.",
@@ -165,10 +168,11 @@
         "title": "Sunday long run vlog",
         "url": "https://example.com/lee/long-run-vlog",
         "format": "tiktok_video"
-      }
+      },
+      "savedNotes": []
     },
     {
-      "id": "e46b5ec8-30ca-46c6-8778-534a1be6c99a",
+      "id": "29179f74-be1f-4d7d-9d14-865ac7db0167",
       "name": "Sam",
       "handle": "@sam.sprints",
       "bio": "Track and road runner. Short, punchy running tutorials.",
@@ -186,10 +190,11 @@
         "title": "10-minute running warm-up",
         "url": "https://example.com/sam/running-warmup",
         "format": "tiktok_video"
-      }
+      },
+      "savedNotes": []
     },
     {
-      "id": "a92a37fe-3c8f-43bb-9002-ff099c69abf4",
+      "id": "55b92169-6167-45ae-aa89-cfc1d785bbcf",
       "name": "Nia",
       "handle": "@nia.outdoors",
       "bio": "Hiker and camper. Boots, packs and trail food.",
@@ -207,10 +212,11 @@
         "title": "Breaking in hiking boots",
         "url": "https://example.com/nia/hiking-boots",
         "format": "reel"
-      }
+      },
+      "savedNotes": []
     },
     {
-      "id": "ce98ca4b-c5bc-4de4-927e-d02ff1403426",
+      "id": "57ac281a-71bf-45e8-9259-c3c1a0e1907f",
       "name": "Rex",
       "handle": "@rex.lifts",
       "bio": "Strength coach who runs on weekends.",
@@ -228,7 +234,8 @@
         "title": "Leg day to long run",
         "url": "https://example.com/rex/leg-day",
         "format": "reel"
-      }
+      },
+      "savedNotes": []
     }
   ],
   "offers": [],
@@ -246,5 +253,6 @@
   "excludedCreatorIds": [],
   "exportStale": false,
   "crmDealId": "NL-2027-014",
-  "savePlans": []
+  "savePlans": [],
+  "suggestedNotes": []
 }

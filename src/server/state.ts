@@ -1,6 +1,6 @@
 import { and, asc, desc, eq, inArray } from "drizzle-orm";
 import type { DbOrTx } from "@/db/client";
-import { allocation, brandExport, campaign, creator, evidence, interpretation, message, offer, outbox, savePlan, slot, suppression } from "@/db/schema";
+import { allocation, brandExport, campaign, creator, evidence, interpretation, message, note, offer, outbox, savePlan, slot, suppression } from "@/db/schema";
 import type { CampaignView, CreatorCard, Interpretation, OfferStatus, OfferView, ReviewItem, SaveOptionKind, SavePlanView, Terms } from "@/contracts";
 import { STATUS_LABEL } from "@/contracts";
 import { notFound } from "./errors";
@@ -60,6 +60,7 @@ export async function loadState(db: DbOrTx, sessionId: string, campaignId: strin
   const creators = await db.select().from(creator).where(eq(creator.sessionId, sessionId)).orderBy(asc(creator.key));
   const creatorIds = creators.map((c) => c.id);
   const ev = creatorIds.length ? await db.select().from(evidence).where(inArray(evidence.creatorId, creatorIds)) : [];
+  const notes = creatorIds.length ? await db.select().from(note).where(inArray(note.creatorId, creatorIds)).orderBy(asc(note.createdAt)) : [];
   const supp = creatorIds.length ? await db.select().from(suppression).where(inArray(suppression.creatorId, creatorIds)) : [];
   const offers = await db.select().from(offer).where(eq(offer.campaignId, campaignId)).orderBy(asc(offer.createdAt));
   const allocs = await db.select().from(allocation).where(and(inArray(allocation.slotId, slots.map((s) => s.id).concat("-")), eq(allocation.active, true)));
@@ -82,7 +83,7 @@ export async function loadState(db: DbOrTx, sessionId: string, campaignId: strin
     if (!prev || o.version > prev.version) latestByThread.set(o.threadId, o);
   }
   const current = [...latestByThread.values()];
-  return { camp, slots, creators, evidence: ev, suppression: supp, offers, current, allocations: allocs, interps, outbox: out, lastExport, plans };
+  return { camp, slots, creators, evidence: ev, suppression: supp, offers, current, allocations: allocs, interps, outbox: out, lastExport, plans, notes };
 }
 export type State = Awaited<ReturnType<typeof loadState>>;
 
@@ -198,6 +199,7 @@ export async function campaignView(s: State): Promise<CampaignView> {
       minFeeCents: c.minFeeCents,
       quoteCents: c.quoteCents,
       workSample: sample ? { title: sample.title, url: sample.url ?? "", format: sample.format ?? "" } : null,
+      savedNotes: s.notes.filter((n) => n.creatorId === c.id && n.status === "saved").map((n) => n.text),
     };
   });
 
@@ -258,5 +260,8 @@ export async function campaignView(s: State): Promise<CampaignView> {
     exportStale: s.lastExport ? s.lastExport.stale : false,
     crmDealId: s.camp.crmDealId,
     savePlans: s.plans.map(toSavePlanView),
+    suggestedNotes: s.notes
+      .filter((n) => n.status === "suggested")
+      .map((n) => ({ id: n.id, creatorId: n.creatorId, creatorName: name(n.creatorId), text: n.text, quote: n.quote, status: n.status, createdAt: n.createdAt.toISOString() })),
   };
 }

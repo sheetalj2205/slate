@@ -15,6 +15,13 @@
       "when": 1797641115442,
       "tag": "0001_crm_and_save_deal",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797641533739,
+      "tag": "0002_notes",
+      "breakpoints": true
     }
   ]
 }

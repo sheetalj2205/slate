@@ -70,6 +70,8 @@ export const Interpretation = z.object({
   intents: z.array(Intent),
   edits: z.array(TermEdit),
   questions: z.array(OpenQuestion),
+  /** Lasting facts about the creator ("I never do paid ads"). Saved only if the manager agrees. */
+  suggestedNotes: z.array(OpenQuestion),
   /** Non-empty means the manager must look before anything happens. */
   reviewReasons: z.array(z.string()),
   /** "claude" when the model read it, "rules" for the deterministic fallback. */
@@ -220,6 +222,8 @@ export const CreatorCard = z.object({
   minFeeCents: z.number().int().nullable(),
   quoteCents: z.number().int().nullable(),
   workSample: z.object({ title: z.string(), url: z.string(), format: z.string() }).nullable(),
+  /** Notes the manager chose to save. */
+  savedNotes: z.array(z.string()),
 });
 export type CreatorCard = z.infer<typeof CreatorCard>;
 
@@ -299,6 +303,8 @@ export const CampaignView = z.object({
   /** The pretend CRM deal this campaign came from, if any. */
   crmDealId: z.string().nullable(),
   savePlans: z.array(z.lazy(() => SavePlanView)),
+  /** Suggested notes waiting for the manager's decision ("Remember this for next time?"). */
+  suggestedNotes: z.array(z.lazy(() => NoteView)),
 });
 export type CampaignView = z.infer<typeof CampaignView>;
 
@@ -616,3 +622,43 @@ export const BrandAnswerRequest = z.object({
   agreed: z.boolean(),
   eventKey: z.string().min(8),
 });
+
+// ---------- Creator memory ----------
+
+export const NoteView = z.object({
+  id: z.string(),
+  creatorId: z.string(),
+  creatorName: z.string(),
+  text: z.string(),
+  quote: z.string().nullable(),
+  status: z.enum(["suggested", "saved", "dismissed"]),
+  createdAt: z.string(),
+});
+export type NoteView = z.infer<typeof NoteView>;
+
+/** POST /api/notes/:id */
+export const NoteDecisionRequest = z.object({ decision: z.enum(["save", "dismiss"]) });
+
+// ---------- Brand team view ----------
+
+/**
+ * GET /api/campaigns/:id/brand-team. Built from an allowlist: no creator fee,
+ * message, note or cost reserve. changes, risks and waitingOnBrand are fixed
+ * wording from code, never creator messages or AI text.
+ */
+export const BrandTeamView = z.object({
+  campaign: z.string(),
+  brand: z.string(),
+  status: z.string(),
+  booked: z.array(z.object({ name: z.string(), deliverable: z.string(), postDate: z.string().nullable() })),
+  slotsFilled: z.number().int(),
+  slotsTotal: z.number().int(),
+  /** The brand's total price for the current plan. */
+  totalCents: z.number().int(),
+  capCents: z.number().int().nullable(),
+  changes: z.array(z.string()),
+  risks: z.array(z.string()),
+  waitingOnBrand: z.array(z.string()),
+  generatedAt: z.string(),
+});
+export type BrandTeamView = z.infer<typeof BrandTeamView>;

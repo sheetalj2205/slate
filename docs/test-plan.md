@@ -14,6 +14,14 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-18: brand team view and creator notes
+Owner: Arnab
+1. Creator replies "I never do paid ads, by the way." -> one suggested note, no status change, nothing saved
+2. Manager saves it -> it shows on Maya's card. A dismissed note is never saved, and another session cannot decide it
+3. After Sam leaves and the manager asks the brand for $400 more -> brand team view says "Waiting on the brand", 2 of 3 booked, $9,200, and "Agree to $12,400, $400 more, to keep all 3 videos."
+4. Search the brand team view and the brand export for creator fees, messages, notes, fixed costs or reserves -> none found (test 12)
+Result: Pass (`npm test`: 45 tests, including tests 12 and 14)
+
 ### 2026-12-18: pretend CRM import and Save the deal
 Owner: Arnab
 1. Reset the demo, then `GET /api/crm` -> the Northline deal, marked pretend, with nothing imported

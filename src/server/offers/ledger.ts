@@ -2,7 +2,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { and, eq, inArray, ne, sql } from "drizzle-orm";
 import type { DbOrTx, Tx } from "@/db/client";
 import { getDb } from "@/db/client";
-import { brandExport, campaign, creator, event, interpretation, message, offer, outbox, savePlan, suppression, evidence } from "@/db/schema";
+import { brandExport, campaign, creator, event, interpretation, message, note, offer, outbox, savePlan, suppression, evidence } from "@/db/schema";
 import type { CreatorOfferView, Interpretation, LineItem, OfferStatus, Terms, TermEdit } from "@/contracts";
 import { FINAL_CHOICE_NOTICE } from "@/contracts";
 import { formatCents } from "@/lib/money";
@@ -237,6 +237,8 @@ export async function creatorView(token: string): Promise<CreatorOfferView> {
 
 function nextStatus(current: OfferStatus, intents: Interpretation["intents"]): { status: OfferStatus; needsReview: boolean } {
   if (TERMINAL.includes(current)) return { status: current, needsReview: false };
+  // Only a lasting fact was shared: nothing changes, and the note card asks the manager.
+  if (intents.length === 0) return { status: current, needsReview: false };
   if (intents.includes("withdrawal")) return { status: "withdrawn", needsReview: true };
   if (intents.includes("opt_out") || intents.includes("decline")) {
     // A booked creator saying no is a withdrawal: the manager must review it.
@@ -281,6 +283,9 @@ export async function creatorReply(token: string, input: { text: string; channel
   return db.transaction(async (tx) => {
     await lockCampaign(tx, o.campaignId);
     const [i] = await tx.insert(interpretation).values({ messageId: msg.id, offerId: o.id, data: reading }).returning();
+    if (reading.suggestedNotes.length) {
+      await tx.insert(note).values(reading.suggestedNotes.map((n) => ({ creatorId: o.creatorId, campaignId: o.campaignId, interpretationId: i.id, text: n.text, quote: n.quote })));
+    }
     const [fresh] = await tx.select().from(offer).where(eq(offer.id, o.id));
     let status = fresh.status as OfferStatus;
     if (o.version === currentVersion && fresh.status !== "superseded") {

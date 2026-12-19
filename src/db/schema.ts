@@ -239,3 +239,20 @@ export const savePlan = pgTable("save_plan", {
   answeredAt: timestamp("answered_at", { withTimezone: true }),
   createdAt: createdAt(),
 });
+
+/**
+ * Creator memory. A note suggested from a reply is not kept until the manager
+ * saves it. Notes never reach the brand team or the brand.
+ */
+export const note = pgTable("note", {
+  id: id(),
+  creatorId: text("creator_id").notNull().references(() => creator.id, { onDelete: "cascade" }),
+  campaignId: text("campaign_id").references(() => campaign.id, { onDelete: "set null" }),
+  interpretationId: text("interpretation_id").references(() => interpretation.id, { onDelete: "set null" }),
+  text: text("text").notNull(),
+  /** The creator's exact words the note came from. */
+  quote: text("quote"),
+  status: text("status", { enum: ["suggested", "saved", "dismissed"] }).notNull().default("suggested"),
+  decidedAt: timestamp("decided_at", { withTimezone: true }),
+  createdAt: createdAt(),
+});

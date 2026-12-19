@@ -1,6 +1,6 @@
 {
   "receipt": {
-    "offerId": "d04b7cc5-12fd-47c5-8df5-694807c5047e",
+    "offerId": "b0285924-8d17-4d26-8b63-7b85e55e55ad",
     "version": 2,
     "feeCents": 480000,
     "terms": {
@@ -34,7 +34,7 @@
       "editsAllowed": "Northline may request one round of edits. The creator keeps the final cut.",
       "paymentTrigger": "Paid within 30 days of the approved post going live"
     },
-    "confirmedAt": "2026-12-19T00:48:44.524Z",
+    "confirmedAt": "2026-12-19T00:53:10.768Z",
     "status": "said_yes",
     "notice": "The manager makes the final choice. You are booked only when you get a booking message."
   }

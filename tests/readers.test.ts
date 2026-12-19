@@ -62,12 +62,12 @@ describe("the eight reply examples from the plan", () => {
 
 describe("checks", () => {
   it("drops an edit whose quote is not in the message", () => {
-    const r = verifyReading({ intents: ["counter"], edits: [{ field: "feeCents", value: 500_000, quote: "$5,000" }], questions: [], reviewReasons: [] }, ctx("Can you do more?"), 1);
+    const r = verifyReading({ intents: ["counter"], edits: [{ field: "feeCents", value: 500_000, quote: "$5,000" }], questions: [], suggestedNotes: [], reviewReasons: [] }, ctx("Can you do more?"), 1);
     expect(r.edits).toEqual([]);
     expect(r.reviewReasons.join(" ")).toContain("not in the message");
   });
   it("drops an amount that does not match its quote", () => {
-    const r = verifyReading({ intents: ["counter"], edits: [{ field: "feeCents", value: 4_800, quote: "$4.8k" }], questions: [], reviewReasons: [] }, ctx("Yes if it's $4.8k"), 1);
+    const r = verifyReading({ intents: ["counter"], edits: [{ field: "feeCents", value: 4_800, quote: "$4.8k" }], questions: [], suggestedNotes: [], reviewReasons: [] }, ctx("Yes if it's $4.8k"), 1);
     expect(r.edits).toEqual([]);
   });
   it("test 05: fifteen and fifty in a voice reply asks for confirmation", () => {

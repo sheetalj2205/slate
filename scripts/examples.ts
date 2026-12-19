@@ -18,6 +18,8 @@ async function main() {
   const { crmView, importCampaign } = await import("@/server/crm");
   const { createSavePlan, getSaveOptions, recordBrandAnswer } = await import("@/server/save/plans");
   const { NORTHLINE_DEAL_ID } = await import("@/db/crm");
+  const { buildBrandTeamView } = await import("@/server/export/brandTeam");
+  const { decideNote } = await import("@/server/notes");
 
   const dir = "docs/examples";
   mkdirSync(dir, { recursive: true });
@@ -52,6 +54,10 @@ async function main() {
   await invite("Nia", slot("instagram", 1));
   save("06-creator-get", await creatorView(maya.token));
 
+  await creatorReply(lee.token, { text: "I never do paid ads, by the way.", channel: "text", eventKey: ek() });
+  const suggested = (await getCampaign(session, campaignId)).suggestedNotes[0];
+  save("20-note-suggested", suggested);
+  save("21-note-save", await decideNote(session, suggested.id, "save"));
   for (const c of [ari, sam, lee]) await creatorConfirm(c.token, { offerVersion: 1, eventKey: ek() });
   save("07-creator-reply-counter", await creatorReply(maya.token, { text: "Yes if it's $4.8k. Does that include ads?", channel: "text", eventKey: ek() }));
   await creatorReply(jo.token, { text: "I'm going to pass.", channel: "text", eventKey: ek() });
@@ -73,7 +79,9 @@ async function main() {
   const raise = options.options.find((o) => o.kind === "raise_budget")!;
   const plan = await createSavePlan(session, campaignId, { option: raise.id, eventKey: ek() });
   save("18-save-plans-post", plan);
+  save("22-brand-team-waiting-on-brand", await buildBrandTeamView(session, campaignId));
   save("19-brand-answer-yes", await recordBrandAnswer(session, plan.plan.id, { agreed: true, eventKey: ek() }));
+  save("23-brand-team-after-brand-yes", await buildBrandTeamView(session, campaignId));
   save("16-error-stale-version", { error: { code: "stale_version", message: "This offer has been updated. Review the new version before confirming." } });
 
   await closeDb();
