@@ -14,6 +14,15 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-19: Slack alerts for creator replies
+Owner: Arnab
+1. Set `SLACK_WEBHOOK_URL`, send a counter on an offer link -> one Slack message: creator, campaign, "Counter: $X (was $Y)", the quote, review line and campaign link; a `slack.sent` event is saved
+2. Connect Slack in Adaption, set `SLATE_SLACK_CHANNEL` -> the same message is posted through Adaption
+3. Set a channel with Slack not connected -> the reply still saves; a `slack.failed` event says Slack is not connected in Adaption
+4. Unset both -> no Slack call, no event
+5. Send a reply that only shares a note -> no Slack message
+Result: Steps 1, 3, 4 and 5 pass in tests (`tests/slack.test.ts`: 11). Step 2 needs Slack connected in Adaption: not run yet
+
 ### 2026-12-19: relabel script for Adaption-expanded replies
 Owner: Arnab
 1. Run `npm run relabel -- --in new.jsonl --out labelled.jsonl --limit 20` -> 20 rows in the practice format, each with source and review reasons

@@ -15,6 +15,8 @@
 4. Create the tables: `npm run db:migrate` and `npm run db:test:migrate`
 5. Optional: add an `ADAPTION_API_KEY` (Adaption app, Settings > API keys), a `GEMINI_API_KEY` (Google AI Studio, https://aistudio.google.com) or an `ANTHROPIC_API_KEY` to `.env.local`. Each key you add is tried in turn, and the rules reader is the last resort.
 
+**Optional, Slack alerts:** connect Slack in the Adaption app (Settings > Connectors > Slack) and set `SLATE_SLACK_CHANNEL`, or set `SLACK_WEBHOOK_URL`. Slate posts when a creator says yes, counters, says no, or a reply needs review.
+
 **Other commands**
 
 1. `npm test`: all tests, including the full Northline story on a real database
