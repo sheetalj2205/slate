@@ -6,8 +6,7 @@ import { formatCents } from "@/lib/money";
 import type { CounterSuggestion, SuggestionKind } from "@/server/offers/counterSuggest";
 import { api, messageOf } from "./api";
 import { feeNumber } from "./creatorMessages";
-import { Count } from "./motion";
-import { canAnswer, compareTerms, hasCounter, INTENT, listNames, missesFee, nextOffer, offerNumber, strayAmounts, withoutNotice, type ReviewGroup } from "./replyPlan";
+import { canAnswer, compareTerms, hasCounter, INTENT, listNames, missesFee, nextOffer, strayAmounts, withoutNotice, type ReviewGroup } from "./replyPlan";
 
 type Props = {
   campaign: CampaignView;
@@ -18,8 +17,8 @@ type Props = {
 
 const WRITER = { adaption: "Draft by Adaption. Slate set the numbers.", rules: "Draft from Slate's own wording." };
 
-/** One creator's words beside the terms, with a reply the manager can edit and send. */
-export function ReviewCard({ campaign, group, askedCents, busy, change }: Props & { /** The price the plan now counts on for this creator. */ askedCents: number | null }) {
+/** One creator's words, Slate's reading of them, and a reply the manager can edit and send. */
+export function ReviewCard({ campaign, group, busy, change }: Props) {
   const { offer, items, latest } = group;
   const name = offer.creatorName;
   const [fixing, setFixing] = useState(false);
@@ -33,24 +32,14 @@ export function ReviewCard({ campaign, group, askedCents, busy, change }: Props 
     });
 
   return (
-    <li className="reply">
+    <div className="reply">
       <div className="said">
-        <h3>{name}</h3>
-        {/* A new message flashes the label once. */}
-        <p className="label flash" key={latest.interpretationId}>{offer.statusLabel}, offer {offerNumber(offer.version)}</p>
-        {answer && askedCents !== null && askedCents !== offer.feeCents && (
-          <p className="ask-price num">
-            <span className="hidden">Offered </span><s>{formatCents(offer.feeCents)}</s> <span className="hidden">, now asks for </span>
-            <b><Count cents={askedCents} moment={String(askedCents)} from={offer.feeCents} /></b>
-          </p>
-        )}
         {items.map((i) => <blockquote className="quote" key={i.interpretationId}>{i.messageText}</blockquote>)}
-        <p>Slate&rsquo;s reading: {name} {listNames(latest.intents.map((x) => INTENT[x]))}.{!left && <b> This is not a yes.</b>}</p>
-        {latest.reviewReasons.map((r) => <p className="alert note" key={r}>{r}</p>)}
-        <div className="acts">
-          {!left && <button className="small" aria-expanded={fixing} onClick={() => setFixing(!fixing)}>Correct this</button>}
-          <button className="small" disabled={busy} onClick={close}>{left ? "Got it" : "No reply needed"}</button>
-        </div>
+        <p>
+          <b>Slate&rsquo;s reading:</b> {name} {listNames(latest.intents.map((x) => INTENT[x]))}.{!left && " This is not a yes."}{" "}
+          {!left && <button className="link" aria-expanded={fixing} onClick={() => setFixing(!fixing)}>Correct this</button>}
+        </p>
+        {latest.reviewReasons.map((r) => <p className="alert" key={r}>{r}</p>)}
         {fixing && <Correct campaign={campaign} group={group} busy={busy} change={change} onDone={() => setFixing(false)} />}
       </div>
       {answer ? (
@@ -59,13 +48,14 @@ export function ReviewCard({ campaign, group, askedCents, busy, change }: Props 
       ) : (
         <p className="soft">
           {left
-            ? `${name} can't be booked for this campaign any more. Everyone else stays as they are.`
+            ? `${name} can't be booked for this deal any more. Everyone else stays as they are.`
             : offer.status === "booked"
               ? `${name} is booked, so this offer can't be replaced here. The booked terms still stand.`
               : "This offer is closed."}
         </p>
       )}
-    </li>
+      <button className="link center" disabled={busy} onClick={close}>{left ? "Got it" : "No reply needed"}</button>
+    </div>
   );
 }
 
@@ -107,7 +97,7 @@ function Answer({ campaign, group, busy, change }: Props) {
   const key = option?.kind ?? "same";
   const text = texts[key] ?? withoutNotice(option?.draftReply ?? latest.draftReply);
   const rows = compareTerms(offer, next);
-  const version = offerNumber(offer.version + 1);
+  const changed = rows.filter((r) => r.changed);
   const stray = strayAmounts(text, offer, next);
   const id = latest.interpretationId;
 
@@ -125,18 +115,18 @@ function Answer({ campaign, group, busy, change }: Props) {
       }
       const o = draft.current.offer;
       await api(`/api/offers/${o.id}/approve`, "POST", { eventKey: `reply-${o.id}`, expectedVersion: o.version, message: text.trim() });
-      return `Offer ${offerNumber(o.version)} is on its way to ${name} at ${formatCents(o.feeCents)}.`;
+      return `${formatCents(o.feeCents)} offer sent to ${name}.`;
     });
 
   return (
     <div className="answer ask">
       {suggestion && (
         <fieldset className="choices">
-          <legend className="label">Pick an answer</legend>
+          <legend>Pick an answer</legend>
           {suggestion.options.map((o) => (
             <label className="choice" key={o.kind}>
               <input type="radio" name={`answer-${id}`} checked={o.kind === kind} onChange={() => setKind(o.kind)} />
-              <span><b>{o.label}</b>{o.kind === suggestion.recommended && <span className="tag label">Suggested</span>}</span>
+              <span><b>{o.label}</b>{o.kind === suggestion.recommended && <span className="soft"> Suggested</span>}</span>
               <span className={o.fitsBudget ? "soft num" : "alert num"}>
                 {o.budgetLeftCents === null ? "No budget set" : o.fitsBudget ? `${formatCents(o.budgetLeftCents)} left` : `${formatCents(-o.budgetLeftCents)} over`}
               </span>
@@ -146,31 +136,33 @@ function Answer({ campaign, group, busy, change }: Props) {
       )}
       {option && <p className="soft">{option.why}</p>}
 
-      <table className="versions num">
-        <thead>
-          <tr><td /><th scope="col" className="label">Sent, offer {offerNumber(offer.version)}</th><th scope="col" className="label">New, offer {version}</th></tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.label} className={r.changed ? "changed" : undefined}>
-              <th scope="row">{r.label}</th><td>{r.from}</td><td>{r.to}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-
       <div>
         <label htmlFor={`text-${id}`}>Your reply to {name}</label>
         <textarea id={`text-${id}`} rows={4} maxLength={3500} value={text} onChange={(e) => setTexts({ ...texts, [key]: e.target.value })} />
         <p className="soft">{suggestion ? `${WRITER[suggestion.source]} ` : ""}Slate adds the offer link and the reminder that you make the final choice.</p>
+        <details>
+          <summary>{changed.length ? `Changes: ${changed.map((r) => `${r.label.toLowerCase()} ${r.from} to ${r.to}`).join("; ")}. Compare offers` : "Nothing in the offer changes. Compare offers"}</summary>
+          <table className="versions num">
+            <thead>
+              <tr><td /><th scope="col">Sent</th><th scope="col">New</th></tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr key={r.label} className={r.changed ? "changed" : undefined}>
+                  <th scope="row">{r.label}</th><td>{r.from}</td><td>{r.to}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </details>
         {latest.intents.includes("question") && <p className="note"><b>Check:</b> {name} asked a question. Make sure your reply answers it.</p>}
         {stray.length > 0 && <p className="alert">{listNames(stray)} is not in either offer. Check your reply.</p>}
         {missesFee(text, next.feeCents) && <p className="alert">The new offer is {formatCents(next.feeCents)}, but your reply doesn&rsquo;t say so.</p>}
-        {offer.status === "said_yes" && <p className="alert">{name} already said yes to offer {offerNumber(offer.version)}. A new offer cancels that yes.</p>}
+        {offer.status === "said_yes" && <p className="alert">{name} already said yes to {formatCents(offer.feeCents)}. A new offer cancels that yes.</p>}
       </div>
       <div>
-        <button className="go" disabled={busy || !text.trim()} onClick={send}>{busy ? "Working..." : `Send offer ${version} at ${formatCents(next.feeCents)}`}</button>
-        <p className="soft">Offer {offerNumber(offer.version)} stops working. {name} has to say yes to the new one.</p>
+        <button className="go" disabled={busy || !text.trim()} onClick={send}>{busy ? "Working..." : `Send ${name} a ${formatCents(next.feeCents)} offer`}</button>
+        <p className="soft">The old offer stops working. {name} has to say yes to the new one.</p>
       </div>
     </div>
   );
@@ -219,7 +211,7 @@ function Correct({ campaign, group, busy, change, onDone }: Props & { onDone: ()
   return (
     <form className="ask fix" onSubmit={save} noValidate>
       <fieldset className="choices">
-        <legend className="label">What did {name} mean?</legend>
+        <legend>What did {name} mean?</legend>
         {MEANT.map(([value, label]) => (
           <label className="choice" key={value}>
             <input type="radio" name={`meant-${id}`} checked={meant === value} onChange={() => setMeant(value)} />

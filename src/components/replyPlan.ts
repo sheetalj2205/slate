@@ -8,7 +8,6 @@ type Change = Pick<TermEdit, "field" | "value">;
 const WORDS = ["no", "one", "two", "three", "four", "five", "six"];
 export const numberWord = (n: number) => WORDS[n] ?? String(n);
 export const listNames = (names: string[]) => (names.length <= 1 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
-export const offerNumber = (version: number) => String(version).padStart(2, "0");
 
 /** What Slate read in a reply, in the manager's words. */
 export const INTENT: Record<Intent, string> = {
@@ -16,7 +15,7 @@ export const INTENT: Record<Intent, string> = {
   counter: "wants different terms",
   question: "has a question",
   rights_limit: "limits reuse or ads",
-  ambiguous: "not clear if it's a yes or a no",
+  ambiguous: "hasn't given a clear yes or no",
   decline: "said no",
   opt_out: "asked for no more contact",
   withdrawal: "is dropping out",
@@ -89,19 +88,6 @@ export function timeAgo(iso: string, now: number): string {
   return `${n} ${unit}${n === 1 ? "" : "s"} ago`;
 }
 
-/** What the empty review list says: who still has to answer, and since when. Null when nobody does. */
-export function waitingLine(campaign: CampaignView, now: number): string | null {
-  const ids = [...new Set(campaign.offers.map((o) => o.creatorId))];
-  const open = ids.flatMap((id) => {
-    const o = currentOffer(campaign, id);
-    return o?.status === "sent" ? [o] : [];
-  });
-  if (open.length === 0) return null;
-  const last = open.flatMap((o) => o.sentAt ?? []).sort((a, b) => Date.parse(a) - Date.parse(b)).at(-1);
-  const names = open.length > 6 ? `${open.length} creators` : listNames(open.map((o) => o.creatorName));
-  return `Replies land here. Waiting to hear from ${names}${last ? `, last invited ${timeAgo(last, now)}` : ""}.`;
-}
-
 /** Amounts in the reply that are in neither the old offer nor the new one. */
 export function strayAmounts(text: string, offer: OfferView, next: { feeCents: number; lineItems: LineItem[] }): string[] {
   const known = new Set([offer.feeCents, next.feeCents, ...next.lineItems.map((l) => l.amountCents)]);
@@ -138,10 +124,6 @@ export type BoardPick = {
   name: string;
   feeCents: number;
   booked: boolean;
-  /** Platform and fit, such as "Instagram, fit 91". */
-  about?: string;
-  /** Where the offer stands right now. */
-  state?: string;
 };
 export type Board = { picks: BoardPick[]; totalCents: number; capCents: number | null };
 

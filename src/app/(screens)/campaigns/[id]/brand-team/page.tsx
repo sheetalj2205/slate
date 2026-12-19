@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { BrandTeamScreen } from "@/components/BrandTeamScreen";
 import { Waiting } from "@/components/Waiting";
 
-export const metadata: Metadata = { title: "Brand team view, Slate" };
+export const metadata: Metadata = { title: "Brand team, Slate" };
 
 async function View({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -12,7 +12,7 @@ async function View({ params }: { params: Promise<{ id: string }> }) {
 
 export default function BrandTeamPage({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <Suspense fallback={<Waiting problem={null} what="the brand team view" />}>
+    <Suspense fallback={<Waiting problem={null} what="the brand team's page" />}>
       <View params={params} />
     </Suspense>
   );

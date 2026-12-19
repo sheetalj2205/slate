@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { useLayoutEffect, useRef, type RefObject } from "react";
 import { formatCents } from "@/lib/money";
 
 // The same values as the tokens in globals.css. Scripted animations can't read those.
@@ -89,22 +89,6 @@ export function useSettle(list: RefObject<HTMLElement | null>) {
       card.animate([{ transform: `translate(${was.x - is.x}px, ${was.y - is.y}px)` }, { transform: "none" }], { duration: MOVE_MS, easing: IN_OUT });
     }
   });
-}
-
-/** Fills from zero the first time it is seen. The number beside it says the same. */
-export function Meter({ percent }: { percent: number }) {
-  const el = useRef<HTMLSpanElement>(null);
-  const [seen, setSeen] = useState(false);
-  useEffect(() => {
-    const watcher = new IntersectionObserver((entries) => {
-      if (!entries.some((e) => e.isIntersecting)) return;
-      setSeen(true);
-      watcher.disconnect();
-    });
-    watcher.observe(el.current!);
-    return () => watcher.disconnect();
-  }, []);
-  return <span className="meter" aria-hidden="true" ref={el}><i style={{ transform: `scaleX(${seen ? percent / 100 : 0})` }} /></span>;
 }
 
 /** The booking stamp: a check mark that draws itself once. */

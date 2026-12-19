@@ -9,7 +9,7 @@ async function Campaign({ params }: { params: Promise<{ id: string }> }) {
 
 export default function CampaignPage({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <Suspense fallback={<Waiting problem={null} what="the campaign" />}>
+    <Suspense fallback={<Waiting problem={null} what="this deal" />}>
       <Campaign params={params} />
     </Suspense>
   );
