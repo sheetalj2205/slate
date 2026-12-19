@@ -14,7 +14,8 @@
     "db:test:migrate": "DOTENV_PATH=.env.test tsx scripts/migrate.ts",
     "examples": "tsx scripts/examples.ts",
     "sdk:example": "tsx sdk/example.ts",
-    "eval": "tsx scripts/eval.ts"
+    "eval": "tsx scripts/eval.ts",
+    "relabel": "tsx scripts/relabel.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",

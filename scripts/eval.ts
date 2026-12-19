@@ -14,31 +14,12 @@
  */
 import "./env";
 import { readFileSync, writeFileSync } from "node:fs";
-import type { Intent, Terms, TermEdit } from "@/contracts";
-import { interpretReply, type ReplyContext } from "@/server/ai/replyReader";
-import { REUSE_FEE_CENTS } from "@/db/northline";
+import type { Intent } from "@/contracts";
+import { interpretReply } from "@/server/ai/replyReader";
+import { contextFor, pool, type Row } from "./practice";
 import { GEMINI_PRICES, geminiModel, geminiUsage } from "@/server/ai/gemini";
 import { adaptionModel, adaptionUsage } from "@/server/ai/adaption";
 
-type Row = {
-  id: string;
-  scenario: string;
-  channel: string;
-  message: string;
-  offer: {
-    brand: string;
-    deliverable: string;
-    feeCents: number;
-    postDate: string;
-    reuseDays: number;
-    reuseChannels: string[];
-    adsAllowed: boolean;
-    exclusivity: string;
-    revisions: number;
-    alreadySaidYes: boolean;
-  };
-  answer: { intents: Intent[]; edits: TermEdit[]; questions: unknown[]; suggestedNotes: unknown[]; needsReview: boolean };
-};
 
 const INTENTS: Intent[] = ["interested", "counter", "question", "rights_limit", "ambiguous", "decline", "opt_out", "withdrawal"];
 /** Reading a no or an unclear reply as a yes is the mistake that costs most. */
@@ -49,56 +30,11 @@ function arg(name: string): string | undefined {
   return i > 0 ? process.argv[i + 1] : undefined;
 }
 
-function contextFor(r: Row): ReplyContext {
-  const o = r.offer;
-  const terms: Terms = {
-    currency: "USD",
-    lineItems: [
-      { label: "Post", amountCents: o.feeCents - REUSE_FEE_CENTS },
-      { label: "Reuse", amountCents: REUSE_FEE_CENTS },
-    ],
-    deliverable: o.deliverable,
-    postDate: o.postDate,
-    revisions: o.revisions,
-    reuse: { channels: o.reuseChannels, territory: "US", startDate: o.postDate, days: o.reuseDays },
-    adsAllowed: o.adsAllowed,
-    exclusivity: o.exclusivity,
-    approver: null,
-    editsAllowed: null,
-    disclosure: null,
-    cancellation: null,
-    paymentTrigger: null,
-  };
-  return {
-    messageId: r.id,
-    offerId: r.id,
-    offerVersion: 1,
-    text: r.message,
-    channel: r.channel,
-    terms,
-    feeCents: o.feeCents,
-    brandName: o.brand.split(",")[0].trim(),
-    alreadySaidYes: o.alreadySaidYes,
-  };
-}
 
 const norm = (v: unknown) => (Array.isArray(v) ? v.map((x) => String(x).toLowerCase()).sort().join("|") : String(v).toLowerCase().trim());
 const termKey = (edits: { field: string; value: unknown }[]) => edits.map((e) => `${e.field}=${norm(e.value)}`).sort().join("; ");
 const pct = (n: number, d: number) => (d ? `${((100 * n) / d).toFixed(1)}%` : "n/a");
 
-async function pool<T, R>(items: T[], size: number, fn: (t: T) => Promise<R>): Promise<R[]> {
-  const out: R[] = new Array(items.length);
-  let next = 0;
-  await Promise.all(
-    Array.from({ length: Math.min(size, items.length) }, async () => {
-      while (next < items.length) {
-        const i = next++;
-        out[i] = await fn(items[i]);
-      }
-    }),
-  );
-  return out;
-}
 
 function adaptionCost() {
   const { calls, inputTokens, outputTokens, dollars } = adaptionUsage;

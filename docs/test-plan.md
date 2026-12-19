@@ -14,6 +14,13 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-19: relabel script for Adaption-expanded replies
+Owner: Arnab
+1. Run `npm run relabel -- --in new.jsonl --out labelled.jsonl --limit 20` -> 20 rows in the practice format, each with source and review reasons
+2. Stop it and run it again -> rows already in the output are skipped
+3. Run `npm run eval` -> same score as before (0.999), since the eval now shares its row code with relabel
+Result: Steps 1 and 3 pass (20 replies, USD 0.004, 0 fell back; eval 0.999, `npm test`: 72). Step 2 used when the full run resumed from the 20
+
 ### 2026-12-19: Adaption as the live reader, with Gemini as backup
 Owner: Arnab
 1. With `ADAPTION_API_KEY` and `GEMINI_API_KEY` in `.env.local`, send a reply -> it is read by Adaption (source "adaption")
