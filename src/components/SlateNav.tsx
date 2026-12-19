@@ -60,6 +60,14 @@ export function SlateNav() {
             </li>
           );
         })}
+        {/* The demo's second window: what the creators see. Creator team only, never above brand views. */}
+        {here === "" && (
+          <li className="phone-link">
+            <a href="/phone" target="slate-phone" rel="noopener">
+              Open the creator&rsquo;s phone<span className="hidden"> (opens in a new window)</span>
+            </a>
+          </li>
+        )}
       </ul>
     </nav>
   );

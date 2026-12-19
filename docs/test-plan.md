@@ -14,6 +14,13 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-19: Link to the creator's phone from Slate
+Owner: Arnab
+1. Open any deal's Creator team tab -> "Open the creator's phone" sits on the right of the tab row.
+2. Click it -> /phone opens in a second window (the same window again on later clicks).
+3. Open Brand team or Brand's page -> the link is not there.
+Result: Pass in the browser.
+
 ### 2026-12-19: README lists what comes after the hackathon
 Owner: Arnab (Sheetal's item, taken while she was away)
 1. Open README.md -> a "Next after the hackathon" section sits above "Check your work before you push".

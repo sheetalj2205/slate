@@ -87,3 +87,12 @@
 .brand-preview { margin-top: 40px; padding: 24px; border: 1px dashed var(--edge); background: var(--pale); }
 .brand-preview .cast { opacity: 0.75; }
 .brand-preview .open-spot h3 { color: var(--soft); }
+
+/* ---------- Slate tabs: the creator's phone, opened as a second window ---------- */
+.nav .phone-link { margin-left: auto; }
+.nav .phone-link a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.nav .phone-link a:hover { text-decoration-thickness: 2px; }
+.nav a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 560px) {
+  .nav .phone-link { display: none; }
+}
