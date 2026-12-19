@@ -403,6 +403,34 @@ export type BrandView = z.infer<typeof BrandView>;
 
 // ---------- Creator phone ----------
 
+/** GET /api/phone: every invited creator in this session, grouped by deal, for the demo phone window. */
+export const PhoneCreator = z.object({
+  creatorId: z.string(),
+  name: z.string(),
+  handle: z.string(),
+  offerId: z.string(),
+  offerVersion: z.number().int(),
+  status: OfferStatus,
+  statusLabel: z.string(),
+  needsReview: z.boolean(),
+  /** The private link from the newest invite, e.g. "/o/abc". */
+  path: z.string(),
+  invitedAt: z.string(),
+});
+export type PhoneCreator = z.infer<typeof PhoneCreator>;
+
+export const PhoneView = z.object({
+  deals: z.array(
+    z.object({
+      campaignId: z.string(),
+      name: z.string(),
+      brand: z.string(),
+      creators: z.array(PhoneCreator),
+    }),
+  ),
+});
+export type PhoneView = z.infer<typeof PhoneView>;
+
 export const CreatorOfferView = z.object({
   offer: OfferView,
   brandName: z.string(),

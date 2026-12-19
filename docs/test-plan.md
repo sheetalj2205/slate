@@ -14,6 +14,15 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-19: A4, the creator phone window at /phone
+Owner: Arnab
+1. Run `npx vitest run tests/phone.test.ts` -> 2 pass.
+2. Invite Maya and Ari on Northline and Nova on Osterlane, then open `/phone` -> two groups, Northline (Maya, Ari) and Osterlane Audio (Nova). The phone shows Maya's real offer page.
+3. Send Sam an invite from Slate while `/phone` is open -> Sam appears within about 3 seconds, with no reload. Drafts never appear.
+4. Send Maya version 2 -> the list moves to the new link. An open old page stays put, with an "Open the new offer" button.
+5. Press Reset demo -> it asks first ("Keep it" cancels). Reset clears the demo and shows "No invites yet". At phone width it's one column. No console errors.
+Result: Pass. Checked in the browser at desktop and phone widths.
+
 ### 2026-12-19: A3, five more CRM deals with Osterlane working end to end
 Owner: Arnab
 1. Run `npx vitest run tests/osterlane.test.ts` -> 2 pass.
