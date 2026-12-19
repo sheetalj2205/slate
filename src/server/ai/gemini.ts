@@ -4,6 +4,18 @@ import { z } from "zod";
 /** Model name comes from SLATE_GEMINI_MODEL so it can change without a code change. */
 export const geminiModel = () => process.env.SLATE_GEMINI_MODEL || "gemini-helium";
 
+/** Tokens used since the process started, so the eval can report what a run cost. */
+export const geminiUsage = { calls: 0, inputTokens: 0, outputTokens: 0 };
+
+/** Paid-tier dollars per 1M tokens (input, output including thinking), from Google's pricing page on Dec 18, 2026. */
+export const GEMINI_PRICES: Record<string, [number, number]> = {
+  "gemini-helium": [1.5, 7.5],
+  "gemini-3.8-flash": [0.75, 3.75],
+  "gemini-3.6-flash": [0.75, 3.75],
+  "gemini-3.5-flash-lite": [0.3, 2.5],
+  "gemini-3.1-flash-lite": [0.25, 1.5],
+};
+
 let client: GoogleGenAI | null = null;
 function getGemini(): GoogleGenAI {
   // Same budget as Claude: a slow model must not block the reply. The caller
@@ -35,6 +47,10 @@ export async function geminiJson<T extends z.ZodType>(schema: T, system: string,
       thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
     },
   });
+  const u = res.usageMetadata;
+  geminiUsage.calls++;
+  geminiUsage.inputTokens += u?.promptTokenCount ?? 0;
+  geminiUsage.outputTokens += (u?.candidatesTokenCount ?? 0) + (u?.thoughtsTokenCount ?? 0);
   const text = res.text;
   if (!text) throw new Error(`Gemini returned no reading (${res.candidates?.[0]?.finishReason ?? "no candidates"})`);
   return schema.parse(JSON.parse(text));

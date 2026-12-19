@@ -15,6 +15,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import type { Intent, Terms, TermEdit } from "@/contracts";
 import { interpretReply, type ReplyContext } from "@/server/ai/replyReader";
 import { REUSE_FEE_CENTS } from "@/db/northline";
+import { GEMINI_PRICES, geminiModel, geminiUsage } from "@/server/ai/gemini";
 
 type Row = {
   id: string;
@@ -94,6 +95,18 @@ async function pool<T, R>(items: T[], size: number, fn: (t: T) => Promise<R>): P
     }),
   );
   return out;
+}
+
+function geminiCost() {
+  const price = GEMINI_PRICES[geminiModel()];
+  const dollars = price ? (geminiUsage.inputTokens * price[0] + geminiUsage.outputTokens * price[1]) / 1e6 : null;
+  const usd = (n: number, digits: number) => "USD " + n.toFixed(digits);
+  return {
+    model: geminiModel(),
+    ...geminiUsage,
+    dollars: dollars == null ? "unknown price for this model" : usd(dollars, 4),
+    perReply: dollars == null || !geminiUsage.calls ? undefined : usd(dollars / geminiUsage.calls, 5),
+  };
 }
 
 async function main() {
@@ -182,6 +195,7 @@ async function main() {
     falseYes: `${falseYes} of ${notYes}`,
     fellBackToRules: reader === "rules" ? undefined : fellBack,
     speedMs: { p50: Math.round(q(0.5)), p95: Math.round(q(0.95)) },
+    cost: reader === "gemini" ? geminiCost() : undefined,
   };
   console.log(JSON.stringify(report, null, 2));
   const out = arg("out");
