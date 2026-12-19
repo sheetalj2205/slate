@@ -38,7 +38,8 @@
     {
       "id": "r6",
       "text": "I need to pull out.",
-      "feeCents": 420000
+      "feeCents": 420000,
+      "alreadySaidYes": true
     },
     {
       "id": "r7",

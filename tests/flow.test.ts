@@ -249,3 +249,16 @@ describe("Northline end to end", () => {
     expect(patched.brief.missing).not.toContain("reuse details (channel, term and territory)");
   });
 });
+
+describe("Duplicate invites", () => {
+  it("two tabs inviting the same creator at once make only one offer", async () => {
+    const { byName, slotFor } = await setup();
+    const input = { campaignId, creatorId: byName("Ari").id, slotId: slotFor("instagram"), kind: "firm" as const };
+    const results = await Promise.allSettled([createOffer(SESSION, input), createOffer(SESSION, input)]);
+    expect(results.filter((r) => r.status === "fulfilled")).toHaveLength(1);
+    const failed = results.find((r) => r.status === "rejected") as PromiseRejectedResult;
+    expect((failed.reason as ApiFailure).status).toBe(409);
+    const rows = await getDb().select().from(offerTable).where(eq(offerTable.creatorId, input.creatorId));
+    expect(rows).toHaveLength(1);
+  });
+});

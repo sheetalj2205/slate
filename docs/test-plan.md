@@ -14,6 +14,15 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-19: reply scoring, label rules and duplicate invites
+Owner: Arnab
+1. Run `npm run eval` -> macro F1 0.999, term changes 100%, "false yes" 0 of 427 on the 1,197 practice replies. The rules were tuned on these replies, so the honest score comes from the 78 exam replies
+2. Read "Love this! I'd need three rounds of edits though." -> counter only, not also interested
+3. Read "I need to pull out." -> withdrawal if the creator already said yes, decline if not
+4. Read "This looks cool, but I need to think about it." -> ambiguous, goes to review
+5. Invite the same creator from two tabs at the same moment -> one offer, the other gets 409
+Result: Pass (`npm test`: 62 tests)
+
 ### 2026-12-18: practice replies for the reply reader
 Owner: Sheetal
 1. Run `python3 -B -m unittest discover data` -> 12 tests pass

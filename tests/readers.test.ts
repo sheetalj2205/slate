@@ -48,8 +48,25 @@ describe("the eight reply examples from the plan", () => {
   it("decline + opt-out", () => {
     expect(read("No, and please stop messaging me.").intents.sort()).toEqual(["decline", "opt_out"]);
   });
-  it("withdrawal", () => {
-    expect(read("I need to pull out.").intents).toEqual(["withdrawal"]);
+  it("withdrawal, once the creator has said yes", () => {
+    const text = "I need to pull out.";
+    expect(verifyReading(readReplyByRules(text), { ...ctx(text), alreadySaidYes: true }, 1).intents).toEqual(["withdrawal"]);
+  });
+  it("pulling out before saying yes is a decline", () => {
+    expect(read("I need to pull out.").intents).toEqual(["decline"]);
+  });
+  it("a friendly reply that changes a term is a counter, not also interested", () => {
+    expect(read("Love this! I'd need three rounds of edits though.").intents).toEqual(["counter"]);
+  });
+  it("a hedge is ambiguous, not a yes", () => {
+    const r = read("This looks cool, but I need to think about it for a bit.");
+    expect(r.intents).toEqual(["ambiguous"]);
+    expect(r.reviewReasons.length).toBeGreaterThan(0);
+  });
+  it("repeating a term as it already is changes nothing", () => {
+    const text = "No ads and no exclusivity both work for me.";
+    const current = { adsAllowed: false, exclusivity: "None" };
+    expect(verifyReading(readReplyByRules(text, { current }), ctx(text), 1).edits).toEqual([]);
   });
   it('"I\'m going to pass." is a decline', () => {
     expect(read("I'm going to pass.").intents).toEqual(["decline"]);

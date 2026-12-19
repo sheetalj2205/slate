@@ -215,54 +215,54 @@ A panel that sits inside another CRM is a next step. We mention it and don't bui
 ## Together, Fri 7 PM to 8:30 PM
 - [x] Arena: the organizers are not giving an input, so we write our own. The input is arena/input.example.json and the format is the one in arena/run.ts.
 - [ ] Both use Node 22.12 or newer. Sheetal's Mac has Node 22, but it must come first in PATH.
-- [ ] Arnab creates the Next.js app on branch arnab/foundation. Check that .gitignore covers .env*.local before the first push. Sheetal reviews the pull request and builds screens on top of it. Nobody creates a second app.
-- [ ] Arnab creates the hosted database and Vercel project. Keys go in .env.local and Vercel only, never in git.
-- [ ] Arnab writes src/contracts.ts and one Northline example response for every route, so Sheetal can build screens before the API is ready. Sheetal checks them against the prototype.
+- [x] Arnab creates the Next.js app on branch arnab/foundation. Check that .gitignore covers .env*.local before the first push. Sheetal reviews the pull request and builds screens on top of it. Nobody creates a second app.
+- [ ] Arnab creates the hosted database and Vercel project. Keys go in .env.local and Vercel only, never in git. (Not yet: needs Arnab's Vercel and database accounts. The app runs locally with Docker Postgres.)
+- [x] Arnab writes src/contracts.ts and one Northline example response for every route, so Sheetal can build screens before the API is ready. Sheetal checks them against the prototype.
 Done when: both can run the app, and an empty page is live at a public link.
 
 ## ARNAB: AI and backend
 
 A1. Database, seed and import (Fri 8:30 PM to 10 PM)
-- [ ] All tables, the reset route and the CRM import route
-- [ ] Northline deal and its six creators as pretend CRM data
+- [x] All tables, the reset route and the CRM import route
+- [x] Northline deal and its six creators as pretend CRM data
 Done when: reset gives the same clean demo every time.
 
 A2. Claude baseline and Arena (Fri 10 PM to midnight)
-- [ ] First version of the reply reader
-- [ ] "npm run arena" writes arena/answers.json using the same functions as the app. The input and the format are our own.
+- [x] First version of the reply reader
+- [x] "npm run arena" writes arena/answers.json using the same functions as the app. The input and the format are our own.
 Done when: answers.json is made by our code from our own input.
 
 A3. Reply reader and checks (Sat morning)
-- [ ] Validate output with Zod. Quotes must appear word for word in the message.
-- [ ] "4.8k" becomes 480000 cents. An unclear amount goes to review.
-- [ ] Message text is treated as data. Instructions inside it do nothing.
-- [ ] On an AI timeout, the message stays saved and goes to review
+- [x] Validate output with Zod. Quotes must appear word for word in the message.
+- [x] "4.8k" becomes 480000 cents. An unclear amount goes to review.
+- [x] Message text is treated as data. Instructions inside it do nothing.
+- [x] On an AI timeout, the message stays saved and goes to review
 Done when: every example under "What each reply means" gives the expected result.
 
 A4. Solver, what-if and deal-saving options (Sat morning)
-- [ ] Eligibility, scoring with reasons, HiGHS solver, gap report
-- [ ] What-if route and save-options route
+- [x] Eligibility, scoring with reasons, HiGHS solver, gap report
+- [x] What-if route and save-options route
 Done when: all the totals in the demo story come out of the code, including $11,900, $11,000, $12,400, $12,000 and $9,200.
 
 A5. Offers, booking and saving a deal (Sat 10 AM to 4 PM)
-- [ ] New versions, link tokens (random, stored hashed, expiring), confirm and decline
-- [ ] Approval transaction: lock campaign, recheck version, conflicts and opt-outs, then save offer, event and outbox row together
-- [ ] Booking transaction: lock campaign, recheck that each creator said yes to the current version, slots and total, then book, set money aside and put the rest on standby
-- [ ] Save-plan flow: release money, send one approved message, record the answer, rebook
-- [ ] Repeating the same eventKey returns the first result
-- [ ] Outbox rechecks opt-outs just before sending. The demo "sends" to an on-screen inbox, not real email. One reminder at most, cancelled on any reply.
+- [x] New versions, link tokens (random, stored hashed, expiring), confirm and decline
+- [x] Approval transaction: lock campaign, recheck version, conflicts and opt-outs, then save offer, event and outbox row together
+- [x] Booking transaction: lock campaign, recheck that each creator said yes to the current version, slots and total, then book, set money aside and put the rest on standby
+- [x] Save-plan flow: release money, send one approved message, record the answer, rebook
+- [x] Repeating the same eventKey returns the first result
+- [x] Outbox rechecks opt-outs just before sending. The demo "sends" to an on-screen inbox, not real email. One reminder at most, cancelled on any reply.
 Done when: two bookings at the same moment fill the last slot only once, and all three ways to save Northline work.
 
 A6. Brand views, notes and SDK (Sat 4 PM to 7 PM)
-- [ ] Build the brand team view and the export from allowed-fields lists. Mark the export stale when a booking changes.
-- [ ] Notes: suggest, save, dismiss
-- [ ] TypeScript SDK with one short working example in the README
+- [x] Build the brand team view and the export from allowed-fields lists. Mark the export stale when a booking changes.
+- [x] Notes: suggest, save, dismiss
+- [x] TypeScript SDK with one short working example in the README
 Done when: a test finds no fee, note or message in either brand view, and the SDK example runs.
 
 A7. Our own model and scoring (Sat, finished by 7 PM)
-- [ ] First check how an Adaption-trained model is hosted and called. If that isn't clear by Sat noon, cut it.
+- [ ] First check how an Adaption-trained model is hosted and called. If that isn't clear by Sat noon, cut it. (Checked Dec 18: AutoScientist trains Qwen 3.5 4B or 9B and gives a file to download. No free hosting, so it can only be scored locally. Training cost and time are not in the docs: Arnab checks the app.)
 - [ ] Train only on the practice set: data/practice.jsonl and data/practice-more.jsonl, 1,197 messages
-- [ ] "npm run eval" reports macro F1, recall per intent, exact term match, review rate, false confirmations and speed
+- [x] "npm run eval" reports macro F1, recall per intent, exact term match, review rate, false confirmations and speed Done: `npm run eval -- --reader rules|claude`.
 - [ ] Freeze both readers, then label the 78 exam replies without seeing Sheetal's labels or the answer key
 - [ ] Run Claude and our model on the same 78 replies. Use the better one and publish both scores.
 Done when: results are saved in evals/results.json, pass or fail.

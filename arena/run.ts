@@ -17,7 +17,7 @@ import type { CreatorInput } from "@/server/match/types";
 
 type ArenaInput = {
   briefs: Array<{ id: string; text: string }>;
-  replies: Array<{ id: string; text: string; channel?: string; feeCents?: number }>;
+  replies: Array<{ id: string; text: string; channel?: string; feeCents?: number; alreadySaidYes?: boolean }>;
   creators?: CreatorInput[];
 };
 
@@ -73,7 +73,7 @@ async function main() {
   const replies = [];
   for (const r of input.replies) {
     const i = await interpretReply(
-      { messageId: r.id, offerId: "arena", offerVersion: 1, text: r.text, channel: r.channel ?? "text", terms: northlineBaseTerms(), feeCents: r.feeCents ?? 0, brandName: "Brand" },
+      { messageId: r.id, offerId: "arena", offerVersion: 1, text: r.text, channel: r.channel ?? "text", terms: northlineBaseTerms(), feeCents: r.feeCents ?? 0, brandName: "Brand", alreadySaidYes: r.alreadySaidYes },
       1,
     );
     replies.push({ id: r.id, intents: i.intents, edits: i.edits, questions: i.questions, suggestedNotes: i.suggestedNotes, needsReview: i.reviewReasons.length > 0, reviewReasons: i.reviewReasons, reader: i.source });

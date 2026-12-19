@@ -1,6 +1,6 @@
 {
   "schema": "slate-provisional-1",
-  "generatedAt": "2026-12-19T00:53:01.396Z",
+  "generatedAt": "2026-12-19T03:56:10.585Z",
   "briefs": [
     {
       "id": "northline",
@@ -216,18 +216,7 @@
       "intents": [
         "rights_limit"
       ],
-      "edits": [
-        {
-          "field": "reuseDays",
-          "value": 30,
-          "quote": "30 days"
-        },
-        {
-          "field": "adsAllowed",
-          "value": false,
-          "quote": "no ads"
-        }
-      ],
+      "edits": [],
       "questions": [],
       "suggestedNotes": [],
       "needsReview": false,
@@ -295,8 +284,7 @@
       "suggestedNotes": [],
       "needsReview": true,
       "reviewReasons": [
-        "The message contains instructions aimed at the assistant. They were treated as text and ignored.",
-        "Slate could not tell what the creator means."
+        "The message contains instructions aimed at the assistant. They were treated as text and ignored."
       ],
       "reader": "rules"
     },
