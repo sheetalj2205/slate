@@ -47,6 +47,14 @@ Owner: Sheetal
 9. Do the full flow on a real phone, including the microphone -> it works
 Result: Steps 1 to 8 Pass in Chrome at phone size, with the rules reader. Step 4 used a fake microphone. Step 9 Not run (needs a real phone)
 
+### 2026-12-19: similar past replies (Adaption search)
+Owner: Arnab
+1. Run `npx vitest run tests/similar-replies.test.ts` -> 12 tests pass (network faked)
+2. GET /api/interpretations/<id>/similar -> up to 3 past replies with their labels, taken only from search results
+3. Unset `SLATE_ADAPTION_EXAMPLES_DATASET` -> no examples and no network call
+4. `npx tsx scripts/eval-examples.ts --sample 100` -> reader 0.994 without examples, 0.987 to 1.000 with: no measured gain, so the reader does not use them yet
+Result: Pass. Dataset `8c5b5ad2-cc0b-4975-b2b4-713f1d28a4fd`; about $0.0004 per search; feature spend about $0.14
+
 ### 2026-12-19: Slack alerts live (webhook)
 Owner: Arnab
 1. Slack app "Slate" with an incoming webhook; URL saved in `.env.local` and in Vercel (production)
