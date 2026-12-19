@@ -45,6 +45,12 @@ describe("what to do next", () => {
 
   it("waits, and lets the manager book the ones who said yes", () => {
     expect(nextStep(facts({ wanted: [ari, maya], ready: [ari], waitingFor: [maya] }))).toMatchObject({ say: "Ari said yes. Waiting for Maya to reply.", main: null, also: "book" });
+    // "I'm interested" is a reply but not a yes, so it isn't "waiting to reply" any more.
+    const [nova, iris, dez] = [person("Nova", "interested"), person("Iris", "sent"), person("Dez", "sent")];
+    expect(nextStep(facts({ waitingFor: [nova, iris, dez] })).say).toBe("Nova is interested but hasn't said yes yet. Waiting for Iris and Dez to reply.");
+    expect(nextStep(facts({ waitingFor: [nova] })).say).toBe("Nova is interested but hasn't said yes yet.");
+    expect(nextStep(facts({ waitingFor: [iris, dez] })).say).toBe("Invites sent. Waiting for Iris and Dez to reply.");
+    expect(nextStep(facts({ wanted: [ari, nova], ready: [ari], waitingFor: [nova] })).say).toBe("Ari said yes. Nova is interested but hasn't said yes yet.");
   });
 
   it("walks through saving the deal, then sharing it", () => {

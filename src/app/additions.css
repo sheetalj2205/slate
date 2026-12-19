@@ -96,3 +96,10 @@
 @media (max-width: 560px) {
   .nav .phone-link { display: none; }
 }
+
+/* ---------- Messages: write to a creator who hasn't said yes ---------- */
+.talk .write-to { margin-top: 12px; }
+.write-to-form { display: grid; gap: 8px; margin-top: 12px; }
+.write-to-form textarea { width: 100%; font: inherit; padding: 12px; border: 1px solid var(--edge); background: var(--white); }
+.write-to-form .go { margin-top: 8px; }
+.write-to-form .link.center { justify-self: center; }

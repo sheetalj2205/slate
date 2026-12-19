@@ -14,6 +14,14 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-19: Interested creators: clearer headline and "Write to" in Messages
+Owner: Arnab
+1. Run `npx vitest run tests/next-step.test.ts` -> pass. With Nova interested and Iris and Dez silent, the headline reads "Nova is interested but hasn't said yes yet. Waiting for Iris and Dez to reply."
+2. On the phone, tap "I'm interested" as Maya. In Slate > Messages > Maya you see "Write to Maya".
+3. Write a message and send it -> "Message sent to Maya." The history says "You wrote to them", and Activity shows offer 02 at the same fee.
+4. Open Maya's link -> "Message from the manager" with the text, the same fee, "Review and accept", and no "What changed" box.
+Result: Pass in the browser.
+
 ### 2026-12-19: Link to the creator's phone from Slate
 Owner: Arnab
 1. Open any deal's Creator team tab -> "Open the creator's phone" sits on the right of the tab row.

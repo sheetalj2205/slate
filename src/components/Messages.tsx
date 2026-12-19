@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { CampaignView, OfferView } from "@/contracts";
 import { formatCents } from "@/lib/money";
 import type { Person } from "./campaignPlan";
 import { Avatar } from "./Icons";
 import { needsReply, statusWords } from "./nextStep";
-import { listNames, timeAgo, type ReviewGroup } from "./replyPlan";
+import { api } from "./api";
+import { listNames, nextOffer, timeAgo, type ReviewGroup } from "./replyPlan";
 import { ReviewCard } from "./ReviewCard";
 
 type Props = {
@@ -35,6 +36,48 @@ function standing(p: Person, o: OfferView): string {
     case "withdrawn": return `${name} dropped out and can't be booked for this deal any more.`;
     default: return `This invite is closed. ${name} can't accept it any more.`;
   }
+}
+
+/** Still deciding: the manager can write to them even when their last message needs no answer. */
+const WRITABLE: OfferView["status"][] = ["sent", "interested", "negotiating"];
+
+/**
+ * Write to a creator who hasn't said yes, such as one who is interested but not ready.
+ * A message reaches a creator only with an offer, so this sends the same offer again with the message.
+ */
+function WriteTo({ campaign, offer, busy, change }: { campaign: CampaignView; offer: OfferView; busy: boolean; change: Props["change"] }) {
+  const name = offer.creatorName;
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState("");
+  const draft = useRef<{ for: string; offer: OfferView } | null>(null);
+  const send = () =>
+    change(async () => {
+      // A retry after a lost connection reuses the same draft, so it can't send two offers.
+      if (draft.current?.for !== offer.id) {
+        const same = nextOffer(offer, []);
+        draft.current = {
+          for: offer.id,
+          offer: await api<OfferView>("/api/offers", "POST", {
+            campaignId: campaign.id, creatorId: offer.creatorId, slotId: offer.slotId, previousOfferId: offer.id, lineItems: same.lineItems, termOverrides: same.terms,
+          }),
+        };
+      }
+      const o = draft.current.offer;
+      await api(`/api/offers/${o.id}/approve`, "POST", { eventKey: `write-${o.id}`, expectedVersion: o.version, message: text.trim() });
+      setText("");
+      setOpen(false);
+      return `Message sent to ${name}.`;
+    });
+  if (!open) return <button className="link write-to" disabled={busy} onClick={() => setOpen(true)}>Write to {name}</button>;
+  return (
+    <div className="answer write-to-form">
+      <label htmlFor={`write-${offer.id}`}>Your message to {name}</label>
+      <textarea id={`write-${offer.id}`} rows={4} value={text} onChange={(e) => setText(e.target.value)} placeholder={`For example: Happy to answer any questions before you decide.`} />
+      <p className="soft">{name} gets the same offer, {formatCents(offer.feeCents)}, with your message. Nothing in it changes, and the old link stops working.</p>
+      <button className="go" disabled={busy || !text.trim()} onClick={send}>{busy ? "Working..." : `Send to ${name}`}</button>
+      <button className="link center" disabled={busy} onClick={() => { setOpen(false); setText(""); }}>Cancel</button>
+    </div>
+  );
 }
 
 export function Messages({ campaign, asked, groups, now, busy, change, children }: Props) {
@@ -81,9 +124,14 @@ export function Messages({ campaign, asked, groups, now, busy, change, children 
               {/* Stays in the page while closed, so a half-written reply is never lost. */}
               <div className="talk" id={`thread-${p.id}`} hidden={!shown}>
                 <ol className="sent-offers soft num">
-                  {sent.map((o, i) => <li key={o.id}>You {i ? "sent a new offer" : "invited them"} at {formatCents(o.feeCents)}, {timeAgo(o.sentAt!, now)}</li>)}
+                  {sent.map((o, i) => <li key={o.id}>{!i ? `You invited them at ${formatCents(o.feeCents)}` : o.feeCents === sent[i - 1].feeCents ? "You wrote to them" : `You sent a new offer at ${formatCents(o.feeCents)}`}, {timeAgo(o.sentAt!, now)}</li>)}
                 </ol>
-                {g ? <ReviewCard campaign={campaign} group={g} busy={busy} change={change} /> : <p className="standing num">{standing(p, p.offer!)}</p>}
+                {g ? <ReviewCard campaign={campaign} group={g} busy={busy} change={change} /> : (
+                  <>
+                    <p className="standing num">{standing(p, p.offer!)}</p>
+                    {WRITABLE.includes(p.offer!.status) && <WriteTo key={p.offer!.id} campaign={campaign} offer={p.offer!} busy={busy} change={change} />}
+                  </>
+                )}
               </div>
             </li>
           );

@@ -132,12 +132,19 @@ export function nextStep(f: Facts): NextStep {
   if (f.toInvite.length) {
     return { at: 1, say: `${plural(f.toInvite.length, "creator")} ${f.toInvite.length === 1 ? "has" : "have"} not been invited yet: ${listNames(f.toInvite.map((p) => p.card.name))}.`, sub: swap, main: "invite" };
   }
-  const waiting = f.waitingFor.length;
-  const who = waiting > 3 ? `${waiting} creators` : listNames(f.waitingFor.map((p) => p.card.name));
+  // "I'm interested" is a reply, but not a yes: say so instead of still waiting for them to reply.
+  const keen = f.waitingFor.filter((p) => p.offer?.status === "interested");
+  const quiet = f.waitingFor.filter((p) => p.offer?.status !== "interested");
+  const who = (ps: Person[]) => (ps.length > 3 ? `${ps.length} creators` : listNames(ps.map((p) => p.card.name)));
   const also = f.ready.length && !f.cannotBook ? ("book" as const) : undefined;
+  const lines = [
+    also ? `${names} said yes.` : keen.length ? "" : "Invites sent.",
+    keen.length ? `${who(keen)} ${keen.length === 1 ? "is" : "are"} interested but ${keen.length === 1 ? "hasn't" : "haven't"} said yes yet.` : "",
+    quiet.length ? `Waiting for ${who(quiet)} to reply.` : "",
+  ];
   return {
     at: 2,
-    say: waiting ? `${also ? `${names} said yes.` : "Invites sent."} Waiting for ${who} to reply.` : "Waiting for creators to reply.",
+    say: f.waitingFor.length ? lines.filter(Boolean).join(" ") : "Waiting for creators to reply.",
     sub: also ? "You can wait, or book who you have now." : swap ?? "You don't need to do anything now. This page updates by itself.",
     main: null,
     also,

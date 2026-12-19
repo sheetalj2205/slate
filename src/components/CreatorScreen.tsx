@@ -171,7 +171,9 @@ export function CreatorScreen({ token }: { token: string }) {
     );
   }
 
-  const { offer, brandName, matchReason, notice, canConfirm, stale, changedFrom, managerMessage, lastMessage } = data;
+  const { offer, brandName, matchReason, notice, canConfirm, stale, managerMessage, lastMessage } = data;
+  // The same offer sent again with a message is not a change: say nothing changed only when something did.
+  const changedFrom = data.changedFrom?.changes.length ? data.changedFrom : null;
   const { terms, status } = offer;
   const fee = formatCents(offer.feeCents);
   const number = String(offer.version).padStart(2, "0");
