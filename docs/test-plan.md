@@ -14,6 +14,14 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-18: empty Next.js app
+Owner: Sheetal
+1. Run `npm run lint` -> no errors
+2. Run `npm run build` -> build finishes
+3. Start the app and open the home page -> it loads and says "Slate"
+4. Run `git check-ignore .env.local` -> the file is ignored
+Result: Pass
+
 ### 2026-12-18: build plan version 3 and repo rules
 Owner: Sheetal
 1. Add up the Northline totals -> $11,900, $11,000, $12,400, $12,000 and $9,200
