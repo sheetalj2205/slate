@@ -256,3 +256,20 @@ export const note = pgTable("note", {
   decidedAt: timestamp("decided_at", { withTimezone: true }),
   createdAt: createdAt(),
 });
+
+/**
+ * API keys for the SDK. Each key acts for one session, like the manager's
+ * cookie. Only a hash is stored; the key is shown once.
+ */
+export const apiKey = pgTable(
+  "api_key",
+  {
+    id: id(),
+    sessionId: text("session_id").notNull().references(() => session.id, { onDelete: "cascade" }),
+    keyHash: text("key_hash").notNull(),
+    label: text("label").notNull(),
+    lastUsedAt: timestamp("last_used_at", { withTimezone: true }),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("api_key_hash").on(t.keyHash)],
+);

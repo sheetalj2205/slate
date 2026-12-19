@@ -12,7 +12,8 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx scripts/migrate.ts",
     "db:test:migrate": "DOTENV_PATH=.env.test tsx scripts/migrate.ts",
-    "examples": "tsx scripts/examples.ts"
+    "examples": "tsx scripts/examples.ts",
+    "sdk:example": "tsx sdk/example.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",

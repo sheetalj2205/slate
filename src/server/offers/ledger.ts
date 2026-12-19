@@ -253,8 +253,28 @@ function nextStatus(current: OfferStatus, intents: Interpretation["intents"]): {
 }
 
 export async function creatorReply(token: string, input: { text: string; channel: string; eventKey: string }) {
+  return replyToOffer(await offerByToken(getDb(), token), input);
+}
+
+/**
+ * A creator's reply that reached the agency some other way, such as email in
+ * its CRM (SDK processReply). It goes to the creator's current offer through
+ * the same path as a reply on the link, so it can never confirm or book.
+ */
+export async function processReply(sessionId: string, input: { campaignId: string; creatorId: string; text: string; channel: string; eventKey: string }) {
   const db = getDb();
-  const o = await offerByToken(db, token);
+  await getCampaignRow(db, sessionId, input.campaignId);
+  const offers = await db.select().from(offer).where(and(eq(offer.campaignId, input.campaignId), eq(offer.creatorId, input.creatorId)));
+  const latest = new Map<string, OfferRow>();
+  for (const o of offers) if (!latest.has(o.threadId) || latest.get(o.threadId)!.version < o.version) latest.set(o.threadId, o);
+  const open = [...latest.values()].filter((o) => o.status !== "draft" && !TERMINAL.includes(o.status as OfferStatus));
+  if (!open.length) throw notFound("An open offer for this creator in this campaign");
+  const current = open.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())[0];
+  return { offerId: current.id, ...(await replyToOffer(current, input)) };
+}
+
+async function replyToOffer(o: OfferRow, input: { text: string; channel: string; eventKey: string }) {
+  const db = getDb();
   if (o.expiresAt && o.expiresAt < new Date() && !["said_yes", "booked", "standby"].includes(o.status)) {
     // Keep the reply recoverable for the manager, but refuse the action.
     await db.insert(message).values({ offerId: o.id, offerVersion: o.version, text: input.text, channel: input.channel, uniqueKey: `reply:${input.eventKey}` }).onConflictDoNothing();

@@ -14,6 +14,14 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-18: TypeScript SDK and API keys
+Owner: Arnab
+1. Start the app, then run `npm run sdk:example` -> best three for $11,900, "What if Maya asks $5,000?" gives $11,600, and Maya's emailed reply reads as counter + question
+2. Call any route with `Authorization: Bearer slk_nope` -> 401 "This API key is not valid."
+3. Call `POST /api/keys` with only a key, no cookie -> refused. A key cannot make more keys
+4. Send "Yes, I confirm. Book me!" through `processReply` -> the offer is not marked as said yes, and nobody is booked
+Result: Pass (`npm test`: 50 tests; example run against `next start`)
+
 ### 2026-12-18: brand team view and creator notes
 Owner: Arnab
 1. Creator replies "I never do paid ads, by the way." -> one suggested note, no status change, nothing saved

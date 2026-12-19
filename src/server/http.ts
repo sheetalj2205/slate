@@ -1,12 +1,23 @@
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { NextResponse } from "next/server";
 import { unstable_rethrow } from "next/navigation";
 import { ZodError, type z } from "zod";
 import { ApiFailure } from "./errors";
+import { sessionForApiKey } from "./apiKeys";
 
 export const SESSION_COOKIE = "slate_session";
 
+/**
+ * The session a request acts for: an SDK API key ("Authorization: Bearer
+ * slk_...") or the app's session cookie.
+ */
 export async function sessionId(): Promise<string> {
+  const auth = (await headers()).get("authorization");
+  if (auth?.toLowerCase().startsWith("bearer ")) {
+    const fromKey = await sessionForApiKey(auth.slice(7).trim());
+    if (!fromKey) throw new ApiFailure(401, "forbidden", "This API key is not valid.");
+    return fromKey;
+  }
   const id = (await cookies()).get(SESSION_COOKIE)?.value;
   if (!id) throw new ApiFailure(401, "forbidden", "No demo session. Call POST /api/session/reset first.");
   return id;

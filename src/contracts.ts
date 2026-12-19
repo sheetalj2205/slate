@@ -662,3 +662,22 @@ export const BrandTeamView = z.object({
   generatedAt: z.string(),
 });
 export type BrandTeamView = z.infer<typeof BrandTeamView>;
+
+// ---------- SDK ----------
+
+/** POST /api/replies (SDK processReply). Never confirms or books. */
+export const ProcessReplyRequest = z.object({
+  campaignId: z.string(),
+  creatorId: z.string(),
+  text: z.string().min(1).max(4000),
+  channel: z.enum(["text", "email", "voice"]).default("email"),
+  eventKey: z.string().min(8),
+});
+export type ProcessReplyRequest = z.input<typeof ProcessReplyRequest>;
+export const ProcessReplyResponse = z.object({
+  offerId: z.string(),
+  interpretationId: z.string(),
+  interpretation: Interpretation,
+  status: OfferStatus,
+});
+export type ProcessReplyResponse = z.infer<typeof ProcessReplyResponse>;

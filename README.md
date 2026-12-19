@@ -21,6 +21,24 @@
 2. `npm run arena`: writes `arena/answers.json` (provisional format until the organizer shares theirs)
 3. `npm run examples`: writes one Northline response per route to [docs/examples](docs/examples)
 
+**Use the SDK (about 2 minutes)**
+
+1. Start the app: `npm run dev`
+2. In a second terminal, run the example: `npm run sdk:example`
+3. It makes a demo API key for you. To use your own, set `SLATE_API_KEY` (from `POST /api/keys`).
+
+```ts
+import { Slate } from "./sdk/slate";
+
+const slate = new Slate({ apiKey: process.env.SLATE_API_KEY!, baseUrl: "http://localhost:3000" });
+const campaign = await slate.importCampaign({ crmDealId: "NL-2027-014" });
+const { best } = await slate.optimize(campaign.id);
+const reply = await slate.processReply({ campaignId: campaign.id, creatorId: best!.picks[1].creatorId, text: "Yes if it's $4.8k. Does that include ads?" });
+// reply.interpretation.intents -> ["counter", "question"]. A reply never counts as a yes.
+```
+
+Methods: `importCampaign`, `optimize`, `processReply`, `whatIf`, `saveOptions`, `status`, `brandTeam`, `createOffer` and `approveOffer`. Each one calls one API route. None of them can confirm or book.
+
 **Check your work before you push:** `npm run lint`, `npm run build` and `npm test`
 
 **Where things are**
