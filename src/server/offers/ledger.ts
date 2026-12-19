@@ -8,6 +8,7 @@ import { FINAL_CHOICE_NOTICE } from "@/contracts";
 import { formatCents } from "@/lib/money";
 import { ApiFailure, conflict, invalid, notFound, stale } from "../errors";
 import { interpretReply } from "../ai/replyReader";
+import { memoryFor } from "../creatorMemory";
 import { missingTerms, toOfferView, getCampaignRow, TERMINAL, type OfferRow } from "../state";
 import { REUSE_FEE_CENTS } from "@/db/northline";
 import { alertReplyAfterCommit } from "../notify/slack";
@@ -298,8 +299,9 @@ async function replyToOffer(o: OfferRow, input: { text: string; channel: string;
   const versions = await db.select().from(offer).where(eq(offer.threadId, o.threadId));
   const currentVersion = Math.max(...versions.map((v) => v.version));
   const [camp] = await db.select().from(campaign).where(eq(campaign.id, o.campaignId));
+  const creatorNotes = await memoryFor(db, o.creatorId);
   const reading = await interpretReply(
-    { messageId: msg.id, offerId: o.id, offerVersion: o.version, text: input.text, channel: input.channel, terms: o.terms, feeCents: o.feeCents, brandName: camp.brief.brand.value ?? camp.name, alreadySaidYes: o.saidYesAt != null },
+    { messageId: msg.id, offerId: o.id, offerVersion: o.version, text: input.text, channel: input.channel, terms: o.terms, feeCents: o.feeCents, brandName: camp.brief.brand.value ?? camp.name, alreadySaidYes: o.saidYesAt != null, creatorNotes },
     currentVersion,
   );
 
