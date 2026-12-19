@@ -1,0 +1,665 @@
+{
+  "id": "11ac27ac-88e4-4bf7-9a5e-815d237ab01a",
+  "name": "Northline Ridge launch",
+  "briefText": "Northline is launching the Ridge trail running shoe in the US.\nWe need two Instagram Reels and one TikTok, posted by February 15, 2027.\nApproved all-in budget: $12,000.\nCreators may allow 30 days of US organic reuse. Paid ads and exclusivity are not included.\nShow the lacing system on a short run. Northline's brand team approves the content.",
+  "brief": {
+    "brand": {
+      "value": "Northline",
+      "source": "Northline is"
+    },
+    "reuse": {
+      "value": {
+        "days": 30,
+        "channels": [
+          "organic social"
+        ],
+        "startDate": "2027-02-15",
+        "territory": "US"
+      },
+      "source": "Creators may allow 30 days of US organic reuse. Paid ads and exclusivity are not included."
+    },
+    "slots": {
+      "value": [
+        {
+          "count": 2,
+          "platform": "instagram",
+          "deliverable": "1 Instagram Reel"
+        },
+        {
+          "count": 1,
+          "platform": "tiktok",
+          "deliverable": "1 TikTok video"
+        }
+      ],
+      "source": "two Instagram Reels; one TikTok"
+    },
+    "missing": [],
+    "capCents": {
+      "value": 1200000,
+      "source": "Approved all-in budget: $12,000."
+    },
+    "category": {
+      "value": "running, footwear",
+      "source": "Northline is launching the Ridge trail running shoe in the US."
+    },
+    "deadline": {
+      "value": "2027-02-15",
+      "source": "We need two Instagram Reels and one TikTok, posted by February 15, 2027."
+    },
+    "adsAllowed": {
+      "value": false,
+      "source": "Creators may allow 30 days of US organic reuse. Paid ads and exclusivity are not included."
+    },
+    "capIsRange": false,
+    "exclusivity": {
+      "value": "None",
+      "source": "Creators may allow 30 days of US organic reuse. Paid ads and exclusivity are not included."
+    },
+    "audienceMarket": {
+      "value": "US",
+      "source": "Northline is launching the Ridge trail running shoe in the US."
+    }
+  },
+  "currency": "USD",
+  "slots": [
+    {
+      "id": "f0fd6a09-f23b-4652-bfbd-16600ce034f2",
+      "platform": "instagram",
+      "deliverable": "1 Instagram Reel",
+      "postDate": "2027-02-12",
+      "bookedOfferId": null
+    },
+    {
+      "id": "bb9887d5-ff69-4cd6-a85d-e3a908d51b39",
+      "platform": "instagram",
+      "deliverable": "1 Instagram Reel",
+      "postDate": "2027-02-12",
+      "bookedOfferId": null
+    },
+    {
+      "id": "ed4f0401-1511-4b74-8fc2-402aa8cffe9d",
+      "platform": "tiktok",
+      "deliverable": "1 TikTok video",
+      "postDate": "2027-02-12",
+      "bookedOfferId": null
+    }
+  ],
+  "creators": [
+    {
+      "id": "e362f79b-fa10-4897-bc76-369f330b3b29",
+      "name": "Ari",
+      "handle": "@ari.runs",
+      "bio": "Trail runner in Colorado. Shoe reviews and race-day vlogs.",
+      "platforms": [
+        "instagram"
+      ],
+      "niches": [
+        "running",
+        "outdoors"
+      ],
+      "audienceMarket": "US",
+      "minFeeCents": 300000,
+      "quoteCents": 340000,
+      "workSample": {
+        "title": "Trail shoe test on a wet descent",
+        "url": "https://example.com/ari/trail-shoe-test",
+        "format": "reel"
+      }
+    },
+    {
+      "id": "f2cdf5c9-b035-4671-9968-4ab7c46d5bb1",
+      "name": "Maya",
+      "handle": "@maya.miles",
+      "bio": "Marathoner and coach. Honest gear reviews.",
+      "platforms": [
+        "instagram"
+      ],
+      "niches": [
+        "running"
+      ],
+      "audienceMarket": "US",
+      "minFeeCents": 400000,
+      "quoteCents": 420000,
+      "workSample": {
+        "title": "Trail shoe review: fit and grip",
+        "url": "https://example.com/maya/trail-shoe-review",
+        "format": "reel"
+      }
+    },
+    {
+      "id": "0d2b76a5-5b44-4af7-8101-04d7215a5dba",
+      "name": "Jo",
+      "handle": "@jo.trails",
+      "bio": "Ultra runner. Long days in the mountains.",
+      "platforms": [
+        "tiktok"
+      ],
+      "niches": [
+        "running",
+        "hiking"
+      ],
+      "audienceMarket": "US",
+      "minFeeCents": 300000,
+      "quoteCents": 330000,
+      "workSample": {
+        "title": "50k race morning routine",
+        "url": "https://example.com/jo/50k-morning",
+        "format": "tiktok_video"
+      }
+    },
+    {
+      "id": "a9d7dd88-5735-46bd-9590-8d181d956961",
+      "name": "Lee",
+      "handle": "@lee.strides",
+      "bio": "Weekend runner. Easy-pace vlogs and city routes.",
+      "platforms": [
+        "tiktok"
+      ],
+      "niches": [
+        "running"
+      ],
+      "audienceMarket": "US",
+      "minFeeCents": 280000,
+      "quoteCents": 320000,
+      "workSample": {
+        "title": "Sunday long run vlog",
+        "url": "https://example.com/lee/long-run-vlog",
+        "format": "tiktok_video"
+      }
+    },
+    {
+      "id": "7ff8b9b6-2f0a-43ea-863d-9a7148377335",
+      "name": "Sam",
+      "handle": "@sam.sprints",
+      "bio": "Track and road runner. Short, punchy running tutorials.",
+      "platforms": [
+        "tiktok"
+      ],
+      "niches": [
+        "running",
+        "fitness"
+      ],
+      "audienceMarket": "US",
+      "minFeeCents": 250000,
+      "quoteCents": 270000,
+      "workSample": {
+        "title": "10-minute running warm-up",
+        "url": "https://example.com/sam/running-warmup",
+        "format": "tiktok_video"
+      }
+    },
+    {
+      "id": "d6ee4869-43f4-4150-a358-3ff279013852",
+      "name": "Nia",
+      "handle": "@nia.outdoors",
+      "bio": "Hiker and camper. Boots, packs and trail food.",
+      "platforms": [
+        "instagram"
+      ],
+      "niches": [
+        "hiking",
+        "outdoors"
+      ],
+      "audienceMarket": "US",
+      "minFeeCents": 350000,
+      "quoteCents": 390000,
+      "workSample": {
+        "title": "Breaking in hiking boots",
+        "url": "https://example.com/nia/hiking-boots",
+        "format": "reel"
+      }
+    },
+    {
+      "id": "b57a5c6a-92ef-4198-a1a6-ecb0e6cc4708",
+      "name": "Rex",
+      "handle": "@rex.lifts",
+      "bio": "Strength coach who runs on weekends.",
+      "platforms": [
+        "instagram"
+      ],
+      "niches": [
+        "fitness",
+        "running"
+      ],
+      "audienceMarket": "US",
+      "minFeeCents": 250000,
+      "quoteCents": 300000,
+      "workSample": {
+        "title": "Leg day to long run",
+        "url": "https://example.com/rex/leg-day",
+        "format": "reel"
+      }
+    }
+  ],
+  "offers": [
+    {
+      "id": "f7713a7a-1249-41aa-aaa4-39ff3b2d45c7",
+      "campaignId": "11ac27ac-88e4-4bf7-9a5e-815d237ab01a",
+      "slotId": "f0fd6a09-f23b-4652-bfbd-16600ce034f2",
+      "creatorId": "e362f79b-fa10-4897-bc76-369f330b3b29",
+      "creatorName": "Ari",
+      "version": 1,
+      "kind": "firm",
+      "status": "said_yes",
+      "statusLabel": "Said yes",
+      "needsReview": false,
+      "feeCents": 340000,
+      "terms": {
+        "reuse": {
+          "days": 30,
+          "channels": [
+            "organic social"
+          ],
+          "startDate": "2027-02-12",
+          "territory": "US"
+        },
+        "approver": "Northline brand team",
+        "currency": "USD",
+        "postDate": "2027-02-12",
+        "lineItems": [
+          {
+            "label": "Post",
+            "amountCents": 260000
+          },
+          {
+            "label": "Reuse",
+            "amountCents": 80000
+          }
+        ],
+        "revisions": 1,
+        "adsAllowed": false,
+        "disclosure": "#ad in the caption and the platform's paid-partnership label",
+        "deliverable": "1 Instagram Reel",
+        "exclusivity": "None",
+        "cancellation": "50% fee if Northline cancels after the content is approved",
+        "editsAllowed": "Northline may request one round of edits. The creator keeps the final cut.",
+        "paymentTrigger": "Paid within 30 days of the approved post going live"
+      },
+      "missingTerms": [],
+      "expiresAt": "2026-12-22T00:09:11.296Z",
+      "sentAt": "2026-12-19T00:09:11.296Z"
+    },
+    {
+      "id": "01bc3ddc-1e37-4408-bf90-9bce8ee1dc47",
+      "campaignId": "11ac27ac-88e4-4bf7-9a5e-815d237ab01a",
+      "slotId": "bb9887d5-ff69-4cd6-a85d-e3a908d51b39",
+      "creatorId": "f2cdf5c9-b035-4671-9968-4ab7c46d5bb1",
+      "creatorName": "Maya",
+      "version": 1,
+      "kind": "firm",
+      "status": "negotiating",
+      "statusLabel": "Terms pending",
+      "needsReview": true,
+      "feeCents": 420000,
+      "terms": {
+        "reuse": {
+          "days": 30,
+          "channels": [
+            "organic social"
+          ],
+          "startDate": "2027-02-12",
+          "territory": "US"
+        },
+        "approver": "Northline brand team",
+        "currency": "USD",
+        "postDate": "2027-02-12",
+        "lineItems": [
+          {
+            "label": "Post",
+            "amountCents": 340000
+          },
+          {
+            "label": "Reuse",
+            "amountCents": 80000
+          }
+        ],
+        "revisions": 1,
+        "adsAllowed": false,
+        "disclosure": "#ad in the caption and the platform's paid-partnership label",
+        "deliverable": "1 Instagram Reel",
+        "exclusivity": "None",
+        "cancellation": "50% fee if Northline cancels after the content is approved",
+        "editsAllowed": "Northline may request one round of edits. The creator keeps the final cut.",
+        "paymentTrigger": "Paid within 30 days of the approved post going live"
+      },
+      "missingTerms": [],
+      "expiresAt": "2026-12-22T00:09:11.315Z",
+      "sentAt": "2026-12-19T00:09:11.315Z"
+    },
+    {
+      "id": "f5dc1ec6-042f-4f03-9186-831dd229b9af",
+      "campaignId": "11ac27ac-88e4-4bf7-9a5e-815d237ab01a",
+      "slotId": "ed4f0401-1511-4b74-8fc2-402aa8cffe9d",
+      "creatorId": "0d2b76a5-5b44-4af7-8101-04d7215a5dba",
+      "creatorName": "Jo",
+      "version": 1,
+      "kind": "firm",
+      "status": "declined",
+      "statusLabel": "Declined",
+      "needsReview": false,
+      "feeCents": 330000,
+      "terms": {
+        "reuse": {
+          "days": 30,
+          "channels": [
+            "organic social"
+          ],
+          "startDate": "2027-02-12",
+          "territory": "US"
+        },
+        "approver": "Northline brand team",
+        "currency": "USD",
+        "postDate": "2027-02-12",
+        "lineItems": [
+          {
+            "label": "Post",
+            "amountCents": 250000
+          },
+          {
+            "label": "Reuse",
+            "amountCents": 80000
+          }
+        ],
+        "revisions": 1,
+        "adsAllowed": false,
+        "disclosure": "#ad in the caption and the platform's paid-partnership label",
+        "deliverable": "1 TikTok video",
+        "exclusivity": "None",
+        "cancellation": "50% fee if Northline cancels after the content is approved",
+        "editsAllowed": "Northline may request one round of edits. The creator keeps the final cut.",
+        "paymentTrigger": "Paid within 30 days of the approved post going live"
+      },
+      "missingTerms": [],
+      "expiresAt": "2026-12-22T00:09:11.328Z",
+      "sentAt": "2026-12-19T00:09:11.328Z"
+    },
+    {
+      "id": "feea87ff-a0d2-4c50-8fc0-ff9a393067d7",
+      "campaignId": "11ac27ac-88e4-4bf7-9a5e-815d237ab01a",
+      "slotId": "ed4f0401-1511-4b74-8fc2-402aa8cffe9d",
+      "creatorId": "7ff8b9b6-2f0a-43ea-863d-9a7148377335",
+      "creatorName": "Sam",
+      "version": 1,
+      "kind": "firm",
+      "status": "said_yes",
+      "statusLabel": "Said yes",
+      "needsReview": false,
+      "feeCents": 270000,
+      "terms": {
+        "reuse": {
+          "days": 30,
+          "channels": [
+            "organic social"
+          ],
+          "startDate": "2027-02-12",
+          "territory": "US"
+        },
+        "approver": "Northline brand team",
+        "currency": "USD",
+        "postDate": "2027-02-12",
+        "lineItems": [
+          {
+            "label": "Post",
+            "amountCents": 190000
+          },
+          {
+            "label": "Reuse",
+            "amountCents": 80000
+          }
+        ],
+        "revisions": 1,
+        "adsAllowed": false,
+        "disclosure": "#ad in the caption and the platform's paid-partnership label",
+        "deliverable": "1 TikTok video",
+        "exclusivity": "None",
+        "cancellation": "50% fee if Northline cancels after the content is approved",
+        "editsAllowed": "Northline may request one round of edits. The creator keeps the final cut.",
+        "paymentTrigger": "Paid within 30 days of the approved post going live"
+      },
+      "missingTerms": [],
+      "expiresAt": "2026-12-22T00:09:11.340Z",
+      "sentAt": "2026-12-19T00:09:11.340Z"
+    },
+    {
+      "id": "43a99454-a56d-4774-8272-f1432d138fb7",
+      "campaignId": "11ac27ac-88e4-4bf7-9a5e-815d237ab01a",
+      "slotId": "ed4f0401-1511-4b74-8fc2-402aa8cffe9d",
+      "creatorId": "a9d7dd88-5735-46bd-9590-8d181d956961",
+      "creatorName": "Lee",
+      "version": 1,
+      "kind": "firm",
+      "status": "said_yes",
+      "statusLabel": "Said yes",
+      "needsReview": false,
+      "feeCents": 320000,
+      "terms": {
+        "reuse": {
+          "days": 30,
+          "channels": [
+            "organic social"
+          ],
+          "startDate": "2027-02-12",
+          "territory": "US"
+        },
+        "approver": "Northline brand team",
+        "currency": "USD",
+        "postDate": "2027-02-12",
+        "lineItems": [
+          {
+            "label": "Post",
+            "amountCents": 240000
+          },
+          {
+            "label": "Reuse",
+            "amountCents": 80000
+          }
+        ],
+        "revisions": 1,
+        "adsAllowed": false,
+        "disclosure": "#ad in the caption and the platform's paid-partnership label",
+        "deliverable": "1 TikTok video",
+        "exclusivity": "None",
+        "cancellation": "50% fee if Northline cancels after the content is approved",
+        "editsAllowed": "Northline may request one round of edits. The creator keeps the final cut.",
+        "paymentTrigger": "Paid within 30 days of the approved post going live"
+      },
+      "missingTerms": [],
+      "expiresAt": "2026-12-22T00:09:11.351Z",
+      "sentAt": "2026-12-19T00:09:11.351Z"
+    },
+    {
+      "id": "c163e2ed-c885-4773-8085-2d4307e267be",
+      "campaignId": "11ac27ac-88e4-4bf7-9a5e-815d237ab01a",
+      "slotId": "bb9887d5-ff69-4cd6-a85d-e3a908d51b39",
+      "creatorId": "d6ee4869-43f4-4150-a358-3ff279013852",
+      "creatorName": "Nia",
+      "version": 1,
+      "kind": "firm",
+      "status": "sent",
+      "statusLabel": "Invited",
+      "needsReview": false,
+      "feeCents": 390000,
+      "terms": {
+        "reuse": {
+          "days": 30,
+          "channels": [
+            "organic social"
+          ],
+          "startDate": "2027-02-12",
+          "territory": "US"
+        },
+        "approver": "Northline brand team",
+        "currency": "USD",
+        "postDate": "2027-02-12",
+        "lineItems": [
+          {
+            "label": "Post",
+            "amountCents": 310000
+          },
+          {
+            "label": "Reuse",
+            "amountCents": 80000
+          }
+        ],
+        "revisions": 1,
+        "adsAllowed": false,
+        "disclosure": "#ad in the caption and the platform's paid-partnership label",
+        "deliverable": "1 Instagram Reel",
+        "exclusivity": "None",
+        "cancellation": "50% fee if Northline cancels after the content is approved",
+        "editsAllowed": "Northline may request one round of edits. The creator keeps the final cut.",
+        "paymentTrigger": "Paid within 30 days of the approved post going live"
+      },
+      "missingTerms": [],
+      "expiresAt": "2026-12-22T00:09:11.362Z",
+      "sentAt": "2026-12-19T00:09:11.362Z"
+    }
+  ],
+  "money": {
+    "capCents": 1200000,
+    "capConfirmed": true,
+    "fixedCostsCents": 100000,
+    "projectedCents": 1090000,
+    "setAsideCents": 0,
+    "remainingCents": 10000
+  },
+  "reviewItems": [
+    {
+      "interpretationId": "239fc89f-a604-40bc-a80e-effdbbdfac52",
+      "offerId": "01bc3ddc-1e37-4408-bf90-9bce8ee1dc47",
+      "creatorName": "Maya",
+      "messageText": "Yes if it's $4.8k. Does that include ads?",
+      "intents": [
+        "counter",
+        "question"
+      ],
+      "reviewReasons": [],
+      "draftReply": "Hi Maya, we can offer $4,800 for the 1 Instagram Reel and 30 days of US organic social reuse. That excludes paid ads and access to your account. The 2027-02-12 post date stays the same. Would you review the updated breakdown and confirm if it works? The manager makes the final choice. You are booked only when you get a booking message."
+    }
+  ],
+  "outbox": [
+    {
+      "id": "5c48b2e1-1fcd-4e2f-b535-1c2da76c5218",
+      "offerId": "f7713a7a-1249-41aa-aaa4-39ff3b2d45c7",
+      "creatorName": "Ari",
+      "kind": "invite",
+      "body": "Hi Ari, here is offer 01: 1 Instagram Reel for $3,400. Review it here: /o/99W4puWu-ws9W3UMyGQG48PcWHOJk53F. The manager makes the final choice. You are booked only when you get a booking message.",
+      "status": "queued",
+      "cancelReason": null,
+      "createdAt": "2026-12-19T00:09:11.299Z"
+    },
+    {
+      "id": "9e5c83f0-dba0-46e1-a1db-397e0a61877d",
+      "offerId": "f7713a7a-1249-41aa-aaa4-39ff3b2d45c7",
+      "creatorName": "Ari",
+      "kind": "reminder",
+      "body": "Hi Ari, a reminder about your offer: /o/99W4puWu-ws9W3UMyGQG48PcWHOJk53F. The manager makes the final choice. You are booked only when you get a booking message.",
+      "status": "cancelled",
+      "cancelReason": "Creator confirmed",
+      "createdAt": "2026-12-19T00:09:11.299Z"
+    },
+    {
+      "id": "bbd21833-8151-4f37-8590-1e28ac8153d6",
+      "offerId": "01bc3ddc-1e37-4408-bf90-9bce8ee1dc47",
+      "creatorName": "Maya",
+      "kind": "invite",
+      "body": "Hi Maya, here is offer 01: 1 Instagram Reel for $4,200. Review it here: /o/jOeWEZ_eFrdUS2ucMoEfcF8tOd803FcF. The manager makes the final choice. You are booked only when you get a booking message.",
+      "status": "queued",
+      "cancelReason": null,
+      "createdAt": "2026-12-19T00:09:11.321Z"
+    },
+    {
+      "id": "78c46696-b294-4a9b-b0e2-841090f6a9f5",
+      "offerId": "01bc3ddc-1e37-4408-bf90-9bce8ee1dc47",
+      "creatorName": "Maya",
+      "kind": "reminder",
+      "body": "Hi Maya, a reminder about your offer: /o/jOeWEZ_eFrdUS2ucMoEfcF8tOd803FcF. The manager makes the final choice. You are booked only when you get a booking message.",
+      "status": "cancelled",
+      "cancelReason": "Creator replied",
+      "createdAt": "2026-12-19T00:09:11.321Z"
+    },
+    {
+      "id": "200d162a-aa7b-48c9-b5fc-2a7c280cb364",
+      "offerId": "f5dc1ec6-042f-4f03-9186-831dd229b9af",
+      "creatorName": "Jo",
+      "kind": "invite",
+      "body": "Hi Jo, here is offer 01: 1 TikTok video for $3,300. Review it here: /o/Qf_eWjOhiuJ6dmi3hz5vumLxIOrQqCtb. The manager makes the final choice. You are booked only when you get a booking message.",
+      "status": "cancelled",
+      "cancelReason": "Offer declined",
+      "createdAt": "2026-12-19T00:09:11.334Z"
+    },
+    {
+      "id": "a9a6ed57-e67f-4a83-97ca-e3c1d9e50213",
+      "offerId": "f5dc1ec6-042f-4f03-9186-831dd229b9af",
+      "creatorName": "Jo",
+      "kind": "reminder",
+      "body": "Hi Jo, a reminder about your offer: /o/Qf_eWjOhiuJ6dmi3hz5vumLxIOrQqCtb. The manager makes the final choice. You are booked only when you get a booking message.",
+      "status": "cancelled",
+      "cancelReason": "Creator replied",
+      "createdAt": "2026-12-19T00:09:11.334Z"
+    },
+    {
+      "id": "130a4c46-2859-4ce3-a014-973c7e23f7ee",
+      "offerId": "feea87ff-a0d2-4c50-8fc0-ff9a393067d7",
+      "creatorName": "Sam",
+      "kind": "reminder",
+      "body": "Hi Sam, a reminder about your offer: /o/0p3pwX5dQ_Ts2Wxr5FJWuPsnQm-gQ1PS. The manager makes the final choice. You are booked only when you get a booking message.",
+      "status": "cancelled",
+      "cancelReason": "Creator confirmed",
+      "createdAt": "2026-12-19T00:09:11.347Z"
+    },
+    {
+      "id": "3e74a4bd-51ad-4dc9-a78a-3ad9ea4efb42",
+      "offerId": "feea87ff-a0d2-4c50-8fc0-ff9a393067d7",
+      "creatorName": "Sam",
+      "kind": "invite",
+      "body": "Hi Sam, here is offer 01: 1 TikTok video for $2,700. Review it here: /o/0p3pwX5dQ_Ts2Wxr5FJWuPsnQm-gQ1PS. The manager makes the final choice. You are booked only when you get a booking message.",
+      "status": "queued",
+      "cancelReason": null,
+      "createdAt": "2026-12-19T00:09:11.347Z"
+    },
+    {
+      "id": "61494d32-f248-47d8-b6c2-b472d691ec69",
+      "offerId": "43a99454-a56d-4774-8272-f1432d138fb7",
+      "creatorName": "Lee",
+      "kind": "reminder",
+      "body": "Hi Lee, a reminder about your offer: /o/vOV4hr9Op5J1YhbCCiWCp_GKAWpvf2t2. The manager makes the final choice. You are booked only when you get a booking message.",
+      "status": "cancelled",
+      "cancelReason": "Creator confirmed",
+      "createdAt": "2026-12-19T00:09:11.358Z"
+    },
+    {
+      "id": "ebb9a8cc-7de2-47f6-94b4-a2e3786a2dff",
+      "offerId": "43a99454-a56d-4774-8272-f1432d138fb7",
+      "creatorName": "Lee",
+      "kind": "invite",
+      "body": "Hi Lee, here is offer 01: 1 TikTok video for $3,200. Review it here: /o/vOV4hr9Op5J1YhbCCiWCp_GKAWpvf2t2. The manager makes the final choice. You are booked only when you get a booking message.",
+      "status": "queued",
+      "cancelReason": null,
+      "createdAt": "2026-12-19T00:09:11.358Z"
+    },
+    {
+      "id": "ce7e380f-2299-40fe-9c9b-12ac37ed6c74",
+      "offerId": "c163e2ed-c885-4773-8085-2d4307e267be",
+      "creatorName": "Nia",
+      "kind": "reminder",
+      "body": "Hi Nia, a reminder about your offer: /o/sFyBA-_yWQNGJi8ucUZ9okJbX0-sHiJ6. The manager makes the final choice. You are booked only when you get a booking message.",
+      "status": "queued",
+      "cancelReason": null,
+      "createdAt": "2026-12-19T00:09:11.370Z"
+    },
+    {
+      "id": "247c9cd9-2a49-422d-847e-4fd226f6ebe2",
+      "offerId": "c163e2ed-c885-4773-8085-2d4307e267be",
+      "creatorName": "Nia",
+      "kind": "invite",
+      "body": "Hi Nia, here is offer 01: 1 Instagram Reel for $3,900. Review it here: /o/sFyBA-_yWQNGJi8ucUZ9okJbX0-sHiJ6. The manager makes the final choice. You are booked only when you get a booking message.",
+      "status": "queued",
+      "cancelReason": null,
+      "createdAt": "2026-12-19T00:09:11.370Z"
+    }
+  ],
+  "pinnedCreatorIds": [],
+  "excludedCreatorIds": [],
+  "exportStale": false
+}

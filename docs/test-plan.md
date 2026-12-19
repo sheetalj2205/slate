@@ -14,6 +14,15 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-18: backend first cut (database, solver, readers, offers, booking, API, Arena)
+Owner: Arnab
+1. Run `npm test` -> 33 tests pass, covering tests 01 to 10 and 13
+2. Northline after Maya's counter and Jo's decline -> Ari, Maya and Sam, $11,900
+3. What if Maya asks $4,900 -> she stays at $12,000. At $5,000 -> Ari, Nia and Sam, $11,000
+4. Sam leaves after booking -> $9,200 used, $2,800 left, "$400 over with Lee", Lee stays on standby, brand view stale
+5. Run `npm run lint`, `npm run build` and `npm run arena` -> no errors, `arena/answers.json` written
+Result: Pass. Not built yet: CRM import, save-the-deal options, brand team view, notes, SDK (test 11, 12 brand-team part, 14).
+
 ### 2026-12-18: empty Next.js app
 Owner: Sheetal
 1. Run `npm run lint` -> no errors

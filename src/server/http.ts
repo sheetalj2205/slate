@@ -1,0 +1,43 @@
+import { cookies } from "next/headers";
+import { NextResponse } from "next/server";
+import { ZodError, type z } from "zod";
+import { ApiFailure } from "./errors";
+
+export const SESSION_COOKIE = "slate_session";
+
+export async function sessionId(): Promise<string> {
+  const id = (await cookies()).get(SESSION_COOKIE)?.value;
+  if (!id) throw new ApiFailure(401, "forbidden", "No demo session. Call POST /api/session/reset first.");
+  return id;
+}
+
+export async function body<T extends z.ZodTypeAny>(req: Request, schema: T): Promise<z.infer<T>> {
+  let json: unknown;
+  try {
+    json = await req.json();
+  } catch {
+    throw new ApiFailure(400, "bad_request", "Body must be JSON.");
+  }
+  return schema.parse(json);
+}
+
+/** Wraps a route so failures come back as the shared error shape. */
+export function route<A extends unknown[]>(fn: (...args: A) => Promise<unknown>) {
+  return async (...args: A) => {
+    try {
+      const result = await fn(...args);
+      return result instanceof Response ? result : NextResponse.json(result);
+    } catch (err) {
+      if (err instanceof ApiFailure) {
+        return NextResponse.json({ error: { code: err.code, message: err.message }, latest: err.latest }, { status: err.status });
+      }
+      if (err instanceof ZodError) {
+        return NextResponse.json({ error: { code: "bad_request", message: err.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ") } }, { status: 400 });
+      }
+      console.error(err);
+      return NextResponse.json({ error: { code: "conflict", message: "Something went wrong. Your input was not lost; try again." } }, { status: 500 });
+    }
+  };
+}
+
+export type Ctx<P> = { params: Promise<P> };

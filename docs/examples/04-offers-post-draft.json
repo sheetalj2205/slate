@@ -1,0 +1,47 @@
+{
+  "id": "f7713a7a-1249-41aa-aaa4-39ff3b2d45c7",
+  "campaignId": "11ac27ac-88e4-4bf7-9a5e-815d237ab01a",
+  "slotId": "f0fd6a09-f23b-4652-bfbd-16600ce034f2",
+  "creatorId": "e362f79b-fa10-4897-bc76-369f330b3b29",
+  "creatorName": "Ari",
+  "version": 1,
+  "kind": "firm",
+  "status": "draft",
+  "statusLabel": "Suggested",
+  "needsReview": false,
+  "feeCents": 340000,
+  "terms": {
+    "reuse": {
+      "days": 30,
+      "channels": [
+        "organic social"
+      ],
+      "startDate": "2027-02-12",
+      "territory": "US"
+    },
+    "approver": "Northline brand team",
+    "currency": "USD",
+    "postDate": "2027-02-12",
+    "lineItems": [
+      {
+        "label": "Post",
+        "amountCents": 260000
+      },
+      {
+        "label": "Reuse",
+        "amountCents": 80000
+      }
+    ],
+    "revisions": 1,
+    "adsAllowed": false,
+    "disclosure": "#ad in the caption and the platform's paid-partnership label",
+    "deliverable": "1 Instagram Reel",
+    "exclusivity": "None",
+    "cancellation": "50% fee if Northline cancels after the content is approved",
+    "editsAllowed": "Northline may request one round of edits. The creator keeps the final cut.",
+    "paymentTrigger": "Paid within 30 days of the approved post going live"
+  },
+  "missingTerms": [],
+  "expiresAt": null,
+  "sentAt": null
+}

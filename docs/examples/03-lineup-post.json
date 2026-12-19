@@ -1,0 +1,408 @@
+{
+  "invite": [
+    {
+      "creatorId": "e362f79b-fa10-4897-bc76-369f330b3b29",
+      "creatorName": "Ari",
+      "role": "pick",
+      "platform": "instagram"
+    },
+    {
+      "creatorId": "f2cdf5c9-b035-4671-9968-4ab7c46d5bb1",
+      "creatorName": "Maya",
+      "role": "pick",
+      "platform": "instagram"
+    },
+    {
+      "creatorId": "0d2b76a5-5b44-4af7-8101-04d7215a5dba",
+      "creatorName": "Jo",
+      "role": "pick",
+      "platform": "tiktok"
+    },
+    {
+      "creatorId": "d6ee4869-43f4-4150-a358-3ff279013852",
+      "creatorName": "Nia",
+      "role": "backup",
+      "platform": "instagram"
+    },
+    {
+      "creatorId": "7ff8b9b6-2f0a-43ea-863d-9a7148377335",
+      "creatorName": "Sam",
+      "role": "backup",
+      "platform": "tiktok"
+    },
+    {
+      "creatorId": "a9d7dd88-5735-46bd-9590-8d181d956961",
+      "creatorName": "Lee",
+      "role": "backup",
+      "platform": "tiktok"
+    }
+  ],
+  "best": {
+    "picks": [
+      {
+        "slotId": "f0fd6a09-f23b-4652-bfbd-16600ce034f2",
+        "platform": "instagram",
+        "creatorId": "e362f79b-fa10-4897-bc76-369f330b3b29",
+        "creatorName": "Ari",
+        "feeCents": 340000,
+        "fit": 0.923,
+        "locked": false,
+        "changeReason": "New pick"
+      },
+      {
+        "slotId": "bb9887d5-ff69-4cd6-a85d-e3a908d51b39",
+        "platform": "instagram",
+        "creatorId": "f2cdf5c9-b035-4671-9968-4ab7c46d5bb1",
+        "creatorName": "Maya",
+        "feeCents": 420000,
+        "fit": 0.899,
+        "locked": false,
+        "changeReason": "New pick"
+      },
+      {
+        "slotId": "ed4f0401-1511-4b74-8fc2-402aa8cffe9d",
+        "platform": "tiktok",
+        "creatorId": "0d2b76a5-5b44-4af7-8101-04d7215a5dba",
+        "creatorName": "Jo",
+        "feeCents": 330000,
+        "fit": 0.745,
+        "locked": false,
+        "changeReason": "New pick"
+      }
+    ],
+    "feesCents": 1090000,
+    "totalCents": 1190000
+  },
+  "standby": [
+    {
+      "creatorId": "7ff8b9b6-2f0a-43ea-863d-9a7148377335",
+      "creatorName": "Sam",
+      "reason": "Lower fit than the chosen creators."
+    },
+    {
+      "creatorId": "d6ee4869-43f4-4150-a358-3ff279013852",
+      "creatorName": "Nia",
+      "reason": "Lower fit than the chosen creators."
+    },
+    {
+      "creatorId": "a9d7dd88-5735-46bd-9590-8d181d956961",
+      "creatorName": "Lee",
+      "reason": "Lower fit than the chosen creators."
+    }
+  ],
+  "cheapest": {
+    "picks": [
+      {
+        "slotId": "f0fd6a09-f23b-4652-bfbd-16600ce034f2",
+        "platform": "instagram",
+        "creatorId": "e362f79b-fa10-4897-bc76-369f330b3b29",
+        "creatorName": "Ari",
+        "feeCents": 340000,
+        "fit": 0.923,
+        "locked": false,
+        "changeReason": null
+      },
+      {
+        "slotId": "bb9887d5-ff69-4cd6-a85d-e3a908d51b39",
+        "platform": "instagram",
+        "creatorId": "d6ee4869-43f4-4150-a358-3ff279013852",
+        "creatorName": "Nia",
+        "feeCents": 390000,
+        "fit": 0.574,
+        "locked": false,
+        "changeReason": null
+      },
+      {
+        "slotId": "ed4f0401-1511-4b74-8fc2-402aa8cffe9d",
+        "platform": "tiktok",
+        "creatorId": "7ff8b9b6-2f0a-43ea-863d-9a7148377335",
+        "creatorName": "Sam",
+        "feeCents": 270000,
+        "fit": 0.724,
+        "locked": false,
+        "changeReason": null
+      }
+    ],
+    "feesCents": 1000000,
+    "totalCents": 1100000
+  },
+  "gap": null,
+  "candidates": [
+    {
+      "creatorId": "e362f79b-fa10-4897-bc76-369f330b3b29",
+      "name": "Ari",
+      "platforms": [
+        "instagram"
+      ],
+      "fit": 0.923,
+      "reasons": [
+        {
+          "factor": "audience",
+          "weight": 0.35,
+          "score": 0.78,
+          "reason": "78% of audience in US."
+        },
+        {
+          "factor": "relevant_work",
+          "weight": 0.3,
+          "score": 1,
+          "reason": "\"Trail shoe test on a wet descent\" covers running, footwear."
+        },
+        {
+          "factor": "format",
+          "weight": 0.2,
+          "score": 1,
+          "reason": "Has a published reel."
+        },
+        {
+          "factor": "preferences",
+          "weight": 0.15,
+          "score": 1,
+          "reason": "Prefers running, outdoors work (source: Manager call, Nov 2026)."
+        }
+      ],
+      "eligibility": {
+        "status": "eligible",
+        "reasons": []
+      },
+      "warnings": []
+    },
+    {
+      "creatorId": "f2cdf5c9-b035-4671-9968-4ab7c46d5bb1",
+      "name": "Maya",
+      "platforms": [
+        "instagram"
+      ],
+      "fit": 0.899,
+      "reasons": [
+        {
+          "factor": "audience",
+          "weight": 0.35,
+          "score": 0.71,
+          "reason": "71% of audience in US."
+        },
+        {
+          "factor": "relevant_work",
+          "weight": 0.3,
+          "score": 1,
+          "reason": "\"Trail shoe review: fit and grip\" covers running, footwear."
+        },
+        {
+          "factor": "format",
+          "weight": 0.2,
+          "score": 1,
+          "reason": "Has a published reel."
+        },
+        {
+          "factor": "preferences",
+          "weight": 0.15,
+          "score": 1,
+          "reason": "Prefers running work (source: Creator form, Oct 2026)."
+        }
+      ],
+      "eligibility": {
+        "status": "eligible",
+        "reasons": []
+      },
+      "warnings": []
+    },
+    {
+      "creatorId": "0d2b76a5-5b44-4af7-8101-04d7215a5dba",
+      "name": "Jo",
+      "platforms": [
+        "tiktok"
+      ],
+      "fit": 0.745,
+      "reasons": [
+        {
+          "factor": "audience",
+          "weight": 0.35,
+          "score": 0.7,
+          "reason": "70% of audience in US."
+        },
+        {
+          "factor": "relevant_work",
+          "weight": 0.3,
+          "score": 0.5,
+          "reason": "\"50k race morning routine\" covers running."
+        },
+        {
+          "factor": "format",
+          "weight": 0.2,
+          "score": 1,
+          "reason": "Has a published tiktok video."
+        },
+        {
+          "factor": "preferences",
+          "weight": 0.15,
+          "score": 1,
+          "reason": "Prefers running, hiking work (source: Creator form, Sep 2026)."
+        }
+      ],
+      "eligibility": {
+        "status": "eligible",
+        "reasons": []
+      },
+      "warnings": []
+    },
+    {
+      "creatorId": "7ff8b9b6-2f0a-43ea-863d-9a7148377335",
+      "name": "Sam",
+      "platforms": [
+        "tiktok"
+      ],
+      "fit": 0.724,
+      "reasons": [
+        {
+          "factor": "audience",
+          "weight": 0.35,
+          "score": 0.64,
+          "reason": "64% of audience in US."
+        },
+        {
+          "factor": "relevant_work",
+          "weight": 0.3,
+          "score": 0.5,
+          "reason": "\"10-minute running warm-up\" covers running."
+        },
+        {
+          "factor": "format",
+          "weight": 0.2,
+          "score": 1,
+          "reason": "Has a published tiktok video."
+        },
+        {
+          "factor": "preferences",
+          "weight": 0.15,
+          "score": 1,
+          "reason": "Prefers running work (source: Creator form, Nov 2026)."
+        }
+      ],
+      "eligibility": {
+        "status": "eligible",
+        "reasons": []
+      },
+      "warnings": []
+    },
+    {
+      "creatorId": "b57a5c6a-92ef-4198-a1a6-ecb0e6cc4708",
+      "name": "Rex",
+      "platforms": [
+        "instagram"
+      ],
+      "fit": 0.613,
+      "reasons": [
+        {
+          "factor": "audience",
+          "weight": 0.35,
+          "score": 0.75,
+          "reason": "75% of audience in US."
+        },
+        {
+          "factor": "relevant_work",
+          "weight": 0.3,
+          "score": 0.5,
+          "reason": "\"Leg day to long run\" covers fitness, running."
+        },
+        {
+          "factor": "format",
+          "weight": 0.2,
+          "score": 1,
+          "reason": "Has a published reel."
+        },
+        {
+          "factor": "preferences",
+          "weight": 0.15,
+          "score": 0,
+          "reason": "No saved preferences (scored 0)."
+        }
+      ],
+      "eligibility": {
+        "status": "blocked",
+        "reasons": [
+          "Active exclusivity: Stride Athletics running footwear exclusivity until 2027-03-31 (source: Signed agreement on file, Oct 2026)."
+        ]
+      },
+      "warnings": []
+    },
+    {
+      "creatorId": "d6ee4869-43f4-4150-a358-3ff279013852",
+      "name": "Nia",
+      "platforms": [
+        "instagram"
+      ],
+      "fit": 0.574,
+      "reasons": [
+        {
+          "factor": "audience",
+          "weight": 0.35,
+          "score": 0.64,
+          "reason": "64% of audience in US."
+        },
+        {
+          "factor": "relevant_work",
+          "weight": 0.3,
+          "score": 0.5,
+          "reason": "\"Breaking in hiking boots\" covers hiking, footwear."
+        },
+        {
+          "factor": "format",
+          "weight": 0.2,
+          "score": 1,
+          "reason": "Has a published reel."
+        },
+        {
+          "factor": "preferences",
+          "weight": 0.15,
+          "score": 0,
+          "reason": "No saved preferences (scored 0)."
+        }
+      ],
+      "eligibility": {
+        "status": "eligible",
+        "reasons": []
+      },
+      "warnings": []
+    },
+    {
+      "creatorId": "a9d7dd88-5735-46bd-9590-8d181d956961",
+      "name": "Lee",
+      "platforms": [
+        "tiktok"
+      ],
+      "fit": 0.553,
+      "reasons": [
+        {
+          "factor": "audience",
+          "weight": 0.35,
+          "score": 0.58,
+          "reason": "58% of audience in US."
+        },
+        {
+          "factor": "relevant_work",
+          "weight": 0.3,
+          "score": 0.5,
+          "reason": "\"Sunday long run vlog\" covers running."
+        },
+        {
+          "factor": "format",
+          "weight": 0.2,
+          "score": 1,
+          "reason": "Has a published tiktok video."
+        },
+        {
+          "factor": "preferences",
+          "weight": 0.15,
+          "score": 0,
+          "reason": "No saved preferences (scored 0)."
+        }
+      ],
+      "eligibility": {
+        "status": "eligible",
+        "reasons": []
+      },
+      "warnings": []
+    }
+  ],
+  "solverStatus": "optimal"
+}

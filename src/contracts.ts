@@ -1,0 +1,475 @@
+/**
+ * Shared contract between the API (Arnab) and the screens (Sheetal).
+ * Change this file only after posting the change in the slate board thread.
+ *
+ * Money is always integer cents with a currency. Unknown terms are null and
+ * block acceptance. "No reuse" is an empty channels list, which is different
+ * from unknown (null).
+ */
+import { z } from "zod";
+
+// ---------- Basics ----------
+
+export const Currency = z.enum(["USD"]);
+export type Currency = z.infer<typeof Currency>;
+
+export const Platform = z.enum(["instagram", "tiktok", "youtube"]);
+export type Platform = z.infer<typeof Platform>;
+
+export const Money = z.object({
+  amountCents: z.number().int(),
+  currency: Currency,
+});
+export type Money = z.infer<typeof Money>;
+
+// ---------- Reply interpretation ----------
+
+export const Intent = z.enum([
+  "interested",
+  "counter",
+  "question",
+  "rights_limit",
+  "ambiguous",
+  "decline",
+  "opt_out",
+  "withdrawal",
+]);
+export type Intent = z.infer<typeof Intent>;
+
+export const EditField = z.enum([
+  "feeCents",
+  "postDate",
+  "reuseDays",
+  "reuseChannels",
+  "adsAllowed",
+  "exclusivity",
+  "revisions",
+  "deliverable",
+]);
+export type EditField = z.infer<typeof EditField>;
+
+export const TermEdit = z.object({
+  field: EditField,
+  /** Normalized value: cents for money, ISO date for dates, number of days, boolean, or text. */
+  value: z.union([z.number(), z.string(), z.boolean(), z.array(z.string())]),
+  /** Exact words from the message that support this edit. Must appear verbatim. */
+  quote: z.string(),
+});
+export type TermEdit = z.infer<typeof TermEdit>;
+
+export const OpenQuestion = z.object({
+  text: z.string(),
+  quote: z.string(),
+});
+export type OpenQuestion = z.infer<typeof OpenQuestion>;
+
+export const Interpretation = z.object({
+  messageId: z.string(),
+  offerId: z.string(),
+  offerVersion: z.number().int(),
+  intents: z.array(Intent),
+  edits: z.array(TermEdit),
+  questions: z.array(OpenQuestion),
+  /** Non-empty means the manager must look before anything happens. */
+  reviewReasons: z.array(z.string()),
+  /** "claude" when the model read it, "rules" for the deterministic fallback. */
+  source: z.enum(["claude", "rules"]),
+});
+export type Interpretation = z.infer<typeof Interpretation>;
+
+// ---------- Offer terms ----------
+
+export const LineItem = z.object({
+  label: z.string(),
+  amountCents: z.number().int(),
+});
+export type LineItem = z.infer<typeof LineItem>;
+
+export const Reuse = z.object({
+  /** Empty list means "no reuse". */
+  channels: z.array(z.string()),
+  territory: z.string().nullable(),
+  startDate: z.string().nullable(),
+  days: z.number().int().nullable(),
+});
+export type Reuse = z.infer<typeof Reuse>;
+
+export const Terms = z.object({
+  currency: Currency,
+  lineItems: z.array(LineItem),
+  deliverable: z.string().nullable(),
+  postDate: z.string().nullable(),
+  revisions: z.number().int().nullable(),
+  /** null means unknown, which blocks acceptance. */
+  reuse: Reuse.nullable(),
+  adsAllowed: z.boolean().nullable(),
+  exclusivity: z.string().nullable(),
+  approver: z.string().nullable(),
+  editsAllowed: z.string().nullable(),
+  disclosure: z.string().nullable(),
+  cancellation: z.string().nullable(),
+  paymentTrigger: z.string().nullable(),
+});
+export type Terms = z.infer<typeof Terms>;
+
+// ---------- Offers ----------
+
+export const OfferStatus = z.enum([
+  "draft",
+  "sent",
+  "interested",
+  "negotiating",
+  "said_yes",
+  "booked",
+  "standby",
+  "declined",
+  "expired",
+  "superseded",
+  "withdrawn",
+]);
+export type OfferStatus = z.infer<typeof OfferStatus>;
+
+/** Manager screen labels, from the plan. */
+export const STATUS_LABEL: Record<OfferStatus, string> = {
+  draft: "Suggested",
+  sent: "Invited",
+  interested: "Interested",
+  negotiating: "Terms pending",
+  said_yes: "Said yes",
+  booked: "Booked",
+  standby: "Standby",
+  declined: "Declined",
+  expired: "Expired",
+  superseded: "Superseded",
+  withdrawn: "Withdrawn",
+};
+
+export const OfferKind = z.enum(["firm", "interest_check"]);
+export type OfferKind = z.infer<typeof OfferKind>;
+
+export const OfferView = z.object({
+  id: z.string(),
+  campaignId: z.string(),
+  slotId: z.string(),
+  creatorId: z.string(),
+  creatorName: z.string(),
+  version: z.number().int(),
+  kind: OfferKind,
+  status: OfferStatus,
+  statusLabel: z.string(),
+  needsReview: z.boolean(),
+  feeCents: z.number().int(),
+  terms: Terms,
+  /** Terms still unknown. Acceptance is blocked while this is non-empty. */
+  missingTerms: z.array(z.string()),
+  expiresAt: z.string().nullable(),
+  sentAt: z.string().nullable(),
+});
+export type OfferView = z.infer<typeof OfferView>;
+
+// ---------- Campaign and brief ----------
+
+export const SourcedField = <T extends z.ZodTypeAny>(value: T) =>
+  z.object({
+    value: value.nullable(),
+    /** Exact text from the brief this value came from, or null if missing. */
+    source: z.string().nullable(),
+  });
+
+export const ExtractedSlot = z.object({
+  platform: Platform,
+  deliverable: z.string(),
+  count: z.number().int().min(1),
+});
+export type ExtractedSlot = z.infer<typeof ExtractedSlot>;
+
+export const ExtractedBrief = z.object({
+  brand: SourcedField(z.string()),
+  category: SourcedField(z.string()),
+  audienceMarket: SourcedField(z.string()),
+  slots: SourcedField(z.array(ExtractedSlot)),
+  capCents: SourcedField(z.number().int()),
+  /** True when the brief gave a range, so the cap is only an estimate until confirmed. */
+  capIsRange: z.boolean(),
+  deadline: SourcedField(z.string()),
+  reuse: SourcedField(Reuse),
+  adsAllowed: SourcedField(z.boolean()),
+  exclusivity: SourcedField(z.string()),
+  /** Things the manager must fill in once, for everyone. */
+  missing: z.array(z.string()),
+});
+export type ExtractedBrief = z.infer<typeof ExtractedBrief>;
+
+export const SlotView = z.object({
+  id: z.string(),
+  platform: Platform,
+  deliverable: z.string(),
+  postDate: z.string().nullable(),
+  bookedOfferId: z.string().nullable(),
+});
+export type SlotView = z.infer<typeof SlotView>;
+
+export const CreatorCard = z.object({
+  id: z.string(),
+  name: z.string(),
+  handle: z.string(),
+  bio: z.string(),
+  platforms: z.array(Platform),
+  niches: z.array(z.string()),
+  audienceMarket: z.string(),
+  minFeeCents: z.number().int().nullable(),
+  quoteCents: z.number().int().nullable(),
+  workSample: z.object({ title: z.string(), url: z.string(), format: z.string() }).nullable(),
+});
+export type CreatorCard = z.infer<typeof CreatorCard>;
+
+export const ScoreReason = z.object({
+  factor: z.enum(["audience", "relevant_work", "format", "preferences"]),
+  weight: z.number(),
+  score: z.number(),
+  reason: z.string(),
+});
+
+export const Eligibility = z.object({
+  status: z.enum(["eligible", "blocked", "review"]),
+  reasons: z.array(z.string()),
+});
+
+export const ScoredCreator = z.object({
+  creatorId: z.string(),
+  name: z.string(),
+  platforms: z.array(Platform),
+  fit: z.number(),
+  reasons: z.array(ScoreReason),
+  eligibility: Eligibility,
+  warnings: z.array(z.string()),
+});
+export type ScoredCreator = z.infer<typeof ScoredCreator>;
+
+export const MoneySummary = z.object({
+  capCents: z.number().int().nullable(),
+  capConfirmed: z.boolean(),
+  fixedCostsCents: z.number().int(),
+  /** Fees of the current best lineup (not money set aside). */
+  projectedCents: z.number().int(),
+  /** Fees of booked creators. Money is set aside only at booking. */
+  setAsideCents: z.number().int(),
+  remainingCents: z.number().int().nullable(),
+});
+export type MoneySummary = z.infer<typeof MoneySummary>;
+
+export const ReviewItem = z.object({
+  interpretationId: z.string(),
+  offerId: z.string(),
+  creatorName: z.string(),
+  messageText: z.string(),
+  intents: z.array(Intent),
+  reviewReasons: z.array(z.string()),
+  draftReply: z.string(),
+});
+export type ReviewItem = z.infer<typeof ReviewItem>;
+
+export const OutboxItem = z.object({
+  id: z.string(),
+  offerId: z.string().nullable(),
+  creatorName: z.string(),
+  kind: z.enum(["invite", "reminder", "reply", "booking", "standby"]),
+  body: z.string(),
+  status: z.enum(["queued", "sent", "cancelled", "failed"]),
+  cancelReason: z.string().nullable(),
+  createdAt: z.string(),
+});
+export type OutboxItem = z.infer<typeof OutboxItem>;
+
+export const CampaignView = z.object({
+  id: z.string(),
+  name: z.string(),
+  briefText: z.string(),
+  brief: ExtractedBrief,
+  currency: Currency,
+  slots: z.array(SlotView),
+  creators: z.array(CreatorCard),
+  offers: z.array(OfferView),
+  money: MoneySummary,
+  reviewItems: z.array(ReviewItem),
+  outbox: z.array(OutboxItem),
+  pinnedCreatorIds: z.array(z.string()),
+  excludedCreatorIds: z.array(z.string()),
+  exportStale: z.boolean(),
+});
+export type CampaignView = z.infer<typeof CampaignView>;
+
+// ---------- Lineup ----------
+
+export const LineupPick = z.object({
+  slotId: z.string(),
+  platform: Platform,
+  creatorId: z.string(),
+  creatorName: z.string(),
+  feeCents: z.number().int(),
+  fit: z.number(),
+  locked: z.boolean(),
+  /** Why this creator changed from the previous best lineup, if they did. */
+  changeReason: z.string().nullable(),
+});
+export type LineupPick = z.infer<typeof LineupPick>;
+
+export const Lineup = z.object({
+  picks: z.array(LineupPick),
+  feesCents: z.number().int(),
+  totalCents: z.number().int(),
+});
+export type Lineup = z.infer<typeof Lineup>;
+
+export const Gap = z.object({
+  overCapCents: z.number().int().nullable(),
+  /** Plain explanation, e.g. "$400 over with Lee". */
+  explanation: z.string(),
+  lineup: Lineup.nullable(),
+  missingPlatforms: z.array(Platform),
+});
+export type Gap = z.infer<typeof Gap>;
+
+export const LineupResponse = z.object({
+  /** Who to invite: the best lineup plus at least one backup per platform. */
+  invite: z.array(z.object({ creatorId: z.string(), creatorName: z.string(), role: z.enum(["pick", "backup"]), platform: Platform })),
+  best: Lineup.nullable(),
+  standby: z.array(z.object({ creatorId: z.string(), creatorName: z.string(), reason: z.string() })),
+  cheapest: Lineup.nullable(),
+  gap: Gap.nullable(),
+  candidates: z.array(ScoredCreator),
+  /** "no result found" on solver timeout. Never "impossible". */
+  solverStatus: z.enum(["optimal", "infeasible", "no_result"]),
+});
+export type LineupResponse = z.infer<typeof LineupResponse>;
+
+// ---------- Brand view ----------
+
+export const BrandView = z.object({
+  campaignName: z.string(),
+  generatedAt: z.string(),
+  approvedBy: z.string(),
+  stale: z.boolean(),
+  /** One total price for the brand. No per-creator fees, notes or messages. */
+  totalPrice: Money,
+  creators: z.array(
+    z.object({
+      name: z.string(),
+      handle: z.string(),
+      bio: z.string(),
+      platform: Platform,
+      deliverable: z.string(),
+      workSampleUrl: z.string().nullable(),
+      postDate: z.string().nullable(),
+      rights: z.string(),
+      status: z.enum(["Booked", "Terms pending", "Proposed"]),
+    }),
+  ),
+});
+export type BrandView = z.infer<typeof BrandView>;
+
+// ---------- Creator phone ----------
+
+export const CreatorOfferView = z.object({
+  offer: OfferView,
+  brandName: z.string(),
+  matchReason: z.string(),
+  workSample: z.object({ title: z.string(), url: z.string() }).nullable(),
+  notice: z.string(),
+  canConfirm: z.boolean(),
+  /** Set when this link is for an older version. The creator sees what changed. */
+  stale: z
+    .object({
+      currentVersion: z.number().int(),
+      changes: z.array(z.object({ field: z.string(), from: z.string(), to: z.string() })),
+    })
+    .nullable(),
+});
+export type CreatorOfferView = z.infer<typeof CreatorOfferView>;
+
+export const FINAL_CHOICE_NOTICE =
+  "The manager makes the final choice. You are booked only when you get a booking message.";
+
+// ---------- API requests ----------
+
+export const CreateCampaignRequest = z.object({ briefText: z.string().min(1).max(20000) });
+
+export const PatchCampaignRequest = z.object({
+  capCents: z.number().int().positive().optional(),
+  capConfirmed: z.boolean().optional(),
+  fixedCostsCents: z.number().int().min(0).optional(),
+  pinCreatorIds: z.array(z.string()).optional(),
+  excludeCreatorIds: z.array(z.string()).optional(),
+  /** Missing brief details filled in once, for everyone. */
+  briefFields: z
+    .object({
+      deadline: z.string().optional(),
+      reuse: Reuse.optional(),
+      adsAllowed: z.boolean().optional(),
+      exclusivity: z.string().optional(),
+    })
+    .optional(),
+});
+
+export const CreateOfferRequest = z.object({
+  campaignId: z.string(),
+  creatorId: z.string(),
+  slotId: z.string(),
+  kind: OfferKind.default("firm"),
+  /** For a new version of an existing offer. */
+  previousOfferId: z.string().optional(),
+  lineItems: z.array(LineItem).optional(),
+  termOverrides: Terms.partial().optional(),
+});
+
+export const ApproveOfferRequest = z.object({
+  eventKey: z.string().min(8),
+  expectedVersion: z.number().int(),
+  /** Optional edited reply text to send with the offer. */
+  message: z.string().max(4000).optional(),
+});
+
+export const ReplyRequest = z.object({
+  text: z.string().min(1).max(4000),
+  channel: z.enum(["text", "voice", "tap"]).default("text"),
+  eventKey: z.string().min(8),
+});
+
+export const ConfirmRequest = z.object({
+  offerVersion: z.number().int(),
+  eventKey: z.string().min(8),
+});
+
+/** POST /api/campaigns/:id/what-if. Saves and sends nothing. */
+export const WhatIfRequest = z.object({
+  creatorId: z.string(),
+  feeCents: z.number().int().positive(),
+});
+export type WhatIfRequest = z.infer<typeof WhatIfRequest>;
+export const WhatIfResponse = z.object({
+  best: Lineup.nullable(),
+  totalCents: z.number().int().nullable(),
+  gap: Gap.nullable(),
+});
+export type WhatIfResponse = z.infer<typeof WhatIfResponse>;
+
+export const BookRequest = z.object({
+  offerIds: z.array(z.string()).min(1),
+  eventKey: z.string().min(8),
+});
+
+export const CorrectRequest = z.object({
+  intents: z.array(Intent).optional(),
+  edits: z.array(TermEdit).optional(),
+  note: z.string().min(1),
+});
+
+/** Error bodies: 409 stale version or slot taken (with latest state), 410 expired link, 422 invalid or missing terms. */
+export const ApiError = z.object({
+  error: z.object({
+    code: z.enum(["stale_version", "slot_taken", "over_cap", "expired_link", "invalid_terms", "not_found", "forbidden", "bad_request", "conflict"]),
+    message: z.string(),
+  }),
+  latest: z.unknown().optional(),
+});
+export type ApiError = z.infer<typeof ApiError>;

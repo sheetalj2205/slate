@@ -1,0 +1,28 @@
+{
+  "interpretationId": "239fc89f-a604-40bc-a80e-effdbbdfac52",
+  "interpretation": {
+    "messageId": "26397fa0-ded2-428f-b1d0-6df420fab6e1",
+    "offerId": "01bc3ddc-1e37-4408-bf90-9bce8ee1dc47",
+    "offerVersion": 1,
+    "intents": [
+      "counter",
+      "question"
+    ],
+    "edits": [
+      {
+        "field": "feeCents",
+        "value": 480000,
+        "quote": "$4.8k"
+      }
+    ],
+    "questions": [
+      {
+        "text": "Does that include ads?",
+        "quote": "Does that include ads?"
+      }
+    ],
+    "reviewReasons": [],
+    "source": "rules"
+  },
+  "status": "negotiating"
+}

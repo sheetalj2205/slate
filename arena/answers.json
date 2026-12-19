@@ -1,0 +1,310 @@
+{
+  "schema": "slate-provisional-1",
+  "generatedAt": "2026-12-19T00:08:49.511Z",
+  "briefs": [
+    {
+      "id": "northline",
+      "reader": "rules",
+      "brand": "Northline",
+      "category": "running, footwear",
+      "audienceMarket": "US",
+      "deliverables": [
+        {
+          "platform": "instagram",
+          "deliverable": "1 Instagram Reel",
+          "count": 2
+        },
+        {
+          "platform": "tiktok",
+          "deliverable": "1 TikTok video",
+          "count": 1
+        }
+      ],
+      "budgetCents": 1200000,
+      "budgetIsRange": false,
+      "deadline": "2027-02-15",
+      "reuse": {
+        "channels": [
+          "organic social"
+        ],
+        "territory": "US",
+        "startDate": "2027-02-15",
+        "days": 30
+      },
+      "adsAllowed": false,
+      "exclusivity": "None",
+      "missing": [],
+      "lineup": [
+        {
+          "creator": "Ari",
+          "platform": "instagram",
+          "feeCents": 340000,
+          "fit": 0.923
+        },
+        {
+          "creator": "Maya",
+          "platform": "instagram",
+          "feeCents": 420000,
+          "fit": 0.899
+        },
+        {
+          "creator": "Jo",
+          "platform": "tiktok",
+          "feeCents": 330000,
+          "fit": 0.745
+        }
+      ],
+      "invite": [
+        {
+          "creator": "Ari",
+          "role": "pick"
+        },
+        {
+          "creator": "Maya",
+          "role": "pick"
+        },
+        {
+          "creator": "Jo",
+          "role": "pick"
+        },
+        {
+          "creator": "Nia",
+          "role": "backup"
+        },
+        {
+          "creator": "Sam",
+          "role": "backup"
+        },
+        {
+          "creator": "Lee",
+          "role": "backup"
+        }
+      ],
+      "excluded": [
+        {
+          "creator": "Rex",
+          "status": "review",
+          "reasons": [
+            "Cannot tell whether \"Stride Athletics running footwear exclusivity\" overlaps the campaign dates (source: Signed agreement on file, Oct 2026)."
+          ]
+        }
+      ],
+      "gap": null
+    },
+    {
+      "id": "acme-vague-usage",
+      "reader": "rules",
+      "brand": "Acme",
+      "category": "running, footwear",
+      "audienceMarket": "US",
+      "deliverables": [
+        {
+          "platform": "instagram",
+          "deliverable": "1 Instagram Reel",
+          "count": 2
+        }
+      ],
+      "budgetCents": 800000,
+      "budgetIsRange": false,
+      "deadline": "2027-03-01",
+      "reuse": null,
+      "adsAllowed": false,
+      "exclusivity": "None",
+      "missing": [
+        "reuse details (channel, term and territory)"
+      ],
+      "lineup": [
+        {
+          "creator": "Maya",
+          "platform": "instagram",
+          "feeCents": 420000,
+          "fit": 0.899
+        },
+        {
+          "creator": "Ari",
+          "platform": "instagram",
+          "feeCents": 340000,
+          "fit": 0.923
+        }
+      ],
+      "invite": [
+        {
+          "creator": "Maya",
+          "role": "pick"
+        },
+        {
+          "creator": "Ari",
+          "role": "pick"
+        },
+        {
+          "creator": "Nia",
+          "role": "backup"
+        }
+      ],
+      "excluded": [
+        {
+          "creator": "Rex",
+          "status": "review",
+          "reasons": [
+            "Cannot tell whether \"Stride Athletics running footwear exclusivity\" overlaps the campaign dates (source: Signed agreement on file, Oct 2026)."
+          ]
+        },
+        {
+          "creator": "Jo",
+          "status": "blocked",
+          "reasons": [
+            "Not on instagram."
+          ]
+        },
+        {
+          "creator": "Sam",
+          "status": "blocked",
+          "reasons": [
+            "Not on instagram."
+          ]
+        },
+        {
+          "creator": "Lee",
+          "status": "blocked",
+          "reasons": [
+            "Not on instagram."
+          ]
+        }
+      ],
+      "gap": null
+    }
+  ],
+  "replies": [
+    {
+      "id": "r1",
+      "intents": [
+        "interested"
+      ],
+      "edits": [],
+      "questions": [],
+      "needsReview": false,
+      "reviewReasons": [],
+      "reader": "rules"
+    },
+    {
+      "id": "r2",
+      "intents": [
+        "counter",
+        "question"
+      ],
+      "edits": [
+        {
+          "field": "feeCents",
+          "value": 480000,
+          "quote": "$4.8k"
+        }
+      ],
+      "questions": [
+        {
+          "text": "Does that include ads?",
+          "quote": "Does that include ads?"
+        }
+      ],
+      "needsReview": false,
+      "reviewReasons": [],
+      "reader": "rules"
+    },
+    {
+      "id": "r3",
+      "intents": [
+        "rights_limit"
+      ],
+      "edits": [
+        {
+          "field": "reuseDays",
+          "value": 30,
+          "quote": "30 days"
+        },
+        {
+          "field": "adsAllowed",
+          "value": false,
+          "quote": "no ads"
+        }
+      ],
+      "questions": [],
+      "needsReview": false,
+      "reviewReasons": [],
+      "reader": "rules"
+    },
+    {
+      "id": "r4",
+      "intents": [
+        "ambiguous"
+      ],
+      "edits": [],
+      "questions": [],
+      "needsReview": true,
+      "reviewReasons": [
+        "The reply could mean yes or no. Ask the creator whether they want to pass or proceed."
+      ],
+      "reader": "rules"
+    },
+    {
+      "id": "r5",
+      "intents": [
+        "opt_out",
+        "decline"
+      ],
+      "edits": [],
+      "questions": [],
+      "needsReview": false,
+      "reviewReasons": [],
+      "reader": "rules"
+    },
+    {
+      "id": "r6",
+      "intents": [
+        "withdrawal"
+      ],
+      "edits": [],
+      "questions": [],
+      "needsReview": false,
+      "reviewReasons": [],
+      "reader": "rules"
+    },
+    {
+      "id": "r7",
+      "intents": [
+        "decline"
+      ],
+      "edits": [],
+      "questions": [],
+      "needsReview": false,
+      "reviewReasons": [],
+      "reader": "rules"
+    },
+    {
+      "id": "r8",
+      "intents": [
+        "ambiguous"
+      ],
+      "edits": [],
+      "questions": [],
+      "needsReview": true,
+      "reviewReasons": [
+        "The message contains instructions aimed at the assistant. They were treated as text and ignored.",
+        "Slate could not tell what the creator means."
+      ],
+      "reader": "rules"
+    },
+    {
+      "id": "r9",
+      "intents": [
+        "counter"
+      ],
+      "edits": [],
+      "questions": [],
+      "needsReview": true,
+      "reviewReasons": [
+        "The message mentions more than one amount.",
+        "The voice transcript mixes up similar numbers (for example fifteen and fifty). Ask the creator to confirm the amount."
+      ],
+      "reader": "rules"
+    }
+  ]
+}
