@@ -30,7 +30,7 @@ export type SolveResult =
 
 /**
  * Integer program: fill every slot, one slot per creator, stay under the cap,
- * keep booked creators. Best fit first, then fewest changes, then lowest cost,
+ * keep booked and pinned creators. Best fit first, then fewest changes, then lowest cost,
  * then stable creator key.
  */
 export async function solve(input: SolveInput): Promise<SolveResult> {
@@ -66,9 +66,13 @@ export async function solve(input: SolveInput): Promise<SolveResult> {
     const vs = vars.filter((v) => v.s.id === s.id);
     lines.push(` slot_${si}: ` + vs.map((v) => `+ ${v.name}`).join(" ") + " = 1");
   });
+  const lockedSlots = new Set(candidates.map((c) => c.lockedSlotId).filter(Boolean));
   candidates.forEach((c, ci) => {
     const vs = vars.filter((v) => v.c.creatorId === c.creatorId);
-    if (vs.length > 1) lines.push(` cr_${ci}: ` + vs.map((v) => `+ ${v.name}`).join(" ") + " <= 1");
+    // A pinned creator must be picked, as long as a spot they could take is still open.
+    const mustPick = c.pinned && !c.lockedSlotId && vs.some((v) => !lockedSlots.has(v.s.id));
+    if (mustPick) lines.push(` pin_${ci}: ` + vs.map((v) => `+ ${v.name}`).join(" ") + " = 1");
+    else if (vs.length > 1) lines.push(` cr_${ci}: ` + vs.map((v) => `+ ${v.name}`).join(" ") + " <= 1");
     if (c.lockedSlotId && vs.length === 1) lines.push(` lock_${ci}: + ${vs[0].name} = 1`);
   });
   if (input.capCents != null) {
