@@ -14,6 +14,32 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-19: Adaption as the live reader, with Gemini as backup
+Owner: Arnab
+1. With `ADAPTION_API_KEY` and `GEMINI_API_KEY` in `.env.local`, send a reply -> it is read by Adaption (source "adaption")
+2. Make Adaption fail (for example a wrong key) -> the same reply is read by Gemini
+3. Make both fail -> the reply still saves, uses the rules reader and goes to review, naming both errors
+4. Run `npm run eval -- --reader adaption --limit 100` -> a score, its cost in US dollars, and "fellBackToRules" near 0
+5. Run `npm test` with real keys in `.env.local` -> no paid call is made (the tests drop the keys)
+Result: Steps 2, 3 and 5 pass in tests (`npm test`: 71). Step 4: see `evals/adaption-practice-200.json`. Step 1 needs the app running: not run yet
+
+### 2026-12-19: Gemini as a free reader
+Owner: Arnab
+1. With only `GEMINI_API_KEY` in `.env.local`, start the app and paste a brief -> the brief is read by Gemini
+2. Run `npm run eval -- --reader gemini --limit 100` -> a score, with "fellBackToRules" near 0
+3. Remove the key -> the app uses the rules reader, with no errors
+4. Make Gemini fail (for example a wrong key) -> the reply still saves, uses the rules reader and goes to review
+Result: Steps 3 and 4 pass in tests (`npm test`: 66). Steps 1 and 2 need a real key: not run yet
+
+### 2026-12-19: reply scoring, label rules and duplicate invites
+Owner: Arnab
+1. Run `npm run eval` -> macro F1 0.999, term changes 100%, "false yes" 0 of 427 on the 1,197 practice replies. The rules were tuned on these replies, so the honest score comes from the 78 exam replies
+2. Read "Love this! I'd need three rounds of edits though." -> counter only, not also interested
+3. Read "I need to pull out." -> withdrawal if the creator already said yes, decline if not
+4. Read "This looks cool, but I need to think about it." -> ambiguous, goes to review
+5. Invite the same creator from two tabs at the same moment -> one offer, the other gets 409
+Result: Pass (`npm test`: 62 tests)
+
 ### 2026-12-18: practice replies for the reply reader
 Owner: Sheetal
 1. Run `python3 -B -m unittest discover data` -> 12 tests pass

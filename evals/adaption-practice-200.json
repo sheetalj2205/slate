@@ -1,0 +1,52 @@
+{
+  "reader": "adaption",
+  "files": [
+    "data/practice.jsonl",
+    "data/practice-more.jsonl"
+  ],
+  "messages": 200,
+  "macroF1": 0.99,
+  "intentSetExact": "98.5%",
+  "recall": {
+    "interested": "95.8%",
+    "counter": "100.0%",
+    "question": "97.3%",
+    "rights_limit": "100.0%",
+    "ambiguous": "100.0%",
+    "decline": "100.0%",
+    "opt_out": "100.0%",
+    "withdrawal": "100.0%"
+  },
+  "f1": {
+    "interested": 0.979,
+    "counter": 1,
+    "question": 0.973,
+    "rights_limit": 1,
+    "ambiguous": 0.967,
+    "decline": 1,
+    "opt_out": 1,
+    "withdrawal": 1
+  },
+  "termExactAll": "100.0%",
+  "termExactWhenChanged": "100.0%",
+  "reviewRate": {
+    "reader": "18.5%",
+    "labels": "17.5%",
+    "agree": "99.0%",
+    "caught": "100.0%"
+  },
+  "falseYes": "0 of 79",
+  "fellBackToRules": 0,
+  "speedMs": {
+    "p50": 847,
+    "p95": 32177
+  },
+  "cost": {
+    "model": "glm-5.3-flash",
+    "calls": 200,
+    "inputTokens": 159567,
+    "outputTokens": 14105,
+    "dollars": "USD 0.0310",
+    "perReply": "USD 0.00015"
+  }
+}

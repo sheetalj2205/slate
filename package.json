@@ -13,10 +13,12 @@
     "db:migrate": "tsx scripts/migrate.ts",
     "db:test:migrate": "DOTENV_PATH=.env.test tsx scripts/migrate.ts",
     "examples": "tsx scripts/examples.ts",
-    "sdk:example": "tsx sdk/example.ts"
+    "sdk:example": "tsx sdk/example.ts",
+    "eval": "tsx scripts/eval.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",
+    "@google/genai": "^3.12.0",
     "drizzle-orm": "^0.45.4",
     "highs": "^1.16.1",
     "next": "16.5.3",

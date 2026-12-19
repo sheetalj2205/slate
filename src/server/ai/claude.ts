@@ -3,14 +3,11 @@ import Anthropic from "@anthropic-ai/sdk";
 /** Model name comes from SLATE_MODEL so it can change without a code change. */
 export const SLATE_MODEL = process.env.SLATE_MODEL || "claude-opus-5-5";
 
-/**
- * Claude is used when credentials are configured and SLATE_AI is not "rules".
- * Tests and offline runs use the deterministic rules reader.
- */
+import { aiProvider } from "./provider";
+
+/** Claude reads replies and briefs when it is the chosen reader (see provider.ts). */
 export function claudeEnabled(): boolean {
-  if (process.env.SLATE_AI === "rules") return false;
-  if (process.env.SLATE_AI === "claude") return true;
-  return Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
+  return aiProvider() === "claude";
 }
 
 let client: Anthropic | null = null;

@@ -4,6 +4,8 @@ import { config } from "dotenv";
 
 config({ path: ".env.test" });
 config({ path: ".env.local" });
+// Tests never call a paid model: drop any real API keys .env.local brought in.
+for (const k of ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ADAPTION_API_KEY", "GEMINI_API_KEY"]) delete process.env[k];
 
 export default defineConfig({
   resolve: { alias: { "@": path.resolve("src") } },

@@ -75,59 +75,62 @@ export async function createOffer(
   sessionId: string,
   input: { campaignId: string; creatorId: string; slotId: string; kind: "firm" | "interest_check"; previousOfferId?: string; lineItems?: LineItem[]; termOverrides?: Partial<Terms> },
 ) {
-  const db = getDb();
-  const camp = await getCampaignRow(db, sessionId, input.campaignId);
-  const [cr] = await db.select().from(creator).where(and(eq(creator.id, input.creatorId), eq(creator.sessionId, sessionId)));
-  if (!cr) throw notFound("Creator");
+  const camp0 = await getCampaignRow(getDb(), sessionId, input.campaignId);
+  // Lock the campaign so two tabs inviting the same creator at once can't both pass the open-offer check.
+  return getDb().transaction(async (db) => {
+    const camp = await lockCampaign(db, camp0.id);
+    const [cr] = await db.select().from(creator).where(and(eq(creator.id, input.creatorId), eq(creator.sessionId, sessionId)));
+    if (!cr) throw notFound("Creator");
 
-  let threadId: string = crypto.randomUUID();
-  let version = 1;
-  let terms: Terms = structuredClone(camp.baseTerms);
-  let feeCents = cr.quoteCents ?? 0;
-  let slotId = input.slotId;
+    let threadId: string = crypto.randomUUID();
+    let version = 1;
+    let terms: Terms = structuredClone(camp.baseTerms);
+    let feeCents = cr.quoteCents ?? 0;
+    let slotId = input.slotId;
 
-  if (input.previousOfferId) {
-    const [prev] = await db.select().from(offer).where(and(eq(offer.id, input.previousOfferId), eq(offer.campaignId, camp.id)));
-    if (!prev) throw notFound("Previous offer");
-    threadId = prev.threadId;
-    const [{ max }] = await db.select({ max: sql<number>`max(${offer.version})` }).from(offer).where(eq(offer.threadId, prev.threadId));
-    version = Number(max) + 1;
-    terms = structuredClone(prev.terms);
-    feeCents = prev.feeCents;
-    slotId = prev.slotId;
-    // Start from the creator's latest reading: their counter and rights edits.
-    const interps = await db.select().from(interpretation).where(eq(interpretation.offerId, prev.id));
-    for (const i of interps.filter((x) => !x.resolved)) {
-      const fee = i.data.edits.find((e) => e.field === "feeCents");
-      if (fee) feeCents = Number(fee.value);
-      terms = applyEdits(terms, i.data.edits);
+    if (input.previousOfferId) {
+      const [prev] = await db.select().from(offer).where(and(eq(offer.id, input.previousOfferId), eq(offer.campaignId, camp.id)));
+      if (!prev) throw notFound("Previous offer");
+      threadId = prev.threadId;
+      const [{ max }] = await db.select({ max: sql<number>`max(${offer.version})` }).from(offer).where(eq(offer.threadId, prev.threadId));
+      version = Number(max) + 1;
+      terms = structuredClone(prev.terms);
+      feeCents = prev.feeCents;
+      slotId = prev.slotId;
+      // Start from the creator's latest reading: their counter and rights edits.
+      const interps = await db.select().from(interpretation).where(eq(interpretation.offerId, prev.id));
+      for (const i of interps.filter((x) => !x.resolved)) {
+        const fee = i.data.edits.find((e) => e.field === "feeCents");
+        if (fee) feeCents = Number(fee.value);
+        terms = applyEdits(terms, i.data.edits);
+      }
+    } else {
+      const [existing] = await db
+        .select()
+        .from(offer)
+        .where(and(eq(offer.campaignId, camp.id), eq(offer.creatorId, cr.id), inArray(offer.status, ["draft", "sent", "interested", "negotiating", "said_yes", "booked", "standby"])));
+      if (existing) throw conflict("conflict", `${cr.name} already has an open offer. Create a new version instead.`, { offerId: existing.id });
     }
-  } else {
-    const [existing] = await db
-      .select()
-      .from(offer)
-      .where(and(eq(offer.campaignId, camp.id), eq(offer.creatorId, cr.id), inArray(offer.status, ["draft", "sent", "interested", "negotiating", "said_yes", "booked", "standby"])));
-    if (existing) throw conflict("conflict", `${cr.name} already has an open offer. Create a new version instead.`, { offerId: existing.id });
-  }
 
-  if (input.termOverrides) terms = { ...terms, ...input.termOverrides };
-  terms.deliverable ??= null;
-  if (!terms.deliverable) {
-    const s = (await db.query.slot.findFirst({ where: (t, { eq: e }) => e(t.id, slotId) }))!;
-    if (!s) throw notFound("Slot");
-    terms.deliverable = s.deliverable;
-  }
-  if (input.lineItems?.length) {
-    terms.lineItems = input.lineItems;
-    feeCents = input.lineItems.reduce((s, l) => s + l.amountCents, 0);
-  } else {
-    terms.lineItems = feeLineItems(feeCents, terms);
-  }
-  const [row] = await db
-    .insert(offer)
-    .values({ campaignId: camp.id, slotId, creatorId: cr.id, threadId, version, kind: input.kind, status: "draft", terms, feeCents })
-    .returning();
-  return toOfferView(row, cr.name);
+    if (input.termOverrides) terms = { ...terms, ...input.termOverrides };
+    terms.deliverable ??= null;
+    if (!terms.deliverable) {
+      const s = (await db.query.slot.findFirst({ where: (t, { eq: e }) => e(t.id, slotId) }))!;
+      if (!s) throw notFound("Slot");
+      terms.deliverable = s.deliverable;
+    }
+    if (input.lineItems?.length) {
+      terms.lineItems = input.lineItems;
+      feeCents = input.lineItems.reduce((s, l) => s + l.amountCents, 0);
+    } else {
+      terms.lineItems = feeLineItems(feeCents, terms);
+    }
+    const [row] = await db
+      .insert(offer)
+      .values({ campaignId: camp.id, slotId, creatorId: cr.id, threadId, version, kind: input.kind, status: "draft", terms, feeCents })
+      .returning();
+    return toOfferView(row, cr.name);
+  });
 }
 
 export async function approveOffer(sessionId: string, offerId: string, input: { eventKey: string; expectedVersion: number; message?: string }) {
@@ -295,7 +298,7 @@ async function replyToOffer(o: OfferRow, input: { text: string; channel: string;
   const currentVersion = Math.max(...versions.map((v) => v.version));
   const [camp] = await db.select().from(campaign).where(eq(campaign.id, o.campaignId));
   const reading = await interpretReply(
-    { messageId: msg.id, offerId: o.id, offerVersion: o.version, text: input.text, channel: input.channel, terms: o.terms, feeCents: o.feeCents, brandName: camp.brief.brand.value ?? camp.name },
+    { messageId: msg.id, offerId: o.id, offerVersion: o.version, text: input.text, channel: input.channel, terms: o.terms, feeCents: o.feeCents, brandName: camp.brief.brand.value ?? camp.name, alreadySaidYes: o.saidYesAt != null },
     currentVersion,
   );
 

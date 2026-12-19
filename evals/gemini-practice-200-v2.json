@@ -1,0 +1,52 @@
+{
+  "reader": "gemini",
+  "files": [
+    "data/practice.jsonl",
+    "data/practice-more.jsonl"
+  ],
+  "messages": 200,
+  "macroF1": 1,
+  "intentSetExact": "100.0%",
+  "recall": {
+    "interested": "100.0%",
+    "counter": "100.0%",
+    "question": "100.0%",
+    "rights_limit": "100.0%",
+    "ambiguous": "100.0%",
+    "decline": "100.0%",
+    "opt_out": "100.0%",
+    "withdrawal": "100.0%"
+  },
+  "f1": {
+    "interested": 1,
+    "counter": 1,
+    "question": 1,
+    "rights_limit": 1,
+    "ambiguous": 1,
+    "decline": 1,
+    "opt_out": 1,
+    "withdrawal": 1
+  },
+  "termExactAll": "100.0%",
+  "termExactWhenChanged": "100.0%",
+  "reviewRate": {
+    "reader": "17.5%",
+    "labels": "17.5%",
+    "agree": "100.0%",
+    "caught": "100.0%"
+  },
+  "falseYes": "0 of 79",
+  "fellBackToRules": 0,
+  "speedMs": {
+    "p50": 1309,
+    "p95": 2296
+  },
+  "cost": {
+    "model": "gemini-helium",
+    "calls": 200,
+    "inputTokens": 291134,
+    "outputTokens": 28411,
+    "dollars": "USD 0.6498",
+    "perReply": "USD 0.00325"
+  }
+}
