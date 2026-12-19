@@ -15,6 +15,8 @@
 4. Create the tables: `npm run db:migrate` and `npm run db:test:migrate`
 5. Optional: add an `ADAPTION_API_KEY` (Adaption app, Settings > API keys), a `GEMINI_API_KEY` (Google AI Studio, https://aistudio.google.com) or an `ANTHROPIC_API_KEY` to `.env.local`. Each key you add is tried in turn, and the rules reader is the last resort.
 
+**Our trained model:** a Qwen 3.5 9B reader trained with Adaption AutoScientist on our labelled replies (win rate 83.65% against the base model) is public at https://huggingface.co/arnab3010/slate-reply-reader-qwen3.5-9b. How it was trained: `docs/training.md`.
+
 **Optional, similar past replies:** Sheetal's 1,197 checked replies are indexed in Adaption and searched with its `file_search` tool. `GET /api/interpretations/:id/similar` shows the manager how similar replies were labelled. Set `SLATE_ADAPTION_EXAMPLES_DATASET` (build it with `npx tsx scripts/index-replies.ts`).
 
 **Optional, Slack alerts:** connect Slack in the Adaption app (Settings > Connectors > Slack) and set `SLATE_SLACK_CHANNEL`, or set `SLACK_WEBHOOK_URL`. Slate posts when a creator says yes, counters, says no, or a reply needs review.

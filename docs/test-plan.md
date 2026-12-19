@@ -65,6 +65,13 @@ Owner: Sheetal
 9. Do the full flow on a real phone, including the microphone -> it works
 Result: Steps 1 to 8 Pass in Chrome at phone size, with the rules reader. Step 4 used a fake microphone. Step 9 Not run (needs a real phone)
 
+### 2026-12-19: trained reader model (Adaption AutoScientist) on Hugging Face
+Owner: Arnab
+1. AutoScientist run `bd8393a0-9f23-4b5c-9f7b-c5cac8330a4a`: Qwen 3.5 9B, LoRA, 2,321 train rows, 200 held back -> succeeded in 24 min, win rate 83.65% (target 70%)
+2. Download the weights (109 MB) -> only model files, no training data inside
+3. Public at https://huggingface.co/arnab3010/slate-reply-reader-qwen3.5-9b with a model card -> page loads, 12 files
+Result: Pass. Still open: our own score on the 200 held-back replies
+
 ### 2026-12-19: automatic deploys from master (GitHub Actions)
 Owner: Arnab
 1. Repo secret `VERCEL_TOKEN` is set (Sheetal, repo admin)
