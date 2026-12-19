@@ -1,0 +1,57 @@
+/* The creator's offer page (/o/[token]). Builds on .creator in globals.css; colours and type come from its tokens. */
+
+/* No desktop scrollbar inside the demo phone frame. Phones overlay their own. */
+html:has(main.creator) { scrollbar-width: none; }
+html:has(main.creator)::-webkit-scrollbar { display: none; }
+
+/* Italic Boska leans left: give capitals room so the A in Ari never clips. */
+.creator .title, .creator .spot b { padding-left: 4px; margin-left: -4px; overflow: visible; }
+
+/* The fee is set in the serif, like the KPIs on the manager's screens. */
+.creator .price { font: italic 700 52px/1.05 var(--serif); letter-spacing: -0.02em; padding-left: 4px; margin-left: -4px; }
+
+/* "Review and accept" sits on a solid bar with a hairline, so content never shows through as it scrolls. */
+.creator .stick {
+  z-index: 2;
+  margin: 24px -20px 0;
+  padding: 12px 20px max(12px, env(safe-area-inset-bottom));
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+.creator .stick .go { width: 100%; }
+
+/* A replaced offer says so in red, and opens wider when someone tries to accept it. */
+.creator .replaced {
+  margin: 0 0 24px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--warn);
+  color: var(--warn);
+  font-weight: 600;
+  animation: replaced-in var(--move) var(--ease-out) both;
+}
+.creator .replaced.opened { padding: 16px; }
+@keyframes replaced-in {
+  from { opacity: 0; transform: translateY(calc(-1 * var(--rise))); }
+  to { opacity: 1; transform: none; }
+}
+
+/* "Say yes" on an offer that was just replaced: a short shake, then the notice above. */
+.creator .go.refused { animation: refused 280ms var(--ease-in-out); }
+@keyframes refused {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
+}
+
+/* The status under the creator's name pops in when it changes (the manager answered, or a booking landed). */
+.creator .spot .pop { display: inline-block; animation: pop 200ms var(--ease-out); }
+@keyframes pop {
+  from { transform: scale(0.94); opacity: 0.6; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.creator button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .creator .replaced, .creator .go.refused, .creator .spot .pop { animation: none; }
+}

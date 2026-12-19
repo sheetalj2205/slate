@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { CreatorScreen } from "@/components/CreatorScreen";
 import { Waiting } from "@/components/Waiting";
+import "./creator.css";
 
 // The link is private: keep it out of search results and out of the Referer header.
 export const metadata: Metadata = { title: "Your offer", robots: { index: false, follow: false }, referrer: "no-referrer" };

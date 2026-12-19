@@ -14,6 +14,14 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-19: A5, creator offer page polish (from the UI polish spec)
+Owner: Arnab
+1. Open an offer link at phone width -> the fee is in the serif, and there's no scrollbar. "Review and accept" sits on a solid bar with a hairline, and nothing shows through it while scrolling.
+2. Open "Review and accept", then send the creator a new version from Slate. Press "Say yes" -> the button shakes, then the page shows "This offer was replaced" with a red notice and what changed.
+3. Reply or get booked -> the status under the creator's name pops in. With reduced motion on, nothing animates.
+4. The page still works on its own (outside `/phone`) on a real phone.
+Result: Pass. Checked in the browser at 375 px. The 8-step mockups haven't arrived yet, so this follows the PDF spec.
+
 ### 2026-12-19: A4, the creator phone window at /phone
 Owner: Arnab
 1. Run `npx vitest run tests/phone.test.ts` -> 2 pass.

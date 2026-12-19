@@ -45,6 +45,8 @@ export function CreatorScreen({ token }: { token: string }) {
   const [sending, setSending] = useState<string | null>(null);
   const [stopped, setStopped] = useState(false);
   const [confirmedAt, setConfirmedAt] = useState<string | null>(null);
+  /** Bumped when "Say yes" hits an offer that was replaced, to shake the button. */
+  const [refused, setRefused] = useState(0);
   const working = useRef(false);
   const latest = useRef(0);
   const unsent = useRef<{ text: string; key: string } | null>(null);
@@ -189,7 +191,14 @@ export function CreatorScreen({ token }: { token: string }) {
 
   const confirm = () =>
     act(async () => {
-      const r = await api<{ receipt: { confirmedAt: string } }>(`${path}/confirm`, "POST", { offerVersion: offer.version, eventKey: `confirm-${offer.id}` });
+      const r = await api<{ receipt: { confirmedAt: string } }>(`${path}/confirm`, "POST", { offerVersion: offer.version, eventKey: `confirm-${offer.id}` }).catch(async (e) => {
+        // A newer offer replaced this one while it was open: shake the button, then show what changed.
+        if (e instanceof ApiProblem && e.status === 409) {
+          setRefused((n) => n + 1);
+          await new Promise((done) => setTimeout(done, 300));
+        }
+        throw e;
+      });
       setSent(null);
       setConfirmedAt(r.receipt.confirmedAt);
     });
@@ -204,7 +213,9 @@ export function CreatorScreen({ token }: { token: string }) {
     </div>
   );
   const back = <button disabled={busy} onClick={showOffer}>Back to the offer</button>;
-  const go = (label: string, onClick: () => void) => <button className="go" disabled={busy} onClick={onClick}>{busy ? "Sending..." : label}</button>;
+  const go = (label: string, onClick: () => void) => (
+    <button key={refused} className={`go${refused ? " refused" : ""}`} disabled={busy} onClick={onClick}>{busy ? "Sending..." : label}</button>
+  );
 
   const price = (
     <section aria-labelledby="fee">
@@ -324,7 +335,7 @@ export function CreatorScreen({ token }: { token: string }) {
                 Post on {terms.postDate ? shortDate(terms.postDate) : "a date not agreed yet"}
                 {terms.adsAllowed === false && <><br />No paid ads</>}
               </p>
-              <p className={`spot${status === "booked" ? " filled" : ""}`} role="status"><b>{offer.creatorName}{status === "booked" && <Check />}</b> <span className="label">{SPOT[status]}</span></p>
+              <p className={`spot${status === "booked" ? " filled" : ""}`} role="status"><b>{offer.creatorName}{status === "booked" && <Check />}</b> <span key={status} className="label pop">{SPOT[status]}</span></p>
             </>
           )}
         </div>
@@ -339,6 +350,11 @@ export function CreatorScreen({ token }: { token: string }) {
           </section>
         )}
 
+        {stale && (
+          <p className={`replaced${refused ? " opened" : ""}`} role="alert">
+            Offer {number} was replaced. You can&apos;t accept it any more.
+          </p>
+        )}
         {stale && (
           <section aria-labelledby="changed">
             <h2 id="changed">What changed in offer {String(stale.currentVersion).padStart(2, "0")}</h2>
