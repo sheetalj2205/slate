@@ -14,6 +14,15 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-19: creator memory from saved notes
+Owner: Arnab
+1. Read a reply for a creator with no saved notes -> the reader prompt is byte-for-byte the same as before
+2. Save "Never does paid ads" for Maya, then she replies "Paid ads are fine this time" -> review reason "This reply conflicts with what we know about the creator", and the offer needs review
+3. Maya replies "I never do paid ads" again -> no new suggested note
+4. GET /api/creators/<Maya's id>/memory -> only saved notes, newest first, at most 8
+5. Adaption's own memory was checked and not used: it is shared across all creators of a stack, so facts would leak between creators
+Result: Pass in tests (`tests/creator-memory.test.ts`: 13; readers, adaption and gemini tests still pass). Steps 2 and 4 not clicked through the UI yet
+
 ### 2026-12-19: counter-offer suggestions
 Owner: Arnab
 1. Invite Ari, Maya and Sam on the Northline demo; Ari and Sam say yes; Maya replies "Yes if it's $4.8k" -> POST /api/interpretations/:id/suggest returns accept $4,800, meet halfway $4,500, $4,000 without reuse, keep $4,200, each with budget left; halfway is recommended
