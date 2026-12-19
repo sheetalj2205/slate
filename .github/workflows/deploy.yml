@@ -1,0 +1,48 @@
+# Deploys master to https://slate-silk-ten.vercel.app on every push.
+# Needs one repository secret: VERCEL_TOKEN (Settings > Secrets and variables > Actions).
+# The project and team ids below are not secret; the build runs on Vercel with the
+# keys stored there, and creates or updates the database tables itself.
+name: Deploy to Vercel
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: vercel-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VERCEL_ORG_ID: team_PEtiNwJXW5TrHSHVZoPZs5AR
+      VERCEL_PROJECT_ID: prj_a3eY0Fwmw4s5EssPjzSJNNV862cb
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the token is set
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::error::Add the VERCEL_TOKEN secret under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+      - name: Deploy
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: npx -y vercel@latest deploy --prod --yes --token "$VERCEL_TOKEN"
+      - name: Check the live site answers
+        run: |
+          for i in 1 2 3 4 5; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" https://slate-silk-ten.vercel.app/)
+            echo "live site HTTP $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 10
+          done
+          exit 1

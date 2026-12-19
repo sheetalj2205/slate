@@ -47,6 +47,14 @@ Owner: Sheetal
 9. Do the full flow on a real phone, including the microphone -> it works
 Result: Steps 1 to 8 Pass in Chrome at phone size, with the rules reader. Step 4 used a fake microphone. Step 9 Not run (needs a real phone)
 
+### 2026-12-19: automatic deploys from master (GitHub Actions)
+Owner: Arnab
+1. Repo secret `VERCEL_TOKEN` is set (Sheetal, repo admin)
+2. Push to master -> the "Deploy to Vercel" action runs and goes green
+3. The action's last step gets HTTP 200 from https://slate-silk-ten.vercel.app
+4. Without the secret -> the action stops with "Add the VERCEL_TOKEN secret"
+Result: Pending until the secret is added
+
 ### 2026-12-19: similar past replies (Adaption search)
 Owner: Arnab
 1. Run `npx vitest run tests/similar-replies.test.ts` -> 12 tests pass (network faked)
