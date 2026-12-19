@@ -3,6 +3,7 @@ import type { DbOrTx } from "@/db/client";
 import { allocation, brandExport, campaign, creator, evidence, interpretation, message, note, offer, outbox, savePlan, slot, suppression } from "@/db/schema";
 import type { CampaignView, CreatorCard, Interpretation, OfferStatus, OfferView, ReviewItem, SaveOptionKind, SavePlanView, Terms } from "@/contracts";
 import { STATUS_LABEL } from "@/contracts";
+import { CRM_DEALS } from "@/db/crm";
 import { notFound } from "./errors";
 import { categoryKeywords } from "./ai/briefReader";
 import type { BriefInput, CreatorInput } from "./match/types";
@@ -52,12 +53,27 @@ export async function getCampaignRow(db: DbOrTx, sessionId: string, campaignId: 
   return c;
 }
 
+/**
+ * The creator keys a campaign may use, or null for every creator in the session.
+ * Campaigns imported before this was stored fall back to their CRM deal's roster.
+ */
+export function campaignCreatorKeys(camp: typeof campaign.$inferSelect): string[] | null {
+  if (camp.creatorKeys) return camp.creatorKeys;
+  return CRM_DEALS.find((d) => d.id === camp.crmDealId)?.creatorIds ?? null;
+}
+
 /** Everything about one campaign, loaded in a handful of queries. */
 export async function loadState(db: DbOrTx, sessionId: string, campaignId: string) {
   const camp = await getCampaignRow(db, sessionId, campaignId);
   // Dropped slots (the brand agreed to fewer videos) are never filled again.
   const slots = await db.select().from(slot).where(and(eq(slot.campaignId, campaignId), eq(slot.dropped, false))).orderBy(asc(slot.position));
-  const creators = await db.select().from(creator).where(eq(creator.sessionId, sessionId)).orderBy(asc(creator.key));
+  // A deal's campaign sees only that deal's creators, so a second deal can't leak into it.
+  const keys = campaignCreatorKeys(camp);
+  const creators = await db
+    .select()
+    .from(creator)
+    .where(keys ? and(eq(creator.sessionId, sessionId), inArray(creator.key, keys.concat("-"))) : eq(creator.sessionId, sessionId))
+    .orderBy(asc(creator.key));
   const creatorIds = creators.map((c) => c.id);
   const ev = creatorIds.length ? await db.select().from(evidence).where(inArray(evidence.creatorId, creatorIds)) : [];
   const notes = creatorIds.length ? await db.select().from(note).where(inArray(note.creatorId, creatorIds)).orderBy(asc(note.createdAt)) : [];

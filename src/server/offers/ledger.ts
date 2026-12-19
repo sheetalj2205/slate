@@ -9,7 +9,7 @@ import { formatCents } from "@/lib/money";
 import { ApiFailure, conflict, invalid, notFound, stale } from "../errors";
 import { interpretReply } from "../ai/replyReader";
 import { memoryFor } from "../creatorMemory";
-import { missingTerms, toOfferView, getCampaignRow, TERMINAL, type OfferRow } from "../state";
+import { campaignCreatorKeys, missingTerms, toOfferView, getCampaignRow, TERMINAL, type OfferRow } from "../state";
 import { REUSE_FEE_CENTS } from "@/db/northline";
 import { alertReplyAfterCommit } from "../notify/slack";
 
@@ -83,6 +83,8 @@ export async function createOffer(
     const camp = await lockCampaign(db, camp0.id);
     const [cr] = await db.select().from(creator).where(and(eq(creator.id, input.creatorId), eq(creator.sessionId, sessionId)));
     if (!cr) throw notFound("Creator");
+    const keys = campaignCreatorKeys(camp);
+    if (keys && !keys.includes(cr.key)) throw invalid(`${cr.name} is not on this deal's roster.`);
 
     let threadId: string = crypto.randomUUID();
     let version = 1;

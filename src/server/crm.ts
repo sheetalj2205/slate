@@ -128,6 +128,7 @@ export async function importDeal(tx: DbOrTx, sessionId: string, deal: CrmDeal, r
       sessionId,
       name: deal.name,
       crmDealId: deal.id,
+      creatorKeys: deal.creatorIds,
       briefText: deal.notes,
       brief: briefFromDeal(deal),
       capCents: deal.capCents,

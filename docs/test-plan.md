@@ -14,6 +14,14 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-19: A2, each deal sees only its own creators
+Owner: Arnab
+1. Run `npx vitest run tests/deal-roster.test.ts` -> passes. It fails on the old code.
+2. Import Northline, then a second deal with 2 new creators -> Northline still has its 7 creators and the same lineup total. The second deal has only its 2.
+3. Offer a second-deal creator a Northline spot -> 422 "not on this deal's roster".
+4. A campaign made from a typed brief still uses every creator in the session. Migration 0004 adds `campaign.creator_keys` (empty for old rows, which fall back to their CRM deal).
+Result: Pass.
+
 ### 2026-12-19: A1, message history and no CRM notice
 Owner: Arnab
 1. Run `npx vitest run tests/messages.test.ts` -> 2 pass.

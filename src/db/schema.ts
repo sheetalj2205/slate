@@ -81,6 +81,8 @@ export const campaign = pgTable("campaign", {
   owner: text("owner").notNull().default("Talent manager"),
   pinnedCreatorIds: jsonb("pinned_creator_ids").$type<string[]>().notNull().default([]),
   excludedCreatorIds: jsonb("excluded_creator_ids").$type<string[]>().notNull().default([]),
+  /** Keys of the creators this campaign may use (a CRM deal's roster). Null: every creator in the session. */
+  creatorKeys: jsonb("creator_keys").$type<string[]>(),
   /** Default terms every offer starts from. */
   baseTerms: jsonb("base_terms").$type<Terms>().notNull(),
   createdAt: createdAt(),
