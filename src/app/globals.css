@@ -1,0 +1,14 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font: 18px/1.5 "Helvetica Neue", Arial, sans-serif;
+}
+
+main {
+  max-width: 900px;
+  margin: auto;
+  padding: 28px 16px;
+}
