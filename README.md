@@ -18,7 +18,7 @@
 **Other commands**
 
 1. `npm test`: all tests, including the full Northline story on a real database
-2. `npm run arena`: writes `arena/answers.json` (provisional format until the organizer shares theirs)
+2. `npm run arena`: writes `arena/answers.json` from our own input, [arena/input.example.json](arena/input.example.json)
 3. `npm run examples`: writes one Northline response per route to [docs/examples](docs/examples)
 
 **Use the SDK (about 2 minutes)**

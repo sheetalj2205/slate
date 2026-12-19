@@ -32,4 +32,19 @@ Every change adds an entry to [docs/test-plan.md](docs/test-plan.md), in the sam
 2. Write the steps and the expected result before you test.
 3. Record what really happened: Pass, Fail or Not run.
 
+## 4. Frontend
+
+Always use these four skills when you build or change a screen. If one is missing, run its install command first.
+
+1. **Frontend Design** (Anthropic): plan the fonts, colours and layout before coding.
+   `npx skills add anthropics/skills --skill frontend-design`
+2. **Taste**: real photos, a few strong animations, and a check of the phone view.
+   `npx skills add Leonxlnx/taste-skill`
+3. **UI UX Pro Max**: pick from its styles, palettes and font pairs.
+   `npx skills add nextlevelbuilder/ui-ux-pro-max-skill`
+4. **Superdesign**: turn a generic page into a tasteful one.
+   `npx skills add superdesigndev/superdesign-skill`
+
+If a skill disagrees with the approved prototype or [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md), the prototype and plan win. Colours and fonts follow ovotalent.com: use the ones already in [globals.css](src/app/globals.css), and never copy its logo, photos or font files.
+
 **Next:** open [docs/test-plan.md](docs/test-plan.md) and copy the template for your change.

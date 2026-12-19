@@ -23,6 +23,42 @@ Owner: Sheetal
 5. Run `git ls-files data` -> nothing from `data/private/`
 Result: Pass. All 273 in the first file were read, and a sample of every type in the second. Not run: reading all 924, or training a model.
 
+### 2026-12-18: CRM and campaign screens in the OVO Talent theme
+Owner: Sheetal
+1. Open the CRM -> black board with three open spots, $12,000 and Feb 15, then the creators on bone
+2. Press "Optimize with Slate" -> the same spots are filled by Ari, Maya and Jo, each as wide as their fee, $11,900 with $100 left
+3. Leave out Jo -> Sam, $11,300. Pin Lee -> $11,800. Pin Lee and Sam -> open spots, a red message, Send disabled
+4. Double-click Send -> exactly 6 invites
+5. View at 360px wide -> no sideways scroll. Measure text contrast on the campaign screen -> at least 4.5 to 1
+Result: Pass (`npm test`: 57 tests; lint and build pass). Not run: a real phone, or the backup font when Fontshare is blocked.
+
+### 2026-12-18: frontend skills in the repo rules
+Owner: Sheetal
+1. Read section 4 of agent.md -> four skills, each with its install command
+2. Install each skill and run its tool once -> it answers
+Result: Step 1 Pass. Step 2 Pass for Frontend Design (text only, no tool), Taste and UI UX Pro Max on Sheetal's Mac. Superdesign Not run (it needs an account and uploads code)
+
+### 2026-12-18: pretend CRM and campaign screens
+Owner: Sheetal
+1. Open the home page and press "Optimize with Slate" -> the campaign opens with Ari, Maya and Jo, three backups, and $11,900 of $12,000
+2. Leave out Jo -> Sam takes the spot, $11,300. Put Jo back -> $11,900 again
+3. Look at Rex -> blocked, with the Stride Athletics reason, and no Pin button
+4. Double-click "Send 6 invites" -> exactly 6 invites, and no money set aside
+5. Open both screens at 360 px wide -> nothing scrolls sideways
+Result: Pass. Step 4 failed at first (Ari got two invites). Fixed and tested again
+
+### 2026-12-18: pinned creators stay in the lineup
+Owner: Sheetal
+1. Pin Lee -> Lee replaces Jo, $11,800. Before this fix, a pin did nothing
+2. Pin Lee and Sam, who need the same spot -> no lineup, and sending is off
+3. Run `npm test` -> all pass, with 3 new pin tests
+Result: Pass (`npm test`: 57 tests)
+
+### 2026-12-18: we use our own Arena input
+Owner: Sheetal
+1. Search BUILD_PLAN.md and README.md for "organizer" -> nothing says we are waiting for an Arena format
+Result: Pass
+
 ### 2026-12-18: Arnab creates the app (build plan)
 Owner: Sheetal
 1. Read the setup steps in BUILD_PLAN.md -> Arnab creates the app and the shared contract, Sheetal reviews
