@@ -27,6 +27,13 @@ Owner: Sheetal
 9. Do the full flow on a real phone, including the microphone -> it works
 Result: Steps 1 to 8 Pass in Chrome at phone size, with the rules reader. Step 4 used a fake microphone. Step 9 Not run (needs a real phone)
 
+### 2026-12-19: Slack alerts live (webhook)
+Owner: Arnab
+1. Slack app "Slate" with an incoming webhook; URL saved in `.env.local` and in Vercel (production)
+2. Send a test alert from the Mac -> it arrives in the channel
+3. Run the demo flow on https://slate-silk-ten.vercel.app -> Maya's reply alert arrives with an "Open in Slate" link
+Result: Pass (both alerts arrived). Adaption's Slack connector still fails on their side, so the webhook is the path used
+
 ### 2026-12-19: creator memory from saved notes
 Owner: Arnab
 1. Read a reply for a creator with no saved notes -> the reader prompt is byte-for-byte the same as before
