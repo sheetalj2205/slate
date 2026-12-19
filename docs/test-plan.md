@@ -14,6 +14,15 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-19: creator background check with Adaption web search
+Owner: Arnab
+1. With `ADAPTION_API_KEY` in `.env.local`, POST /api/creators/:id/check with `{ "campaignId": "...", "handle": "@mkbhd", "name": "Marques Brownlee" }` -> recent brands, competitor conflicts and risks, each with a source link
+2. Open every source link -> a real page that says what the item claims, no invented links
+3. Run the same check again within a day -> same result at once, no new Adaption cost
+4. Remove the key, or make Adaption fail -> source "none" and a summary saying the check could not run
+5. Check a made-up creator -> foundAnything false and "A web search found no recent brand deals..."
+Result: Steps 3 and 4 pass in tests (`tests/creator-check.test.ts`: 7). Step 1 run once outside the app (3 brands, 2 risks, USD 0.0014, 28 s). Steps 2 and 5 in the app: not run yet
+
 ### 2026-12-19: training script for our own reply model
 Owner: Arnab
 1. Run `npm run train -- prepare --in data/practice.jsonl,data/practice-more.jsonl --out data/private/train.jsonl` -> 997 training rows and a 200-row holdout, counts per intent printed
