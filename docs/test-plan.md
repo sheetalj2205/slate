@@ -14,6 +14,15 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-18: practice replies for the reply reader
+Owner: Sheetal
+1. Run `python3 -B -m unittest discover data` -> 12 tests pass
+2. Count the lines in `data/practice.jsonl` and `data/practice-more.jsonl` -> 273 and 924, 1,197 in total
+3. Compare all 1,197 with the exam and spare sets -> no shared message and no shared scenario
+4. Look for each answer's quote in its message -> every quote is there, word for word
+5. Run `git ls-files data` -> nothing from `data/private/`
+Result: Pass. All 273 in the first file were read, and a sample of every type in the second. Not run: reading all 924, or training a model.
+
 ### 2026-12-18: Arnab creates the app (build plan)
 Owner: Sheetal
 1. Read the setup steps in BUILD_PLAN.md -> Arnab creates the app and the shared contract, Sheetal reviews

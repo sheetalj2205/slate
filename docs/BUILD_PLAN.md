@@ -261,10 +261,10 @@ Done when: a test finds no fee, note or message in either brand view, and the SD
 
 A7. Our own model and scoring (Sat, finished by 7 PM)
 - [ ] First check how an Adaption-trained model is hosted and called. If that isn't clear by Sat noon, cut it.
-- [ ] Train only on the practice set
+- [ ] Train only on the practice set: data/practice.jsonl and data/practice-more.jsonl, 1,197 messages
 - [ ] "npm run eval" reports macro F1, recall per intent, exact term match, review rate, false confirmations and speed
-- [ ] Freeze both readers, then label the 80 exam replies without seeing Sheetal's labels or the answer key
-- [ ] Run Claude and our model on the same 80 replies. Use the better one and publish both scores.
+- [ ] Freeze both readers, then label the 78 exam replies without seeing Sheetal's labels or the answer key
+- [ ] Run Claude and our model on the same 78 replies. Use the better one and publish both scores.
 Done when: results are saved in evals/results.json, pass or fail.
 
 ## SHEETAL: product, client and test data
@@ -276,11 +276,12 @@ S1. Pretend CRM and campaign screen (Fri 8:30 PM to midnight)
 Done when: it works on the example responses.
 
 S2. Adaption test replies (start Fri night, finish Sat morning)
-- [ ] Script writes specs with known answers. Adaption writes only the message.
-- [ ] Run 40 first: check the credit estimate, then read all 40
-- [ ] Scale to 400. Turn prompt_rephrase and deduplication off.
-- [ ] Drop any message that doesn't match its spec
-- [ ] Split by scenario: 280 practice, 80 exam, 40 spare. At least 20 of the 80 are compound or ambiguous.
+- [x] Script writes specs with known answers. Adaption writes only the message.
+- [x] Run 40 first: check the credit estimate, then read all 40
+- [x] Scale to 400. Turn prompt_rephrase and deduplication off.
+- [x] Drop any message that doesn't match its spec
+- [x] Split by scenario. We aimed for 280 practice, 80 exam, 40 spare and got 273, 78, 38. 50 of the 78 are compound or ambiguous (we need 20).
+- [x] 924 extra practice messages, so 1,197 in total. Adaption needs at least 1,000 to train a model.
 - [ ] Share only the practice set with Arnab. Keep exam and spare files out of git until both readers are frozen.
 Done when: Arnab has the practice set by Saturday 10 AM.
 
@@ -306,7 +307,7 @@ S5. Brand team view, What if? and notes (Sat 4 PM to 7 PM)
 Done when: both brand screens use only their own routes.
 
 S6. Labels, timing and polish (Sat 4 PM to midnight)
-- [ ] By 5:30 PM, label the 80 exam replies from the message alone. Compare with Arnab and settle differences before the test runs.
+- [ ] By 5:30 PM, label the 78 exam replies from the message alone. Compare with Arnab and settle differences before the test runs.
 - [ ] Time one lineup change by hand and a matched one in Slate. Have at least one other person try it.
 - [ ] Check keyboard use, contrast, small phones and error messages
 Done when: real timings are written down, whatever they show.

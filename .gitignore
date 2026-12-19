@@ -43,3 +43,8 @@ next-env.d.ts
 # shared, no secrets
 !.env.example
 !.env.test
+
+# test replies: the exam, the spare set, the answer key and the seed stay private until both readers are frozen
+/data/private/
+/data/.venv/
+__pycache__/
