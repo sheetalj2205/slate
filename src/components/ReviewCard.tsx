@@ -6,6 +6,7 @@ import { formatCents } from "@/lib/money";
 import type { CounterSuggestion, SuggestionKind } from "@/server/offers/counterSuggest";
 import { api, messageOf } from "./api";
 import { feeNumber } from "./creatorMessages";
+import { Count } from "./motion";
 import { canAnswer, compareTerms, hasCounter, INTENT, listNames, missesFee, nextOffer, offerNumber, strayAmounts, withoutNotice, type ReviewGroup } from "./replyPlan";
 
 type Props = {
@@ -18,7 +19,7 @@ type Props = {
 const WRITER = { adaption: "Draft by Adaption. Slate set the numbers.", rules: "Draft from Slate's own wording." };
 
 /** One creator's words beside the terms, with a reply the manager can edit and send. */
-export function ReviewCard({ campaign, group, busy, change }: Props) {
+export function ReviewCard({ campaign, group, askedCents, busy, change }: Props & { /** The price the plan now counts on for this creator. */ askedCents: number | null }) {
   const { offer, items, latest } = group;
   const name = offer.creatorName;
   const [fixing, setFixing] = useState(false);
@@ -35,7 +36,14 @@ export function ReviewCard({ campaign, group, busy, change }: Props) {
     <li className="reply">
       <div className="said">
         <h3>{name}</h3>
-        <p className="label">{offer.statusLabel}, offer {offerNumber(offer.version)}</p>
+        {/* A new message flashes the label once. */}
+        <p className="label flash" key={latest.interpretationId}>{offer.statusLabel}, offer {offerNumber(offer.version)}</p>
+        {answer && askedCents !== null && askedCents !== offer.feeCents && (
+          <p className="ask-price num">
+            <span className="hidden">Offered </span><s>{formatCents(offer.feeCents)}</s> <span className="hidden">, now asks for </span>
+            <b><Count cents={askedCents} moment={String(askedCents)} from={offer.feeCents} /></b>
+          </p>
+        )}
         {items.map((i) => <blockquote className="quote" key={i.interpretationId}>{i.messageText}</blockquote>)}
         <p>Slate&rsquo;s reading: {name} {listNames(latest.intents.map((x) => INTENT[x]))}.{!left && <b> This is not a yes.</b>}</p>
         {latest.reviewReasons.map((r) => <p className="alert note" key={r}>{r}</p>)}

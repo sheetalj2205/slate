@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it } from "vitest";
 import { CampaignView, type OfferView, type SaveOption } from "@/contracts";
-import { bookingCheck, canAnswer, compareTerms, currentOffer, missesFee, nextOffer, previewOption, reviewGroups, strayAmounts, withoutNotice, type Board } from "@/components/replyPlan";
+import { bookingCheck, canAnswer, compareTerms, currentOffer, missesFee, nextOffer, previewOption, reviewGroups, strayAmounts, timeAgo, waitingLine, withoutNotice, type Board } from "@/components/replyPlan";
 
 const example = () => {
   const raw = JSON.parse(readFileSync("docs/examples/08-campaign-after-replies.json", "utf8"));
@@ -100,5 +100,23 @@ describe("trying a way to save the deal on the board", () => {
     const fewer = previewOption(board, option({ kind: "fewer_videos", newTotalCents: 920_000, newCapCents: 1_200_000, offerFeeCents: null }));
     expect(fewer.picks.map((p) => p.name)).toEqual(["Ari", "Maya"]);
     expect(previewOption(board, null)).toBe(board);
+  });
+});
+
+describe("waiting for replies", () => {
+  const now = Date.parse("2026-12-19T12:00:00Z");
+  const offer = (creatorName: string, over: object = {}) => ({ id: creatorName, creatorId: creatorName, creatorName, status: "sent", sentAt: "2026-12-19T10:00:00Z", ...over });
+  const campaign = (offers: object[]) => ({ offers }) as unknown as Parameters<typeof waitingLine>[0];
+
+  it("says who was invited and when", () => {
+    expect(waitingLine(campaign([offer("Ari"), offer("Maya"), offer("Jo")]), now)).toBe("Replies land here. Waiting to hear from Ari, Maya and Jo, last invited 2 hours ago.");
+    expect(timeAgo("2026-12-19T11:59:40Z", now)).toBe("just now");
+    expect(timeAgo("2026-12-19T11:59:00Z", now)).toBe("1 minute ago");
+    expect(timeAgo("2026-12-16T12:00:00Z", now)).toBe("3 days ago");
+  });
+
+  it("leaves out anyone who answered or was never sent anything", () => {
+    expect(waitingLine(campaign([offer("Ari", { status: "said_yes" }), offer("Maya", { status: "draft", sentAt: null }), offer("Jo")]), now)).toContain("from Jo, last");
+    expect(waitingLine(campaign([offer("Ari", { status: "booked" })]), now)).toBeNull();
   });
 });

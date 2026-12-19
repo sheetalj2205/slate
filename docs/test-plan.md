@@ -14,6 +14,26 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-19: design and motion pass from Arnab's review
+Owner: Sheetal
+
+**Board**
+1. Press "Optimize with Slate" -> a grey outline of the board, then three cards settle in one by one, and "Left" counts from $12,000 to $100
+2. Read a card -> name, fee, platform, fit and status ("Invited", "Said yes", "Booked")
+3. Drag Maya's price to the top -> Nia settles into her place, Jo slides over, and the totals roll. Moves that swap nobody jump straight to the new numbers
+4. Book Ari and Maya -> a check mark draws on each card, and the money set aside counts up
+
+**Replies**
+1. Invite everyone -> the empty review list says who you are waiting on, and since when
+2. Maya asks for $4,800 on her phone -> her words show as a bubble with "Slate is reading..."
+3. Her reply reaches the manager without a reload -> $4,200 is struck through, $4,800 rolls in, and the label flashes red once
+
+**Everywhere**
+1. Turn on reduced motion -> cards only fade, and numbers show their final value at once
+2. Block the API and open a campaign -> "We couldn't load the campaign" with "Try again"
+3. Open all four views at 320 px -> nothing scrolls sideways
+Result: Pass in Chrome with the rules reader, and in tests (`tests/motion.test.ts`: 2; `npm test`: 156). Not run: Safari, Firefox, a real phone, and the live reader
+
 ### 2026-12-19: brand team view, brand page, What if? and notes
 Owner: Sheetal
 

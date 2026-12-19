@@ -81,6 +81,27 @@ export function compareTerms(offer: OfferView, next: { terms: Terms; feeCents: n
 /** The server adds this line and the link to every offer, so it isn't repeated in the text box. */
 export const withoutNotice = (draft: string) => draft.replace(FINAL_CHOICE_NOTICE, "").trim();
 
+/** "2 hours ago", for the time since the last invite went out. */
+export function timeAgo(iso: string, now: number): string {
+  const minutes = Math.max(0, Math.floor((now - Date.parse(iso)) / 60_000));
+  if (minutes < 1) return "just now";
+  const [n, unit] = minutes < 60 ? [minutes, "minute"] : minutes < 1440 ? [Math.floor(minutes / 60), "hour"] : [Math.floor(minutes / 1440), "day"];
+  return `${n} ${unit}${n === 1 ? "" : "s"} ago`;
+}
+
+/** What the empty review list says: who still has to answer, and since when. Null when nobody does. */
+export function waitingLine(campaign: CampaignView, now: number): string | null {
+  const ids = [...new Set(campaign.offers.map((o) => o.creatorId))];
+  const open = ids.flatMap((id) => {
+    const o = currentOffer(campaign, id);
+    return o?.status === "sent" ? [o] : [];
+  });
+  if (open.length === 0) return null;
+  const last = open.flatMap((o) => o.sentAt ?? []).sort((a, b) => Date.parse(a) - Date.parse(b)).at(-1);
+  const names = open.length > 6 ? `${open.length} creators` : listNames(open.map((o) => o.creatorName));
+  return `Replies land here. Waiting to hear from ${names}${last ? `, last invited ${timeAgo(last, now)}` : ""}.`;
+}
+
 /** Amounts in the reply that are in neither the old offer nor the new one. */
 export function strayAmounts(text: string, offer: OfferView, next: { feeCents: number; lineItems: LineItem[] }): string[] {
   const known = new Set([offer.feeCents, next.feeCents, ...next.lineItems.map((l) => l.amountCents)]);
@@ -112,7 +133,16 @@ export function bookingCheck(campaign: CampaignView, chosen: OfferView[]) {
   };
 }
 
-export type BoardPick = { key: string; name: string; feeCents: number; booked: boolean };
+export type BoardPick = {
+  key: string;
+  name: string;
+  feeCents: number;
+  booked: boolean;
+  /** Platform and fit, such as "Instagram, fit 91". */
+  about?: string;
+  /** Where the offer stands right now. */
+  state?: string;
+};
 export type Board = { picks: BoardPick[]; totalCents: number; capCents: number | null };
 
 /** Redraws the lineup as it would look with one way of saving the deal. Booked creators never move. */

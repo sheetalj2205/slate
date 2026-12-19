@@ -6,6 +6,7 @@ import type { CampaignView, CrmResponse } from "@/contracts";
 import { formatCents } from "@/lib/money";
 import { api, ApiProblem, messageOf } from "./api";
 import { PLATFORM, shortDate } from "./format";
+import { BoardOutline } from "./Waiting";
 
 export function CrmScreen() {
   const router = useRouter();
@@ -58,7 +59,9 @@ export function CrmScreen() {
           <h1>Agreed deals</h1>
           <p className="lead">The brand has said yes. Now book the creators.</p>
           {problem && <p className="alert" role="alert">{problem}</p>}
-          {!crm && !problem && <p className="deal">Loading deals...</p>}
+          {!crm && !problem && <div className="deal"><p className="hidden" role="status">Loading deals...</p><BoardOutline /></div>}
+          {!crm && problem && <div className="acts retry"><button onClick={() => window.location.reload()}>Try again</button></div>}
+          {crm?.deals.length === 0 && <p className="empty">No agreed deals yet. A deal shows up here once the brand says yes.</p>}
           {crm?.deals.map((deal) => (
             <section className="deal" key={deal.id} aria-labelledby={deal.id}>
               <div className="headline">

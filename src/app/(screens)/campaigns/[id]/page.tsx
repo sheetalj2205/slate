@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { CampaignScreen } from "@/components/CampaignScreen";
+import { Waiting } from "@/components/Waiting";
 
 async function Campaign({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -8,7 +9,7 @@ async function Campaign({ params }: { params: Promise<{ id: string }> }) {
 
 export default function CampaignPage({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <Suspense fallback={<p>Loading the campaign...</p>}>
+    <Suspense fallback={<Waiting problem={null} what="the campaign" />}>
       <Campaign params={params} />
     </Suspense>
   );

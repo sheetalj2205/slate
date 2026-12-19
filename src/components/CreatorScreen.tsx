@@ -7,6 +7,8 @@ import { api, ApiProblem, messageOf } from "./api";
 import { ChangeForm } from "./ChangeForm";
 import { changeRows, TAP, termRows } from "./creatorMessages";
 import { shortDate } from "./format";
+import { Check } from "./motion";
+import { BoardOutline } from "./Waiting";
 
 const VIEWS = ["offer", "review", "changes", "decline", "dropout"] as const;
 type View = (typeof VIEWS)[number];
@@ -17,6 +19,9 @@ const REFRESH_MS = 8000;
 
 /** Works on plain http too, where crypto.randomUUID does not exist. */
 const newKey = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
+
+/** The bubble appears under the button, which is often at the bottom of the screen. */
+const intoView = (el: HTMLElement | null) => el?.scrollIntoView({ block: "nearest" });
 
 /** What the creator's spot looks like. Only a booking fills it. */
 const SPOT: Partial<Record<OfferStatus, string>> = {
@@ -36,6 +41,8 @@ export function CreatorScreen({ token }: { token: string }) {
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [sent, setSent] = useState<string | null>(null);
+  /** The message on its way, while Slate reads it. */
+  const [sending, setSending] = useState<string | null>(null);
   const [stopped, setStopped] = useState(false);
   const [confirmedAt, setConfirmedAt] = useState<string | null>(null);
   const working = useRef(false);
@@ -122,17 +129,20 @@ export function CreatorScreen({ token }: { token: string }) {
       setProblem(messageOf(e));
       await load();
     }
+    setSending(null);
     setBusy(false);
     working.current = false;
   }
 
   const reply = (text: string, channel: Channel) =>
     act(async () => {
+      setSending(text);
       // Trying the same message again reuses its key, so the manager never gets it twice.
       if (unsent.current?.text !== text) unsent.current = { text, key: newKey() };
       const r = await api<Reply>(`${path}/reply`, "POST", { text, channel, eventKey: unsent.current.key });
       unsent.current = null;
       setSent(text);
+      setSending(null);
       setStopped(r.interpretation.intents.includes("opt_out"));
     });
 
@@ -155,7 +165,7 @@ export function CreatorScreen({ token }: { token: string }) {
                 {gone.status !== 410 && gone.status !== 404 && <button className="go" onClick={() => void load()}>Try again</button>}
               </>
             ) : (
-              <p role="status">Loading your offer...</p>
+              <><p className="hidden" role="status">Loading your offer...</p><BoardOutline /></>
             )}
           </div>
         </div>
@@ -184,7 +194,15 @@ export function CreatorScreen({ token }: { token: string }) {
       setConfirmedAt(r.receipt.confirmedAt);
     });
 
-  const alert = problem && <p className="alert" role="alert">{problem}</p>;
+  // Shown where the thumb just was: the message as a bubble while it is read, or what went wrong.
+  const alert = problem ? (
+    <p className="alert" role="alert">{problem}</p>
+  ) : sending && (
+    <div className="chat" role="status" ref={intoView}>
+      <p className="bubble">{sending}</p>
+      <p className="soft reading">Slate is reading...</p>
+    </div>
+  );
   const back = <button disabled={busy} onClick={showOffer}>Back to the offer</button>;
   const go = (label: string, onClick: () => void) => <button className="go" disabled={busy} onClick={onClick}>{busy ? "Sending..." : label}</button>;
 
@@ -306,7 +324,7 @@ export function CreatorScreen({ token }: { token: string }) {
                 Post on {terms.postDate ? shortDate(terms.postDate) : "a date not agreed yet"}
                 {terms.adsAllowed === false && <><br />No paid ads</>}
               </p>
-              <p className={`spot${status === "booked" ? " filled" : ""}`} role="status"><b>{offer.creatorName}</b> <span className="label">{SPOT[status]}</span></p>
+              <p className={`spot${status === "booked" ? " filled" : ""}`} role="status"><b>{offer.creatorName}{status === "booked" && <Check />}</b> <span className="label">{SPOT[status]}</span></p>
             </>
           )}
         </div>
@@ -316,7 +334,7 @@ export function CreatorScreen({ token }: { token: string }) {
         {sent && (
           <section className="sent" role="status">
             <h2>Sent to the manager</h2>
-            <p className="quote">{sent}</p>
+            <div className="chat"><p className="bubble">{sent}</p></div>
             {answering && <p>You haven&apos;t accepted anything. You&apos;ll get an answer or a new offer.</p>}
           </section>
         )}

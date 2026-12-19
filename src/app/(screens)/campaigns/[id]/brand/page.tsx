@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { BrandScreen } from "@/components/BrandScreen";
+import { Waiting } from "@/components/Waiting";
 
 export const metadata: Metadata = { title: "Brand page, Slate" };
 
@@ -11,7 +12,7 @@ async function View({ params }: { params: Promise<{ id: string }> }) {
 
 export default function BrandPage({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <Suspense fallback={<p>Loading...</p>}>
+    <Suspense fallback={<Waiting problem={null} what="the brand's page" />}>
       <View params={params} />
     </Suspense>
   );
