@@ -1,0 +1,150 @@
+{
+  "testSet": "78 creator replies, held out by Sheetal and never seen while building the readers",
+  "labels": "First written by ChatGPT, then checked by Sheetal. 8 of 78 need review.",
+  "readersFrozenAt": "703281d",
+  "scoredOn": "2026-12-19",
+  "readers": {
+    "rules": {
+      "reader": "rules",
+      "messages": 78,
+      "macroF1": 1,
+      "intentSetExact": "100.0%",
+      "recall": {
+        "interested": "100.0%",
+        "counter": "100.0%",
+        "question": "100.0%",
+        "rights_limit": "100.0%",
+        "ambiguous": "100.0%",
+        "decline": "100.0%",
+        "opt_out": "100.0%",
+        "withdrawal": "100.0%"
+      },
+      "f1": {
+        "interested": 1,
+        "counter": 1,
+        "question": 1,
+        "rights_limit": 1,
+        "ambiguous": 1,
+        "decline": 1,
+        "opt_out": 1,
+        "withdrawal": 1
+      },
+      "termExactAll": "100.0%",
+      "termExactWhenChanged": "100.0%",
+      "reviewRate": {
+        "reader": "10.3%",
+        "labels": "10.3%",
+        "agree": "100.0%",
+        "caught": "100.0%"
+      },
+      "falseYes": "0 of 28",
+      "speedMs": {
+        "p50": 0,
+        "p95": 1
+      }
+    },
+    "gemini": {
+      "reader": "gemini",
+      "messages": 78,
+      "macroF1": 0.995,
+      "intentSetExact": "98.7%",
+      "recall": {
+        "interested": "100.0%",
+        "counter": "100.0%",
+        "question": "100.0%",
+        "rights_limit": "100.0%",
+        "ambiguous": "100.0%",
+        "decline": "100.0%",
+        "opt_out": "100.0%",
+        "withdrawal": "100.0%"
+      },
+      "f1": {
+        "interested": 1,
+        "counter": 1,
+        "question": 1,
+        "rights_limit": 0.96,
+        "ambiguous": 1,
+        "decline": 1,
+        "opt_out": 1,
+        "withdrawal": 1
+      },
+      "termExactAll": "98.7%",
+      "termExactWhenChanged": "100.0%",
+      "reviewRate": {
+        "reader": "10.3%",
+        "labels": "10.3%",
+        "agree": "100.0%",
+        "caught": "100.0%"
+      },
+      "falseYes": "0 of 28",
+      "fellBackToRules": 0,
+      "speedMs": {
+        "p50": 1351,
+        "p95": 2215
+      },
+      "cost": {
+        "model": "gemini-helium",
+        "calls": 78,
+        "inputTokens": 116363,
+        "outputTokens": 10095,
+        "dollars": "USD 0.2503",
+        "perReply": "USD 0.00321"
+      }
+    },
+    "adaption": {
+      "reader": "adaption",
+      "messages": 78,
+      "macroF1": 0.995,
+      "intentSetExact": "98.7%",
+      "recall": {
+        "interested": "100.0%",
+        "counter": "100.0%",
+        "question": "100.0%",
+        "rights_limit": "100.0%",
+        "ambiguous": "100.0%",
+        "decline": "100.0%",
+        "opt_out": "100.0%",
+        "withdrawal": "100.0%"
+      },
+      "f1": {
+        "interested": 1,
+        "counter": 1,
+        "question": 1,
+        "rights_limit": 0.96,
+        "ambiguous": 1,
+        "decline": 1,
+        "opt_out": 1,
+        "withdrawal": 1
+      },
+      "termExactAll": "98.7%",
+      "termExactWhenChanged": "100.0%",
+      "reviewRate": {
+        "reader": "10.3%",
+        "labels": "10.3%",
+        "agree": "100.0%",
+        "caught": "100.0%"
+      },
+      "falseYes": "0 of 28",
+      "fellBackToRules": 0,
+      "speedMs": {
+        "p50": 2632,
+        "p95": 41446
+      },
+      "cost": {
+        "model": "glm-5.3-flash",
+        "calls": 78,
+        "inputTokens": 64903,
+        "outputTokens": 6050,
+        "dollars": "USD 0.0128",
+        "perReply": "USD 0.00016"
+      },
+      "note": "Second run. A first run had 22 of 78 calls fail on Adaption's side (502 errors and timeouts), so the rules reader stood in for those; it was rerun with no reader changes."
+    }
+  },
+  "notTested": {
+    "claude": "No Claude API key in the build environment.",
+    "trainedQwen": "The fine-tuned Qwen3.5-9B adapter (huggingface.co/arnab3010/slate-reply-reader-qwen3.5-9b) is not hosted, so it could not be called."
+  },
+  "caveat": "The test replies come from the same generator as the practice replies. The rules reader was written against practice replies, so its perfect score mostly shows it fits this generator's wording. Real creator messages will be messier; treat these as upper bounds.",
+  "commonMiss": "Gemini and Adaption both missed one reply: a standing 'I never do paid ads' note was read as a limit on this deal. The labels treat it as a note only."
+}

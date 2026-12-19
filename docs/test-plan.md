@@ -14,6 +14,14 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-19: scores on the 78 held-out replies
+Owner: Arnab
+1. Readers frozen at 703281d before the replies were seen. Replies and labels stay in `data/private/exam/` (git ignores it).
+2. Run `npm run eval -- --file data/private/exam/exam-labelled.jsonl --reader rules` -> 78/78, 0 false yeses, 8/8 review cases caught.
+3. Same with `--reader gemini` -> 77/78, $0.25. With `--reader adaption` -> 77/78, $0.013, 0 fallbacks.
+4. Open `evals/results.json` -> all three readers, the caveat and what wasn't tested. No reply text or ids in it.
+Result: Pass. The caveat applies: the replies come from the practice generator, so these are upper bounds.
+
 ### 2026-12-19: fixes for Sheetal's 7 review bugs (board #119)
 Owner: Arnab
 1. Run `npx vitest run tests/review-fixes.test.ts` -> 8 pass. Each of the 7 fails on the old code.
