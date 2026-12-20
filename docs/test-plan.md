@@ -24,6 +24,11 @@ Owner: Sheetal
 Result: Pass in Chrome with the rules reader. Step 4 used a made-up search response. Lint, tsc, 185 tests and the build pass.
 Not run: step 4 with the real Adaption search (needs the dataset id), Safari, Firefox and a real phone.
 
+### 2026-12-19: README lists every AI tool we used
+Owner: Arnab
+1. Open README.md -> "AI tools used" lists Adaption, Claude and Claude Code, Gemini and ChatGPT, with what each did.
+Result: Pass. Docs only.
+
 ### 2026-12-19: Book anyone who said yes into an open spot, even while others haven't answered
 Owner: Arnab
 1. Run `npx vitest run tests/save-partial.test.ts` -> 2 pass.

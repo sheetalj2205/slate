@@ -69,6 +69,11 @@ Slate is a working demo, not yet a product an agency can run on. These are the g
 
 Put keys in `.env.local`. Git ignores it, so it never reaches GitHub.
 
-**AI tools used:** Claude, Claude Code and Adaption.
+**AI tools used:**
+
+1. **Adaption:** reads creator replies, drafts answers, generated and relabelled our training data, trained our model (AutoScientist) and searches similar past replies.
+2. **Claude and Claude Code:** helped us plan, write and test the code. Claude is also one of the supported reply readers.
+3. **Gemini:** a backup reply reader.
+4. **ChatGPT:** wrote the first version of the labels on our 78 test replies, which Sheetal then checked.
 
 **Next:** run `npm install`.
