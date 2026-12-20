@@ -14,15 +14,17 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
-### 2026-12-19: What creators often reply, and similar past replies
+### 2026-12-19: Remove "What creators often reply"
 Owner: Sheetal
-1. Run `npx vitest run tests/common-replies.test.ts` -> 2 pass. The 4 quotes are word for word from the practice replies.
-2. Open Northline in Slate before sending invites -> "What creators often reply", labelled "From our practice replies", with 4 kinds of reply and no percentages. Send the invites -> it goes away.
-3. Have Maya ask for $4,800 without `SLATE_ADAPTION_EXAMPLES_DATASET` set -> no "Similar past replies" under Slate's reading.
-4. With it set -> "Similar past replies (3)" under Slate's reading. Open it -> up to 3 replies and how each was read.
-5. 698, 388 and 318 px -> step 2 has no sideways scrolling.
-Result: Pass in Chrome with the rules reader. Step 4 used a made-up search response. Lint, tsc, 185 tests and the build pass.
-Not run: step 4 with the real Adaption search (needs the dataset id), Safari, Firefox and a real phone.
+1. Open Northline in Slate before sending invites -> no "What creators often reply" block.
+Result: Lint, tsc, 184 tests and the build pass. Not run in a browser.
+
+### 2026-12-19: Similar past replies
+Owner: Sheetal
+1. Have Maya ask for $4,800 without `SLATE_ADAPTION_EXAMPLES_DATASET` set -> no "Similar past replies" under Slate's reading.
+2. With it set -> "Similar past replies (3)" under Slate's reading. Open it -> up to 3 replies and how each was read.
+Result: Pass in Chrome with the rules reader. Step 2 used a made-up search response.
+Not run: step 2 with the real Adaption search (needs the dataset id), Safari, Firefox and a real phone.
 
 ### 2026-12-19: README lists every AI tool we used
 Owner: Arnab

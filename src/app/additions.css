@@ -104,13 +104,6 @@
 .write-to-form .go { margin-top: 8px; }
 .write-to-form .link.center { justify-self: center; }
 
-/* ---------- Before the invites: what creators often reply ---------- */
-.common-replies { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--edge); }
-.common-replies ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 28px; margin-top: 12px; }
-.common-replies li { display: grid; align-content: start; gap: 4px; font-size: 15px; }
-.common-replies q, .similar q { quotes: "\201C" "\201D"; overflow-wrap: anywhere; }
-@media (max-width: 1080px) { .common-replies ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 480px) { .common-replies ul { grid-template-columns: minmax(0, 1fr); } }
-
 /* ---------- A reply: practice replies like it, and how they were read ---------- */
+.similar q { quotes: "\201C" "\201D"; overflow-wrap: anywhere; }
 .similar li { display: grid; gap: 2px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }

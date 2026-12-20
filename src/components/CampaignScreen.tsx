@@ -6,7 +6,6 @@ import type { BrandView, CampaignView, LineupResponse, OfferView, SaveOptionsRes
 import { formatCents } from "@/lib/money";
 import { api, messageOf } from "./api";
 import { BudgetBar } from "./BudgetBar";
-import { CommonReplies } from "./CommonReplies";
 import { planCampaign, type Person } from "./campaignPlan";
 import { CreatorDetails } from "./CreatorDetails";
 import { CreatorRow, type ActionKind, type RowAction } from "./CreatorRow";
@@ -384,7 +383,6 @@ export function CampaignScreen({ id }: { id: string }) {
             </dl>
           </div>
           <BudgetBar campaign={campaign} board={board} notes={barNotes} />
-          {step.main === "invite" && <CommonReplies />}
           {saving && <SaveDeal campaign={campaign} save={save} chosen={way} onChoose={setWayId} onBook={bookFromWay} busy={busy} change={change} />}
         </div>
       </div>
