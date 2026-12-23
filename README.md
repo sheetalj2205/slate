@@ -1,5 +1,7 @@
 # Slate
 
+🏆 **Winner of the “Get the creator’s yes” track at [OVO Hack 48](https://ovo-hack-48.devpost.com/updates)**, December 2026. See the project on [Devpost](https://devpost.com/software/slate-u8lprx).
+
 **All data in Slate is made up.** The CRM is a pretend one built for this demo, not OVO Talent's real CRM. Every deal, brand, creator, rate and message is invented (six deals: Northline, Osterlane Audio and four more at other stages).
 
 **Run the app (about 2 minutes):**

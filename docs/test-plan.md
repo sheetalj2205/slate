@@ -14,6 +14,12 @@ The 14 must-pass product tests are in [BUILD_PLAN.md](BUILD_PLAN.md). Use their 
 
 ## Changes
 
+### 2026-12-22: README says Slate won its track
+Owner: Arnab
+1. Open README.md -> the line under the title says Slate won the “Get the creator’s yes” track at OVO Hack 48.
+2. Click both links in that line -> the hackathon's winners post and Slate's Devpost page open.
+Result: Pass. Docs only.
+
 ### 2026-12-19: Remove "What creators often reply"
 Owner: Sheetal
 1. Open Northline in Slate before sending invites -> no "What creators often reply" block.
